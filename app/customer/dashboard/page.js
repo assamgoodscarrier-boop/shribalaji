@@ -2,8 +2,8 @@
 
 import { signOut, useSession } from "next-auth/react";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 
 const STATS = [
   { label: "My Bookings", value: 0 },
@@ -36,7 +36,7 @@ export default function CustomerDashboardPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em]" style={{ color: ORANGE }}>
-              Assam Goods Carrier
+              Shri Balaji Transport
             </p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl" style={{ color: NAVY }}>
               Customer Dashboard - Welcome, {userName}
@@ -48,7 +48,7 @@ export default function CustomerDashboardPage() {
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: "/login" })}
-            className="inline-flex h-[42px] items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-orange-300 hover:text-orange-700"
+            className="inline-flex h-[42px] items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-red-300 hover:text-red-800"
           >
             Logout
           </button>

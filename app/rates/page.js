@@ -2,16 +2,18 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useSession } from "next-auth/react";
 import AppLayout from "../../components/layout/AppLayout";
+import PublicRatesPage from "./public-page";
 
 const ExcelUploadDialog = dynamic(() => import("../../components/rates/ExcelUploadDialog"), {
   ssr: false,
 });
 import { loadRatesWithMigration } from "@/lib/rateClient";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
-const inputClass = "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
+const inputClass = "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 const money = (value) => `₹${Number(value || 0).toFixed(2)}`;
 const customerLabel = (rate) => (rate.generalRate ? "General Rate" : rate.customerName || rate.customerId || "-");
@@ -20,6 +22,20 @@ const rateIdLabel = (rate) => (rate.id ? String(rate.id).slice(-8).toUpperCase()
 const stationLabel = (rate) => rate.toStation || rate.toBranchName || rate.toBranch || "Unknown";
 
 export default function RatesPage() {
+  const { data: session, status } = useSession();
+
+  if (status === "loading") {
+    return <div className="min-h-screen bg-[#F5F7FA]" aria-busy="true" />;
+  }
+
+  if (session?.user?.role !== "admin") {
+    return <PublicRatesPage />;
+  }
+
+  return <AdminRatesPage />;
+}
+
+function AdminRatesPage() {
   const [rates, setRates] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -219,7 +235,7 @@ export default function RatesPage() {
                     <th className="w-12 px-4 py-3 text-left">
                       <input
                         type="checkbox"
-                        className="h-4 w-4 accent-orange-500"
+                        className="h-4 w-4 accent-red-600"
                         checked={allVisibleSelected}
                         ref={(el) => {
                           if (el) el.indeterminate = someVisibleSelected && !allVisibleSelected;
@@ -240,11 +256,11 @@ export default function RatesPage() {
                       <td colSpan={10} className="px-5 py-16 text-center text-sm text-slate-500">Loading rates…</td>
                     </tr>
                   ) : visible.length ? visible.map((rate) => (
-                    <tr key={rate.id} className={`hover:bg-orange-50/30 ${selectedSet.has(rate.id) ? "bg-orange-50/50" : ""}`}>
+                    <tr key={rate.id} className={`hover:bg-red-50/30 ${selectedSet.has(rate.id) ? "bg-red-50/50" : ""}`}>
                       <td className="px-4 py-4">
                         <input
                           type="checkbox"
-                          className="h-4 w-4 accent-orange-500"
+                          className="h-4 w-4 accent-red-600"
                           checked={selectedSet.has(rate.id)}
                           onChange={() => toggleSelectRate(rate.id)}
                           aria-label={`Select rate ${stationLabel(rate)}`}
@@ -261,8 +277,8 @@ export default function RatesPage() {
                         <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${rate.status === "Inactive" ? "bg-slate-100 text-slate-500" : "bg-green-50 text-green-700"}`}>{rate.status || "Active"}</span>
                       </td>
                       <td className="whitespace-nowrap px-5 py-4 text-xs font-bold">
-                        <a href={`/rates/${rate.id}`} className="mr-3 text-[#0B1F33] hover:text-orange-600">View</a>
-                        <a href={`/rates/${rate.id}?edit=true`} className="mr-3 text-slate-500 hover:text-orange-600">Edit</a>
+                        <a href={`/rates/${rate.id}`} className="mr-3 text-[#0B1F3A] hover:text-red-700">View</a>
+                        <a href={`/rates/${rate.id}?edit=true`} className="mr-3 text-slate-500 hover:text-red-700">Edit</a>
                         {rate.status !== "Inactive" && (
                           <button type="button" onClick={() => disableRate(rate.id)} className="mr-3 text-slate-500 hover:text-red-600">Disable</button>
                         )}

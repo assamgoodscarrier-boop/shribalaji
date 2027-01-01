@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import AppLayout from "../../components/layout/AppLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const money = (value) => `₹${Number(value || 0).toFixed(2)}`;
 
 const readList = (key) => {
@@ -217,7 +217,7 @@ function AccountsPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {rows.length ? rows.map((entry) => (
-                  <tr key={entry.id} className="hover:bg-orange-50/30">
+                  <tr key={entry.id} className="hover:bg-red-50/30">
                     <td className="px-5 py-4 text-sm font-bold" style={{ color: NAVY }}>{entry.lrNumber}</td>
                     <td className="px-5 py-4 text-sm font-semibold text-slate-800">{entry.customerName}</td>
                     <td className="px-5 py-4 text-sm text-slate-600">{entry.type}</td>
@@ -225,9 +225,9 @@ function AccountsPage() {
                     <td className="px-5 py-4 text-sm">{money(entry.credit)}</td>
                     <td className="px-5 py-4 text-sm font-bold" style={{ color: entry.balance > 0 ? ORANGE : "#15803d" }}>{money(entry.balance)}</td>
                     <td className="px-5 py-4">
-                      <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${entry.status === "Paid" ? "bg-green-50 text-green-700" : entry.status === "Partial" ? "bg-blue-50 text-blue-700" : "bg-orange-50 text-orange-700"}`}>{entry.status}</span>
+                      <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${entry.status === "Paid" ? "bg-green-50 text-green-700" : entry.status === "Partial" ? "bg-blue-50 text-blue-700" : "bg-red-50 text-red-800"}`}>{entry.status}</span>
                       {entry.balance > 0 && (
-                        <a href={`/accounts/payment?customerId=${encodeURIComponent(entry.customerId)}&lr=${encodeURIComponent(entry.lrNumber)}`} className="ml-3 text-xs font-bold text-orange-600">Pay</a>
+                        <a href={`/accounts/payment?customerId=${encodeURIComponent(entry.customerId)}&lr=${encodeURIComponent(entry.lrNumber)}`} className="ml-3 text-xs font-bold text-red-700">Pay</a>
                       )}
                     </td>
                   </tr>

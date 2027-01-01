@@ -3,16 +3,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const inputClass =
-  "block w-full rounded-xl border border-slate-200 bg-slate-50 py-3 px-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "block w-full rounded-xl border border-slate-200 bg-slate-50 py-3 px-3 text-sm text-slate-900 outline-none transition focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 const EMPTY_FORM = {
-  role: "customer",
   name: "",
   email: "",
   password: "",
@@ -145,8 +144,8 @@ export default function SignupPage() {
     const gstNumber = form.gstNumber.trim();
     const panNumber = form.panNumber.trim();
 
-    if (!name || !email || !password || !form.role) {
-      setError("Name, email, password, and role are required.");
+    if (!name || !email || !password) {
+      setError("Name, email, and password are required.");
       return;
     }
 
@@ -181,11 +180,10 @@ export default function SignupPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          role: form.role,
           name,
           email,
           password,
-          companyName: form.role === "customer" ? form.companyName.trim() : "",
+          companyName: form.companyName.trim(),
           gstNumber,
           panNumber,
           phone,
@@ -209,17 +207,14 @@ export default function SignupPage() {
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
         <div className="text-center">
           <img
-            src="/brand/agc-logo.jpg"
-            alt="Assam Goods Carrier"
+            src="/brand/sbt-logo.png"
+            alt="Shri Balaji Transport"
             className="mx-auto h-14 w-auto object-contain"
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
           />
           <h1 className="mt-3 text-xl font-bold" style={{ color: NAVY }}>
-            Assam Goods Carrier
+            Shri Balaji Transport
           </h1>
-          <p className="mt-1 text-sm text-slate-500">Customer &amp; Franchise Registration</p>
+          <p className="mt-1 text-sm text-slate-500">Customer Registration</p>
         </div>
 
         {success ? (
@@ -237,21 +232,6 @@ export default function SignupPage() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <div>
-              <label className="mb-1.5 block text-sm font-medium" style={{ color: NAVY }}>
-                Role <span style={{ color: ORANGE }}>*</span>
-              </label>
-              <select
-                required
-                value={form.role}
-                onChange={setField("role")}
-                className={inputClass}
-              >
-                <option value="customer">Customer</option>
-                <option value="franchise">Franchise</option>
-              </select>
-            </div>
-
             <div>
               <label className="mb-1.5 block text-sm font-medium" style={{ color: NAVY }}>
                 Name <span style={{ color: ORANGE }}>*</span>
@@ -306,8 +286,8 @@ export default function SignupPage() {
               </div>
 
               {otpSent && !otpVerified && (
-                <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3">
-                  <label className="mb-1.5 block text-xs font-semibold text-orange-800">
+                <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3">
+                  <label className="mb-1.5 block text-xs font-semibold text-red-900">
                     Enter the 6-digit OTP sent to your email
                   </label>
                   <div className="flex gap-2">
@@ -318,7 +298,7 @@ export default function SignupPage() {
                       value={otp}
                       onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                       placeholder="123456"
-                      className="block flex-1 rounded-xl border border-orange-200 bg-white py-2.5 px-3 text-center text-lg font-bold tracking-widest text-slate-900 outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                      className="block flex-1 rounded-xl border border-red-200 bg-white py-2.5 px-3 text-center text-lg font-bold tracking-widest text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                     />
                     <button
                       type="button"
@@ -375,19 +355,17 @@ export default function SignupPage() {
               </div>
             </div>
 
-            {form.role === "customer" && (
-              <div>
-                <label className="mb-1.5 block text-sm font-medium" style={{ color: NAVY }}>
-                  Company Name
-                </label>
-                <input
-                  value={form.companyName}
-                  onChange={setField("companyName")}
-                  placeholder="Optional"
-                  className={inputClass}
-                />
-              </div>
-            )}
+            <div>
+              <label className="mb-1.5 block text-sm font-medium" style={{ color: NAVY }}>
+                Company Name
+              </label>
+              <input
+                value={form.companyName}
+                onChange={setField("companyName")}
+                placeholder="Optional"
+                className={inputClass}
+              />
+            </div>
 
             <div>
               <label className="mb-1.5 block text-sm font-medium" style={{ color: NAVY }}>
@@ -455,7 +433,7 @@ export default function SignupPage() {
               type="submit"
               disabled={loading || !otpVerified}
               className="flex w-full items-center justify-center rounded-xl py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-              style={{ backgroundColor: ORANGE, boxShadow: "0 8px 20px -6px rgba(249,115,22,0.5)" }}
+              style={{ backgroundColor: ORANGE, boxShadow: "0 8px 20px -6px rgba(220, 38, 38,0.5)" }}
             >
               {loading ? "Creating Account..." : !otpVerified ? "Verify Email First" : "Create Account"}
             </button>

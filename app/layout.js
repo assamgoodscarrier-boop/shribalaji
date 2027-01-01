@@ -2,13 +2,17 @@ import "./globals.css";
 import AuthSessionProvider from "@/components/providers/AuthSessionProvider";
 
 export const metadata = {
-  title: "AGC Manual ERP",
-  description: "AGC Manual ERP",
+  title: "Shri Balaji Transport",
+  description: "Shri Balaji Transport logistics and transport services.",
   manifest: "/manifest.json",
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
 };
 
 export const viewport = {
-  themeColor: "#F97316",
+  themeColor: "#DC2626",
 };
 
 export default function RootLayout({ children }) {

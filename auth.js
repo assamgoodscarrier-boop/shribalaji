@@ -28,6 +28,23 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null;
         }
 
+        if (process.env.NODE_ENV === "development") {
+          // TODO: REMOVE MOCK LOGIN AND RE-ENABLE MONGODB BEFORE PRODUCTION DEPLOYMENT
+          if (
+            credentials.email === "admin@agc.in" &&
+            credentials.password === "admin123"
+          ) {
+            return {
+              id: "mock-admin-id",
+              name: "Admin",
+              email: "admin@agc.in",
+              role: "admin",
+            };
+          }
+
+          return null;
+        }
+
         await dbConnect();
         console.log("[AUTH] DB connected");
 
@@ -36,6 +53,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         if (!user) {
           console.log("[AUTH] User not found in DB");
+          return null;
+        }
+
+        if (user.role !== "admin" && user.role !== "customer") {
           return null;
         }
 

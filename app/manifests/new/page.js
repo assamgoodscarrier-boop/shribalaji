@@ -5,12 +5,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AppLayout from "@/components/layout/AppLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const inputClass =
-  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 const textareaClass =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 const todayIso = () => new Date().toISOString().slice(0, 10);
 
@@ -248,7 +248,7 @@ export default function NewManifestPage() {
                       </tr>
                     ) : filteredBookings.length ? (
                       filteredBookings.map((booking) => (
-                        <tr key={booking.lrNumber} className="hover:bg-orange-50/20">
+                        <tr key={booking.lrNumber} className="hover:bg-red-50/20">
                           <td className="px-3 py-2">
                             <input
                               type="checkbox"

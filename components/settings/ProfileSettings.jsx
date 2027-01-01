@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const inputClass =
-  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 function formatCreatedAt(user) {
   const raw = user?.created_at || user?.createdAt;

@@ -19,8 +19,8 @@ const statCards = [
     change: "+0%",
     trend: "up",
     icon: Truck,
-    iconBg: "bg-orange-50",
-    iconColor: "text-orange-600",
+    iconBg: "bg-red-50",
+    iconColor: "text-red-700",
   },
   {
     label: "Active Bookings",
@@ -63,7 +63,7 @@ export default function DashboardPlaceholder() {
     <div className="space-y-8">
       <SectionHeader
         eyebrow="Dashboard"
-        title="Welcome to AGC Manual ERP"
+        title="Welcome to SBT Manual ERP"
         description="Your centralized logistics operations hub. Manage bookings, shipments, inventory, and more."
         actions={
           <div className="flex flex-wrap gap-2">
@@ -158,7 +158,7 @@ export default function DashboardPlaceholder() {
             <div className="space-y-4">
               {[
                 { label: "Pending", count: 0, color: "bg-amber-500", pct: 0 },
-                { label: "In Transit", count: 0, color: "bg-orange-500", pct: 0 },
+                { label: "In Transit", count: 0, color: "bg-red-600", pct: 0 },
                 { label: "Delivered", count: 0, color: "bg-emerald-500", pct: 0 },
                 { label: "Exception", count: 0, color: "bg-rose-500", pct: 0 },
               ].map((status) => (

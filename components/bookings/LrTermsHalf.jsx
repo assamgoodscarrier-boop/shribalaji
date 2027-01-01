@@ -4,12 +4,12 @@ export default function LrTermsHalf() {
   return (
     <div className="lr-terms-half">
       <div className="lr-terms-half-header">
-        <img src="/brand/agc-logo.jpg" alt="" className="lr-terms-half-logo" />
+        <img src="/brand/sbt-logo.png" alt="" className="lr-terms-half-logo" />
         <div>
-          <div className="lr-terms-half-company">ASSAM GOODS CARRIER</div>
+          <div className="lr-terms-half-company">SHRI BALAJI TRANSPORT</div>
           <div className="lr-terms-half-tagline">A UNIT OF SD ENTERPRISES</div>
           <div className="lr-terms-half-addr">
-            Plot No. 5A, Phase-2, Panchkula, Haryana - 134113 • Ph: 8847428801
+            Plot No. 5A, Phase-2, Panchkula, Haryana - 134113 • Ph: 9876543210
           </div>
           <div className="lr-terms-half-addr">
             GSTIN: 06HNAPM3923G1Z3 • TRANSPORTER ID: {TRANSPORTER_ID}
@@ -21,7 +21,7 @@ export default function LrTermsHalf() {
 
       <ol className="lr-terms-half-list">
         <li>
-          <strong>DEFINITIONS:</strong> &quot;Carrier&quot; = Assam Goods Carrier. &quot;Consignor&quot; = person booking
+          <strong>DEFINITIONS:</strong> &quot;Carrier&quot; = Shri Balaji Transport. &quot;Consignor&quot; = person booking
           goods. &quot;Consignee&quot; = person receiving goods. &quot;Goods&quot; = consignment described on this LR.
         </li>
         <li>
@@ -81,7 +81,7 @@ export default function LrTermsHalf() {
       </ol>
 
       <div className="lr-terms-half-footer">
-        <span>For ASSAM GOODS CARRIER</span>
+        <span>For SHRI BALAJI TRANSPORT</span>
         <span className="lr-terms-half-sign-line">Authorized Signatory</span>
       </div>
     </div>

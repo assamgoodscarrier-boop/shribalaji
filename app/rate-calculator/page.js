@@ -14,13 +14,13 @@ import {
 } from "@/lib/rateEstimate";
 import { amountInWords } from "@/lib/amountInWords";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const DEFAULT_FROM = "Panchkula, Haryana";
 const PINCODE_API_BASE = "https://api.postalpincode.in/pincode";
 
 const inp =
-  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-[14px] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-[14px] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 const money = (value) =>
   `₹${Number(value || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -53,7 +53,7 @@ function Field({ label, children, help }) {
 
 function buildShareText(estimate, form) {
   const lines = [
-    "*AGC Freight Estimate*",
+    "*SBT Freight Estimate*",
     "",
     `From: ${form.fromStation || "—"}`,
     `To: ${form.toStation || "—"}`,
@@ -260,7 +260,7 @@ export default function RateCalculatorPage() {
                       />
                       {pincodeLoading && (
                         <span className="pointer-events-none absolute right-3 top-[11px]">
-                          <svg className="h-4 w-4 animate-spin text-orange-500" viewBox="0 0 24 24" fill="none" aria-hidden>
+                          <svg className="h-4 w-4 animate-spin text-red-600" viewBox="0 0 24 24" fill="none" aria-hidden>
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                           </svg>
@@ -342,7 +342,7 @@ export default function RateCalculatorPage() {
                         <span className="font-semibold text-slate-700">Charged:</span>{" "}
                         {estimate.chargedWeight.toFixed(2)} kg
                         {estimate.weightSource === "volumetric" ? (
-                          <span className="text-orange-700"> (volumetric)</span>
+                          <span className="text-red-800"> (volumetric)</span>
                         ) : (
                           <span className="text-emerald-700"> (actual)</span>
                         )}
@@ -389,7 +389,7 @@ export default function RateCalculatorPage() {
                         onClick={() => setForm((p) => ({ ...p, codEnabled: !p.codEnabled }))}
                         className={`rounded-lg border px-3 py-2 text-xs font-semibold ${
                           form.codEnabled
-                            ? "border-orange-200 bg-orange-50 text-orange-800"
+                            ? "border-red-200 bg-red-50 text-red-900"
                             : "border-slate-200 bg-white text-slate-600"
                         }`}
                       >
@@ -493,9 +493,9 @@ export default function RateCalculatorPage() {
                       <span className="font-bold tabular-nums" style={{ color: NAVY }}>{money(estimate.subTotal)}</span>
                     </div>
                   </div>
-                  <div className="rounded-xl bg-orange-50 px-4 py-3 ring-1 ring-orange-100">
+                  <div className="rounded-xl bg-red-50 px-4 py-3 ring-1 ring-red-100">
                     <div className="flex justify-between gap-2">
-                      <span className="text-sm font-bold uppercase tracking-wide text-orange-900">Grand total</span>
+                      <span className="text-sm font-bold uppercase tracking-wide text-red-950">Grand total</span>
                       <span className="text-2xl font-bold tabular-nums" style={{ color: ORANGE }}>
                         {money(estimate.grandTotal)}
                       </span>
@@ -539,7 +539,7 @@ export default function RateCalculatorPage() {
 
         <div className="rate-estimate-print hidden">
           <div className="p-8">
-            <h1 style={{ color: NAVY, fontSize: "18pt", marginBottom: "8px" }}>AGC Freight Estimate</h1>
+            <h1 style={{ color: NAVY, fontSize: "18pt", marginBottom: "8px" }}>SBT Freight Estimate</h1>
             <p>{form.fromStation} → {form.toStation || "—"}</p>
             <p>Packages: {packages} | Charged: {estimate.chargedWeight.toFixed(2)} kg</p>
             <hr />
@@ -569,7 +569,7 @@ export default function RateCalculatorPage() {
           }
           .rate-estimate-print {
             display: block !important;
-            color: #071b34;
+            color: #0B1F3A;
             font-family: Arial, Helvetica, sans-serif;
           }
         }

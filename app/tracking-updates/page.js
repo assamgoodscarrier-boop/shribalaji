@@ -5,12 +5,12 @@ import Link from "next/link";
 import AppLayout from "@/components/layout/AppLayout";
 import { TRACKING_EVENTS } from "@/lib/trackingEvents";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const inputClass =
-  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 const textareaClass =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 function toLocalDateTimeValue(date = new Date()) {
   const pad = (n) => String(n).padStart(2, "0");
@@ -343,7 +343,7 @@ export default function TrackingUpdatesPage() {
                                 <button
                                   type="button"
                                   onClick={() => selectBooking(b)}
-                                  className="flex w-full flex-col px-3 py-2 text-left hover:bg-orange-50"
+                                  className="flex w-full flex-col px-3 py-2 text-left hover:bg-red-50"
                                 >
                                   <span className="text-sm font-bold text-slate-900">LR {b.lrNumber}</span>
                                   <span className="text-xs text-slate-500">
@@ -596,7 +596,7 @@ export default function TrackingUpdatesPage() {
                         <div className="min-w-0">
                           <Link
                             href={`/bookings/${encodeURIComponent(row.lrNumber)}`}
-                            className="text-sm font-bold hover:text-orange-600"
+                            className="text-sm font-bold hover:text-red-700"
                             style={{ color: NAVY }}
                           >
                             LR {row.lrNumber}

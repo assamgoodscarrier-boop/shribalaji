@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import AppLayout from "@/components/layout/AppLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 
 const money = (value) => `₹${Number(value || 0).toFixed(2)}`;
 
@@ -120,7 +120,7 @@ export default function ManifestDetailPage() {
 
           <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm print:border-0 print:shadow-none">
             <header className="border-b border-slate-200 pb-4">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Assam Goods Carrier</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Shri Balaji Transport</p>
               <h2 className="mt-2 text-2xl font-bold" style={{ color: NAVY }}>
                 MANIFEST #{manifest.manifestNumber}
               </h2>

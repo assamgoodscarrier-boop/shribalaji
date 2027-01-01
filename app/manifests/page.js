@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AppLayout from "@/components/layout/AppLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 
 function formatDate(value) {
   if (!value) return "—";
@@ -191,7 +191,7 @@ export default function ManifestsPage() {
                   type="date"
                   value={pickedDate}
                   onChange={(e) => setPickedDate(e.target.value)}
-                  className="h-[38px] rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-orange-300 focus:bg-white"
+                  className="h-[38px] rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-red-300 focus:bg-white"
                   aria-label="Pick manifest date"
                 />
               )}
@@ -209,7 +209,7 @@ export default function ManifestsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search manifest, truck, route, status"
-              className="h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-orange-300 focus:bg-white"
+              className="h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-red-300 focus:bg-white"
             />
           </div>
 
@@ -232,9 +232,9 @@ export default function ManifestsPage() {
                     </tr>
                   ) : visible.length ? (
                     visible.map((row) => (
-                      <tr key={row.id || row.manifestNumber} className="hover:bg-orange-50/30">
+                      <tr key={row.id || row.manifestNumber} className="hover:bg-red-50/30">
                         <td className="px-4 py-4 text-sm font-bold" style={{ color: NAVY }}>
-                          <Link href={`/manifests/${encodeURIComponent(row.id || row.manifestNumber)}`} className="hover:text-orange-600">
+                          <Link href={`/manifests/${encodeURIComponent(row.id || row.manifestNumber)}`} className="hover:text-red-700">
                             {row.manifestNumber}
                           </Link>
                         </td>
@@ -247,7 +247,7 @@ export default function ManifestsPage() {
                         <td className="px-4 py-4 text-sm text-slate-700">{row.totalPackages ?? 0}</td>
                         <td className="px-4 py-4 text-sm text-slate-700">{Number(row.totalWeight || 0).toFixed(2)} kg</td>
                         <td className="px-4 py-4">
-                          <span className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-semibold text-orange-700">
+                          <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-800">
                             {row.status || "Draft"}
                           </span>
                         </td>
@@ -256,14 +256,14 @@ export default function ManifestsPage() {
                             <button
                               type="button"
                               onClick={() => router.push(`/manifests/${encodeURIComponent(row.id || row.manifestNumber)}`)}
-                              className="text-slate-700 hover:text-orange-600"
+                              className="text-slate-700 hover:text-red-700"
                             >
                               View
                             </button>
                             <button
                               type="button"
                               onClick={() => router.push(`/manifests/${encodeURIComponent(row.id || row.manifestNumber)}?print=1`)}
-                              className="text-slate-700 hover:text-orange-600"
+                              className="text-slate-700 hover:text-red-700"
                             >
                               Print
                             </button>

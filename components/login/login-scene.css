@@ -2,15 +2,25 @@
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 280px;
+  min-height: 480px;
   overflow: hidden;
-  background: linear-gradient(165deg, #071b34 0%, #0a2544 45%, #071b34 100%);
+  background-color: #0B1F3A;
+  background-image:
+    linear-gradient(
+      110deg,
+      rgba(11, 31, 58, 0.92) 0%,
+      rgba(11, 31, 58, 0.86) 55%,
+      rgba(11, 31, 58, 0.78) 100%
+    ),
+    url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&q=80&w=1200");
+  background-position: center;
+  background-size: cover;
 }
 
 .transport-scene__grid {
   position: absolute;
   inset: 0;
-  opacity: 0.05;
+  opacity: 0.035;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.9) 1px, transparent 1px);
@@ -30,7 +40,7 @@
   right: -5%;
   width: 45%;
   height: 45%;
-  background: rgba(249, 115, 22, 0.22);
+  background: rgba(220, 38, 38, 0.22);
 }
 
 .transport-scene__glow--blue {
@@ -43,16 +53,18 @@
 
 .transport-scene__route {
   position: absolute;
-  top: 18%;
+  top: 60%;
   left: 8%;
   right: 8%;
-  height: 120px;
+  z-index: 1;
+  height: 72px;
+  opacity: 0.55;
   pointer-events: none;
 }
 
 .transport-scene__route-path {
   fill: none;
-  stroke: rgba(249, 115, 22, 0.55);
+  stroke: rgba(220, 38, 38, 0.55);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 520;
@@ -72,12 +84,12 @@
 }
 
 .transport-scene__pin {
-  fill: #f97316;
-  filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.6));
+  fill: #DC2626;
+  filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.6));
 }
 
 .transport-scene__pin-pulse {
-  fill: rgba(249, 115, 22, 0.25);
+  fill: rgba(220, 38, 38, 0.25);
   animation: pin-pulse 2s ease-in-out infinite;
 }
 
@@ -93,136 +105,23 @@
   }
 }
 
-.transport-scene__packages {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.transport-scene__package {
-  position: absolute;
-  color: rgba(255, 255, 255, 0.12);
-  animation: package-float linear infinite;
-}
-
-@keyframes package-float {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.12;
-  }
-  90% {
-    opacity: 0.08;
-  }
-  100% {
-    transform: translateY(-120px) rotate(25deg);
-    opacity: 0;
-  }
-}
-
-.transport-scene__highway {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 28%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.35), transparent);
-}
-
-.transport-scene__road {
-  position: absolute;
-  bottom: 18%;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.transport-scene__dashes {
-  position: absolute;
-  bottom: calc(18% + 1px);
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.55) 0,
-    rgba(255, 255, 255, 0.55) 24px,
-    transparent 24px,
-    transparent 48px
-  );
-  background-size: 48px 2px;
-  animation: dash-scroll 0.8s linear infinite;
-}
-
-@keyframes dash-scroll {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 48px 0;
-  }
-}
-
-.transport-scene__truck-wrap {
-  position: absolute;
-  bottom: 14%;
-  left: -140px;
-  width: 140px;
-  animation: truck-drive 28s linear infinite;
-}
-
-@keyframes truck-drive {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(100vw + 280px));
-  }
-}
-
-@media (min-width: 1024px) {
-  .transport-scene__truck-wrap {
-    animation-name: truck-drive-desktop;
-  }
-
-  @keyframes truck-drive-desktop {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(calc(60vw + 280px));
-    }
-  }
-}
-
-.transport-scene__truck {
-  animation: truck-bounce 0.45s ease-in-out infinite;
-  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
-}
-
-@keyframes truck-bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
 .transport-scene__brand {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   padding: 2rem 2rem 1rem;
   max-width: 32rem;
+  border-radius: 0 0 1.5rem 0;
+  background: linear-gradient(
+    145deg,
+    rgba(11, 31, 58, 0.76) 0%,
+    rgba(11, 31, 58, 0.38) 72%,
+    transparent 100%
+  );
 }
 
 .transport-scene__tagline {
   position: absolute;
-  bottom: 32%;
+  bottom: 7%;
   left: 2rem;
   right: 2rem;
   z-index: 2;
@@ -240,14 +139,14 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(249, 115, 22, 0.95);
+  color: rgba(220, 38, 38, 0.95);
 }
 
 .login-page {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: #071b34;
+  background: #0B1F3A;
 }
 
 @media (min-width: 1024px) {
@@ -269,11 +168,11 @@
 .login-left {
   position: relative;
   flex: 1;
-  min-height: 42vh;
+  min-height: 540px;
 }
 
 .login-left .transport-scene {
-  min-height: 100%;
+  min-height: 540px;
 }
 
 @media (min-width: 1024px) {
@@ -289,12 +188,12 @@
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: #071b34;
+  background: #0B1F3A;
 }
 
 @media (min-width: 1024px) {
   .login-right {
-    background: linear-gradient(180deg, #061528 0%, #071b34 100%);
+    background: linear-gradient(180deg, #061528 0%, #0B1F3A 100%);
     border-left: 1px solid rgba(255, 255, 255, 0.06);
   }
 }
@@ -302,10 +201,11 @@
 .login-card {
   width: 100%;
   max-width: 420px;
-  border-radius: 1.25rem;
-  background: #f5f7fa;
+  border: 1px solid #f3f4f6;
+  border-radius: 1.5rem;
+  background: #fff;
   padding: 1.75rem;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
 }
 
 @media (min-width: 640px) {
@@ -316,10 +216,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .transport-scene__route-path,
-  .transport-scene__dashes,
-  .transport-scene__truck-wrap,
-  .transport-scene__truck,
-  .transport-scene__package,
   .transport-scene__pin-pulse {
     animation: none !important;
   }

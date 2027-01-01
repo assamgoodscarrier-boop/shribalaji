@@ -89,7 +89,7 @@ export default function StickerPrintPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600"
+              className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
             >
               Print Again
             </button>
@@ -109,15 +109,12 @@ export default function StickerPrintPage() {
             <div className="lr-sticker-header">
               <div className="lr-sticker-brand-block">
                 <img
-                  src="/brand/agc-logo.jpg"
+                  src="/brand/sbt-logo.png"
                   alt=""
                   className="lr-sticker-logo"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
                 />
                 <div className="lr-sticker-brand-text">
-                  <span className="lr-sticker-brand">ASSAM GOODS CARRIER</span>
+                  <span className="lr-sticker-brand">SHRI BALAJI TRANSPORT</span>
                   <span className="lr-sticker-sub">CARGO &amp; LOGISTICS</span>
                 </div>
               </div>
@@ -135,7 +132,7 @@ export default function StickerPrintPage() {
               <div className="lr-sticker-addr">
                 Plot No. 5A, Industrial Area, Phase-2, Panchkula, Haryana - 134113
               </div>
-              <div className="lr-sticker-mobile">Mobile: +91 8847428801</div>
+              <div className="lr-sticker-mobile">Mobile: +91 9876543210</div>
             </div>
           </div>
         ))}

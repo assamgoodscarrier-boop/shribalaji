@@ -19,11 +19,8 @@ import {
   Settings,
   ClipboardList,
   IndianRupee,
-  Handshake,
   FileText,
   Calculator,
-  Megaphone,
-  Receipt,
 } from "lucide-react";
 import BrandLogo from "../brand/BrandLogo";
 
@@ -41,7 +38,6 @@ const menuSections = [
       { label: "Branches", href: "/branches", icon: Building2 },
       { label: "Vehicles", href: "/vehicles", icon: Truck },
       { label: "Rates", href: "/rates", icon: IndianRupee },
-      { label: "Vendors", href: "/vendors", icon: Handshake },
     ],
   },
   {
@@ -49,7 +45,6 @@ const menuSections = [
     items: [
       { label: "Bookings", href: "/bookings", icon: ClipboardList },
       { label: "Rate Calculator", href: "/rate-calculator", icon: Calculator },
-      { label: "Marketing", href: "/marketing", icon: Megaphone },
       { label: "Manifests", href: "/manifests", icon: FileText },
       { label: "Tracking Updates", href: "/tracking-updates", icon: Truck },
       { label: "Loading", href: "/loading", icon: Package },
@@ -57,13 +52,6 @@ const menuSections = [
       { label: "Trips", href: "/trips", icon: Route },
       { label: "Deliveries", href: "/deliveries", icon: PackageCheck },
       { label: "POD", href: "/pod", icon: ShieldCheck },
-    ],
-  },
-  {
-    title: "Wallet",
-    items: [
-      { label: "Wallet Recharges", href: "/admin/wallet-recharges", icon: Receipt, adminOnly: true },
-      { label: "All Wallets", href: "/admin/wallets", icon: Wallet, adminOnly: true },
     ],
   },
   {
@@ -112,7 +100,7 @@ export default function Sidebar({ mobileOpen = false, collapsed = false, onClose
     )}
     <aside
       className={clsx(
-        "sidebar fixed inset-y-0 left-0 z-50 flex h-screen flex-col border-r border-white/10 bg-[#071B34] text-white duration-300",
+        "sidebar fixed inset-y-0 left-0 z-50 flex h-screen flex-col border-r border-white/10 bg-[#0B1F3A] text-white duration-300",
         "transition-[width,transform]",
         collapsed ? "w-60 lg:w-[72px]" : "w-60",
         mobileOpen
@@ -129,13 +117,21 @@ export default function Sidebar({ mobileOpen = false, collapsed = false, onClose
         <BrandLogo
           variant="lockup"
           height={46}
+          inverted
           className={clsx(collapsed && "lg:hidden")}
         />
-        <img
-          src="/brand/agc-logo.jpg"
-          alt="Assam Goods Carrier"
-          className={clsx("hidden h-[46px] w-auto object-contain", collapsed && "lg:block")}
-        />
+        <span
+          className={clsx(
+            "hidden shrink-0 items-center justify-center rounded-lg bg-white p-1.5 shadow-sm",
+            collapsed && "lg:inline-flex",
+          )}
+        >
+          <img
+            src="/brand/sbt-logo.png"
+            alt="Shri Balaji Transport"
+            className="h-[46px] w-auto object-contain"
+          />
+        </span>
       </div>
 
       <nav className="flex-1 overflow-y-auto scrollbar-thin px-3 py-4">
@@ -173,11 +169,11 @@ export default function Sidebar({ mobileOpen = false, collapsed = false, onClose
                         "flex cursor-pointer items-center rounded-xl py-2.5 transition-all",
                         collapsed ? "gap-3 px-4 lg:justify-center lg:gap-0 lg:px-0" : "gap-3 px-3",
                         active
-                          ? "bg-[#0B1F3A] text-white shadow-inner ring-1 ring-[#F97316]/70"
+                          ? "bg-red-600/15 text-white shadow-inner ring-1 ring-red-600/70"
                           : "text-slate-300 hover:bg-white/5 hover:text-white",
                       )}
                     >
-                      <item.icon className={clsx("h-5 w-5 shrink-0", active && "text-[#F97316]")} />
+                      <item.icon className={clsx("h-5 w-5 shrink-0", active && "text-[#DC2626]")} />
                       <span className={clsx("whitespace-nowrap text-sm", collapsed && "lg:hidden")}>{item.label}</span>
                     </div>
                   </Link>
@@ -190,7 +186,7 @@ export default function Sidebar({ mobileOpen = false, collapsed = false, onClose
     </aside>
     {tooltip && (
       <div
-        className="pointer-events-none fixed z-[60] hidden -translate-y-1/2 rounded-md bg-[#071B34] px-2.5 py-1 text-xs font-medium text-white shadow-lg lg:block"
+        className="pointer-events-none fixed z-[60] hidden -translate-y-1/2 rounded-md bg-[#0B1F3A] px-2.5 py-1 text-xs font-medium text-white shadow-lg lg:block"
         style={{ top: tooltip.top, left: tooltip.left }}
       >
         {tooltip.label}

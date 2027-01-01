@@ -6,12 +6,18 @@ import { AGC_PAYEE_NAME, AGC_UPI_ID, buildUpiUrl } from "@/lib/upiQr";
 
 const money = (value) => `₹${Number(value || 0).toFixed(2)}`;
 
-export default function LrUpiQr({ lrNumber, amount, size = 128, compact: compactLayout }) {
+export default function LrUpiQr({
+  lrNumber,
+  amount,
+  size = 128,
+  compact: compactLayout,
+  hideAmount = false,
+}) {
   const [dataUrl, setDataUrl] = useState("");
 
   useEffect(() => {
     const total = Number(amount) || 0;
-    if (!lrNumber || total <= 0) {
+    if (!lrNumber || (!hideAmount && total <= 0)) {
       setDataUrl("");
       return;
     }
@@ -20,6 +26,7 @@ export default function LrUpiQr({ lrNumber, amount, size = 128, compact: compact
       upiId: AGC_UPI_ID,
       payeeName: AGC_PAYEE_NAME,
       amount: total,
+      includeAmount: !hideAmount,
       note: `LR ${lrNumber}`,
     });
 
@@ -33,7 +40,7 @@ export default function LrUpiQr({ lrNumber, amount, size = 128, compact: compact
     })
       .then(setDataUrl)
       .catch(() => setDataUrl(""));
-  }, [lrNumber, amount, size]);
+  }, [lrNumber, amount, size, hideAmount]);
 
   if (!dataUrl) return null;
 
@@ -44,7 +51,7 @@ export default function LrUpiQr({ lrNumber, amount, size = 128, compact: compact
       <div className="lr-payment-qr" aria-label="UPI payment QR code">
         <div className="lr-payment-qr-label">Pay via UPI</div>
         <img src={dataUrl} alt="" className="lr-payment-qr-canvas" />
-        <div className="lr-payment-qr-amount">{money(amount)}</div>
+        {!hideAmount && <div className="lr-payment-qr-amount">{money(amount)}</div>}
         <div className="lr-payment-qr-upi">{AGC_UPI_ID}</div>
       </div>
     );

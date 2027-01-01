@@ -3,8 +3,8 @@
 import { Clock } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 
 export default function PendingApprovalPage() {
   const { data: session, status } = useSession();
@@ -15,7 +15,7 @@ export default function PendingApprovalPage() {
       <div className="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
         <div className="text-center">
           <h1 className="text-xl font-bold" style={{ color: NAVY }}>
-            Assam Goods Carrier
+            Shri Balaji Transport
           </h1>
           <p className="mt-1 text-sm text-slate-500">Account Verification</p>
         </div>
@@ -45,8 +45,8 @@ export default function PendingApprovalPage() {
 
           <div className="mt-4 w-full rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-left text-sm text-amber-900">
             ⏱ Usually takes 1-24 hours. For urgent approval, call us at{" "}
-            <a href="tel:8847428801" className="font-semibold underline underline-offset-2">
-              8847428801
+            <a href="tel:9876543210" className="font-semibold underline underline-offset-2">
+              9876543210
             </a>
             .
           </div>

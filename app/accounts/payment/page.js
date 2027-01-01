@@ -4,10 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import AppLayout from "../../../components/layout/AppLayout";
 import { partyNameOf, syncLedger } from "../page";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const money = (value) => `₹${Number(value || 0).toFixed(2)}`;
-const inputClass = "mt-1.5 h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-orange-300 focus:bg-white";
+const inputClass = "mt-1.5 h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-red-300 focus:bg-white";
 
 const readList = (key) => {
   try {
@@ -148,8 +148,8 @@ export default function PaymentPage() {
         </main>
         <section className="payment-receipt">
           <div>
-            <img src="/brand/agc-logo.jpg" alt="Assam Goods Carrier" className="receipt-logo" />
-            <h1>ASSAM GOODS CARRIER</h1>
+            <img src="/brand/sbt-logo.png" alt="Shri Balaji Transport" className="receipt-logo" />
+            <h1>SHRI BALAJI TRANSPORT</h1>
             <p>SAFE • RELIABLE • ON TIME</p>
             <h2>PAYMENT RECEIPT</h2>
             <p>Receipt No: {receipt.receiptNumber}</p>
@@ -161,7 +161,7 @@ export default function PaymentPage() {
             <p>LR Allocation: {receipt.allocations?.map((item) => `${item.lrNumber} ${money(item.amount)}`).join(", ") || "-"}</p>
             <div className="receipt-signature">Clerk Signature</div>
           </div>
-          <style jsx global>{`.payment-receipt{display:none}@media print{@page{size:A5 portrait;margin:10mm}.payment-screen{display:none!important}.payment-receipt{display:block!important;color:#071B34;font-family:Arial,Helvetica,sans-serif}.payment-receipt>div{border:1px solid #071B34;padding:10mm}.receipt-logo{display:block;height:18mm;width:auto;margin:0 auto 4mm}.payment-receipt h1{text-align:center;font-size:16pt;letter-spacing:1mm}.payment-receipt h2{text-align:center;color:#F97316;font-size:12pt;letter-spacing:1mm}.payment-receipt p{border-bottom:1px solid #cbd5e1;padding:4mm 0;font-size:10pt}.receipt-signature{margin-top:30mm;border-top:1px solid #071B34;padding-top:4mm;text-align:center;font-size:8pt}}`}</style>
+          <style jsx global>{`.payment-receipt{display:none}@media print{@page{size:A5 portrait;margin:10mm}.payment-screen{display:none!important}.payment-receipt{display:block!important;color:#0B1F3A;font-family:Arial,Helvetica,sans-serif}.payment-receipt>div{border:1px solid #0B1F3A;padding:10mm}.receipt-logo{display:block;height:18mm;width:auto;margin:0 auto 4mm}.payment-receipt h1{text-align:center;font-size:16pt;letter-spacing:1mm}.payment-receipt h2{text-align:center;color:#DC2626;font-size:12pt;letter-spacing:1mm}.payment-receipt p{border-bottom:1px solid #cbd5e1;padding:4mm 0;font-size:10pt}.receipt-signature{margin-top:30mm;border-top:1px solid #0B1F3A;padding-top:4mm;text-align:center;font-size:8pt}}`}</style>
         </section>
       </AppLayout>
     );
@@ -187,7 +187,7 @@ export default function PaymentPage() {
               {matches.length > 0 && (
                 <div className="absolute left-0 right-0 top-full z-20 overflow-hidden rounded-xl border bg-white shadow-lg">
                   {matches.map((customer) => (
-                    <button key={customer.id} type="button" onClick={() => { setForm((previous) => ({ ...previous, customerId: customer.id, lrNumber: "", amount: "" })); setSearch(""); }} className="block w-full px-3 py-2 text-left text-sm hover:bg-orange-50">{customer.name} · {customer.mobile || customer.id}</button>
+                    <button key={customer.id} type="button" onClick={() => { setForm((previous) => ({ ...previous, customerId: customer.id, lrNumber: "", amount: "" })); setSearch(""); }} className="block w-full px-3 py-2 text-left text-sm hover:bg-red-50">{customer.name} · {customer.mobile || customer.id}</button>
                   ))}
                 </div>
               )}
@@ -206,7 +206,7 @@ export default function PaymentPage() {
             <label className="mt-4 block text-xs font-semibold">Amount
               <input type="number" min="0.01" step="0.01" required value={form.amount} onChange={(e) => setForm((previous) => ({ ...previous, amount: e.target.value }))} className={inputClass} />
             </label>
-            <button type="button" onClick={fillFull} disabled={outstanding <= 0} className="mt-2 text-xs font-bold text-orange-600 disabled:opacity-40">Use full outstanding {outstanding > 0 ? `(${money(outstanding)})` : ""}</button>
+            <button type="button" onClick={fillFull} disabled={outstanding <= 0} className="mt-2 text-xs font-bold text-red-700 disabled:opacity-40">Use full outstanding {outstanding > 0 ? `(${money(outstanding)})` : ""}</button>
 
             <label className="mt-4 block text-xs font-semibold">Payment Mode
               <select value={form.mode} onChange={(e) => setForm((previous) => ({ ...previous, mode: e.target.value }))} className={inputClass}>

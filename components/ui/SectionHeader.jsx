@@ -16,7 +16,7 @@ export default function SectionHeader({
     >
       <div className="space-y-1">
         {eyebrow && (
-          <p className="text-xs font-semibold uppercase tracking-wider text-orange-600">
+          <p className="text-xs font-semibold uppercase tracking-wider text-red-700">
             {eyebrow}
           </p>
         )}

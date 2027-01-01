@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 
 export default function VehicleDetailsPage() {
   const params = useParams(); const [vehicle, setVehicle] = useState(null); const [sheets, setSheets] = useState([]);

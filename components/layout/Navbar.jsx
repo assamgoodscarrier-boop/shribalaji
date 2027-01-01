@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 
 function formatRole(role) {
-  if (role === "franchise") return "Franchise";
   if (role === "customer") return "Customer";
   if (role === "admin") return "Administrator";
   return "User";
@@ -61,7 +60,7 @@ export default function Navbar({
           <div
             className={`flex items-center gap-2 rounded-xl border bg-[#F5F7FA] px-3 py-2 transition-all ${
               searchFocused
-                ? "w-full max-w-xl border-orange-300 bg-white ring-2 ring-orange-100"
+                ? "w-full max-w-xl border-red-300 bg-white ring-2 ring-red-100"
                 : "w-full max-w-xl border-[#E5E7EB]"
             }`}
           >
@@ -82,7 +81,7 @@ export default function Navbar({
             aria-label="Notifications"
           >
             <Bell className="h-5 w-5" />
-            <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#F97316] ring-2 ring-white" />
+            <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#DC2626] ring-2 ring-white" />
           </button>
 
           <div className="relative">
@@ -90,7 +89,7 @@ export default function Navbar({
               onClick={() => setUserMenuOpen(!userMenuOpen)}
               className="flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-2 py-1.5 hover:bg-[#F5F7FA]"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#071B34] text-xs font-semibold text-white">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1F3A] text-xs font-semibold text-white">
                 <User className="h-4 w-4" />
               </div>
               <div className="hidden flex-col items-start leading-tight sm:flex">
@@ -147,11 +146,11 @@ export default function Navbar({
           aria-labelledby="logout-modal-title"
           className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-card-lg"
         >
-          <h2 id="logout-modal-title" className="text-lg font-bold text-[#071B34]">
+          <h2 id="logout-modal-title" className="text-lg font-bold text-[#0B1F3A]">
             Log out?
           </h2>
           <p className="mt-2 text-sm text-slate-600">
-            Are you sure you want to log out of AGC Manual ERP?
+            Are you sure you want to log out of SBT Manual ERP?
           </p>
           <div className="mt-6 flex justify-end gap-2">
             <button

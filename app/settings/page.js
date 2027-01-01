@@ -1,8 +1,8 @@
 import AppLayout from "../../components/layout/AppLayout";
 import ProfileSettings from "../../components/settings/ProfileSettings";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 
 export default function SettingsPage() {
   return (

@@ -7,8 +7,6 @@ import User from "@/models/User";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const ALLOWED_ROLES = new Set(["customer", "franchise"]);
-
 function serializeUser(doc) {
   if (!doc) return null;
   const row = typeof doc.toObject === "function" ? doc.toObject() : doc;
@@ -46,13 +44,7 @@ export async function GET(req) {
 
   await dbConnect();
 
-  const { searchParams } = new URL(req.url);
-  const roleFilter = searchParams.get("role");
-
-  const query = { role: { $in: ["customer", "franchise"] } };
-  if (roleFilter && ALLOWED_ROLES.has(roleFilter)) {
-    query.role = roleFilter;
-  }
+  const query = { role: "customer" };
 
   const users = await User.find(query)
     .select("-passwordHash")
@@ -78,22 +70,15 @@ export async function POST(req) {
   const name = String(body?.name || "").trim();
   const email = String(body?.email || "").trim().toLowerCase();
   const password = String(body?.password || "");
-  const role = String(body?.role || "").trim();
+  const role = "customer";
   const companyName = String(body?.companyName || "").trim();
   const gstNumber = String(body?.gstNumber || "").trim().toUpperCase();
   const phone = String(body?.phone || "").trim();
   const address = String(body?.address || "").trim();
 
-  if (!name || !email || !password || !role) {
+  if (!name || !email || !password) {
     return NextResponse.json(
-      { error: "name, email, password, and role are required." },
-      { status: 400 },
-    );
-  }
-
-  if (!ALLOWED_ROLES.has(role)) {
-    return NextResponse.json(
-      { error: 'role must be "customer" or "franchise".' },
+      { error: "name, email, and password are required." },
       { status: 400 },
     );
   }

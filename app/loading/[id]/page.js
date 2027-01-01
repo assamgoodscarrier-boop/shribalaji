@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import AppLayout from "@/components/layout/AppLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const money = (value) => `₹${Number(value || 0).toFixed(2)}`;
 
 function formatDate(value) {
@@ -113,7 +113,7 @@ export default function LoadingDetailsPage() {
                   type="button"
                   onClick={dispatch}
                   disabled={sheet.status === "Dispatched"}
-                  className="rounded-lg bg-[#0B1F33] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                  className="rounded-lg bg-[#0B1F3A] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
                 >
                   Dispatch Truck
                 </button>
@@ -176,9 +176,9 @@ export default function LoadingDetailsPage() {
         <section className="loading-print-only">
           <div className="manifest-paper">
             <div className="manifest-head">
-              <img src="/brand/agc-logo.jpg" alt="Assam Goods Carrier" className="manifest-logo-img" />
+              <img src="/brand/sbt-logo.png" alt="Shri Balaji Transport" className="manifest-logo-img" />
               <div>
-                <strong>ASSAM GOODS CARRIER</strong>
+                <strong>SHRI BALAJI TRANSPORT</strong>
                 <span>SAFE • RELIABLE • ON TIME · LOADING SHEET</span>
               </div>
               <b>{sheet.manifestNumber}</b>
@@ -229,7 +229,7 @@ export default function LoadingDetailsPage() {
               <span>Driver Signature</span>
               <span>Dispatch Approval</span>
             </div>
-            <footer>Assam Goods Carrier • Subject to Company Rules.</footer>
+            <footer>Shri Balaji Transport • Subject to Company Rules.</footer>
           </div>
         </section>
 
@@ -239,22 +239,22 @@ export default function LoadingDetailsPage() {
             @page { size: A4 portrait; margin: 12mm; }
             html, body { background: #fff !important; }
             .loading-details-screen { display: none !important; }
-            .loading-print-only { display: block !important; color: #0B1F33; font-family: Arial, Helvetica, sans-serif; }
-            .manifest-paper { width: 100%; box-sizing: border-box; border: 1px solid #0B1F33; padding: 7mm; overflow: hidden; }
-            .manifest-head { display: flex; align-items: center; gap: 5mm; border-bottom: 2px solid #0B1F33; padding-bottom: 5mm; }
+            .loading-print-only { display: block !important; color: #0B1F3A; font-family: Arial, Helvetica, sans-serif; }
+            .manifest-paper { width: 100%; box-sizing: border-box; border: 1px solid #0B1F3A; padding: 7mm; overflow: hidden; }
+            .manifest-head { display: flex; align-items: center; gap: 5mm; border-bottom: 2px solid #0B1F3A; padding-bottom: 5mm; }
             .manifest-logo-img { height: 16mm; width: auto; object-fit: contain; }
             .manifest-head strong { display: block; font-size: 17pt; letter-spacing: 0.5mm; }
             .manifest-head span { display: block; margin-top: 1mm; color: #64748b; font-size: 8pt; letter-spacing: 1mm; }
-            .manifest-head > b { margin-left: auto; color: #F97316; font-size: 15pt; }
+            .manifest-head > b { margin-left: auto; color: #DC2626; font-size: 15pt; }
             .manifest-meta, .manifest-driver { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; border-bottom: 1px solid #cbd5e1; padding: 4mm 0; font-size: 9pt; }
             .manifest-driver { grid-template-columns: repeat(3, 1fr); }
             .manifest-table { width: 100%; margin-top: 6mm; border-collapse: collapse; font-size: 8pt; }
             .manifest-table th, .manifest-table td { border: 1px solid #94a3b8; padding: 3mm 2mm; text-align: left; }
-            .manifest-table th { background: #0B1F33; color: #fff; font-size: 7pt; text-transform: uppercase; }
-            .manifest-total { display: flex; justify-content: space-between; margin-top: 6mm; padding: 4mm; background: #F97316; color: #fff; font-size: 10pt; font-weight: 800; }
+            .manifest-table th { background: #0B1F3A; color: #fff; font-size: 7pt; text-transform: uppercase; }
+            .manifest-total { display: flex; justify-content: space-between; margin-top: 6mm; padding: 4mm; background: #DC2626; color: #fff; font-size: 10pt; font-weight: 800; }
             .manifest-total strong { font-size: 14pt; }
             .manifest-signatures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15mm; margin-top: 35mm; }
-            .manifest-signatures span { border-top: 1px solid #0B1F33; padding-top: 4mm; text-align: center; font-size: 8pt; }
+            .manifest-signatures span { border-top: 1px solid #0B1F3A; padding-top: 4mm; text-align: center; font-size: 8pt; }
             .manifest-paper footer { margin-top: 8mm; border-top: 1px solid #cbd5e1; padding-top: 3mm; text-align: center; color: #64748b; font-size: 8pt; }
           }
         `}</style>

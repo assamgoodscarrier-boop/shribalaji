@@ -6,10 +6,10 @@ import { useParams } from "next/navigation";
 import AppLayout from "@/components/layout/AppLayout";
 import InvoicePrintLayout from "@/components/invoices/InvoicePrintLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const inputClass =
-  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 const money = (value) =>
   `₹${Number(value || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -31,7 +31,7 @@ function displayStatus(invoice) {
 function statusBadgeClass(status) {
   const map = {
     Paid: "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200",
-    Partial: "bg-orange-50 text-orange-800 ring-1 ring-orange-200",
+    Partial: "bg-red-50 text-red-900 ring-1 ring-red-200",
     Unpaid: "bg-red-50 text-red-800 ring-1 ring-red-200",
     Cancelled: "bg-slate-100 text-slate-600 ring-1 ring-slate-200",
   };
@@ -239,7 +239,7 @@ export default function InvoiceDetailPage() {
           <nav>
             <Link
               href="/invoices"
-              className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 hover:text-orange-600"
+              className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 hover:text-red-700"
             >
               ← Invoices
             </Link>
@@ -373,7 +373,7 @@ export default function InvoiceDetailPage() {
                   <Link
                     key={lr}
                     href={`/bookings/${encodeURIComponent(lr)}`}
-                    className="rounded-lg bg-orange-50 px-2.5 py-1 text-sm font-bold text-orange-700 ring-1 ring-orange-100 hover:bg-orange-100"
+                    className="rounded-lg bg-red-50 px-2.5 py-1 text-sm font-bold text-red-800 ring-1 ring-red-100 hover:bg-red-100"
                   >
                     {lr}
                   </Link>

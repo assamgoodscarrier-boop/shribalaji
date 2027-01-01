@@ -4,10 +4,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import AppLayout from "@/components/layout/AppLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const inputClass =
-  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 const money = (value) =>
   `₹${Number(value || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -275,9 +275,9 @@ function LocalCartagePage() {
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Entries</p>
             <p className="mt-2 text-xl font-bold" style={{ color: NAVY }}>{entries.length}</p>
           </div>
-          <div className="rounded-2xl border border-orange-200 bg-orange-50 p-5 shadow-sm sm:col-span-2 lg:col-span-1">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-orange-800/80">Monthly total</p>
-            <p className="mt-2 text-2xl font-bold text-orange-900">{money(monthlyTotal)}</p>
+          <div className="rounded-2xl border border-red-200 bg-red-50 p-5 shadow-sm sm:col-span-2 lg:col-span-1">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-red-900/80">Monthly total</p>
+            <p className="mt-2 text-2xl font-bold text-red-950">{money(monthlyTotal)}</p>
           </div>
         </div>
 
@@ -287,7 +287,7 @@ function LocalCartagePage() {
               {editingId ? "Edit cartage entry" : "Add cartage entry"}
             </h2>
             {editingId && (
-              <button type="button" onClick={resetForm} className="text-sm font-semibold text-slate-500 hover:text-orange-600">
+              <button type="button" onClick={resetForm} className="text-sm font-semibold text-slate-500 hover:text-red-700">
                 Cancel edit
               </button>
             )}
@@ -358,7 +358,7 @@ function LocalCartagePage() {
                 value={form.notes}
                 onChange={(e) => setForm((prev) => ({ ...prev, notes: e.target.value }))}
                 rows={2}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-orange-300 focus:bg-white"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-red-300 focus:bg-white"
               />
             </label>
             <div className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600 md:col-span-2 lg:col-span-2">
@@ -400,12 +400,12 @@ function LocalCartagePage() {
                   </tr>
                 ) : entries.length ? (
                   entries.map((entry) => (
-                    <tr key={entry.id} className="hover:bg-orange-50/30">
+                    <tr key={entry.id} className="hover:bg-red-50/30">
                       <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-700">{formatRowDate(entry.date)}</td>
                       <td className="px-5 py-4">
                         <Link
                           href={`/bookings/${encodeURIComponent(entry.lrNumber)}`}
-                          className="text-sm font-bold hover:text-orange-600"
+                          className="text-sm font-bold hover:text-red-700"
                           style={{ color: NAVY }}
                         >
                           {entry.lrNumber}
@@ -423,7 +423,7 @@ function LocalCartagePage() {
                         {entry.notes || "—"}
                       </td>
                       <td className="whitespace-nowrap px-5 py-4 text-xs font-bold">
-                        <button type="button" onClick={() => startEdit(entry)} className="mr-3 text-[#0B1F33] hover:text-orange-600">
+                        <button type="button" onClick={() => startEdit(entry)} className="mr-3 text-[#0B1F3A] hover:text-red-700">
                           Edit
                         </button>
                         <button type="button" onClick={() => deleteEntry(entry)} className="text-red-600 hover:text-red-700">

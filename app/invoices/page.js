@@ -4,10 +4,10 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import AppLayout from "@/components/layout/AppLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const inputClass =
-  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-orange-300 focus:bg-white";
+  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-red-300 focus:bg-white";
 
 const money = (value) =>
   `₹${Number(value || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -122,7 +122,7 @@ export default function InvoicesPage() {
                     </tr>
                   ) : invoices.length ? (
                     invoices.map((invoice) => (
-                      <tr key={invoice.id || invoice.invoiceNumber} className="hover:bg-orange-50/30">
+                      <tr key={invoice.id || invoice.invoiceNumber} className="hover:bg-red-50/30">
                         <td className="px-5 py-4 text-sm font-bold" style={{ color: NAVY }}>{invoice.invoiceNumber}</td>
                         <td className="px-5 py-4 text-sm text-slate-600">{formatDate(invoice.invoiceDate || invoice.createdAt)}</td>
                         <td className="px-5 py-4 text-sm font-semibold text-slate-800">{invoice.customerName}</td>
@@ -142,7 +142,7 @@ export default function InvoicesPage() {
                         <td className="px-5 py-4 text-xs font-bold">
                           <Link
                             href={`/invoices/${encodeURIComponent(invoice.invoiceNumber)}`}
-                            className="text-orange-600 hover:text-orange-700"
+                            className="text-red-700 hover:text-red-800"
                           >
                             View / Print
                           </Link>

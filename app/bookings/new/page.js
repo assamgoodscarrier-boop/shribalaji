@@ -13,13 +13,13 @@ import { INDIA_CITY_OPTIONS } from "@/lib/indiaCities";
 import { loadRatesWithMigration } from "@/lib/rateClient";
 import { godownFieldsFromRateMaster } from "@/lib/rateStationMatch";
 
-const NAVY = "#071B34";
+const NAVY = "#0B1F3A";
 const NAVY_LIGHT = "#14304D";
-const ORANGE = "#F97316";
+const ORANGE = "#DC2626";
 const FIRST_LR_NUMBER = 7900000001;
 const COD_HANDLING_FEE = 100;
 const HAMALI_PER_PACKAGE = 5;
-const DEFAULT_LR_CODE = "AGC";
+const DEFAULT_LR_CODE = "SBT";
 const DEFAULT_BOOKING_BRANCH = "Panchkula, Haryana";
 const CONSIGNEE_ID_TYPES = ["GST", "PAN", "Aadhaar"];
 
@@ -120,7 +120,7 @@ const SectionCard = ({ title, subtitle, children, icon }) => (
     <div className="flex items-start gap-3 border-b border-gray-50 px-6 py-4">
       <div
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-        style={{ backgroundColor: "rgba(249,115,22,0.1)", color: ORANGE }}
+        style={{ backgroundColor: "rgba(220, 38, 38,0.1)", color: ORANGE }}
       >
         {icon}
       </div>
@@ -1391,10 +1391,10 @@ export default function NewBookingPage() {
   }, [form, rateMaster]);
 
   // Compact operator inputs for counter-style booking screen
-  const inp = "w-full h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-[14px] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  const inp = "w-full h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-[14px] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
   const inpRo = "w-full h-[42px] cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-3 text-[14px] font-medium text-slate-600";
-  const smInp = "w-full h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-[14px] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
-  const ta = "w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[14px] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100 resize-none";
+  const smInp = "w-full h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 text-[14px] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
+  const ta = "w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[14px] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100 resize-none";
   const chev = "appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%236b7280%22%3E%3Cpath%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20d%3D%22M19%209l-7%207-7-7%22%2F%3E%3C%2Fsvg%3E')] bg-[length:18px_18px] bg-[right_12px_center] bg-no-repeat pr-9";
   const sel = inp + " " + chev;
 
@@ -1414,26 +1414,26 @@ export default function NewBookingPage() {
                   <span style={{ color: NAVY }}>{isEditMode ? "Edit Booking" : "New LTL Booking"}</span>
                 </div>
                 <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: ORANGE }}>
-                  AGC Counter Booking
+                  SBT Counter Booking
                 </p>
                 <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl" style={{ color: NAVY }}>
                   {isEditMode ? "Edit Booking" : "New LTL Booking"}
                 </h1>
                 <p className="mt-1 text-sm text-gray-500">
-                  Assam Goods Carrier — Less Than Truck Load booking
+                  Shri Balaji Transport — Less Than Truck Load booking
                 </p>
               </div>
             </div>
 
             <form onSubmit={handleSubmit} onKeyDown={handleFieldKeyDown} className="mx-auto max-w-[1500px] space-y-3 text-[14px]">
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#0B1F33] shadow-sm">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#0B1F3A] shadow-sm">
                 <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                   <div>
                     <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300">Booking counter</p>
                     <h2 className="mt-1 text-base font-semibold text-white">LTL Booking</h2>
                   </div>
                   <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-200">
-                    <span className="h-2 w-2 rounded-full bg-orange-400" />
+                    <span className="h-2 w-2 rounded-full bg-red-500" />
                     Live booking
                   </div>
                 </div>
@@ -1473,7 +1473,7 @@ export default function NewBookingPage() {
                       value={form.lrNumber}
                       onChange={handleLrNumberChange}
                       placeholder={lrMode === "automatic" && !isEditMode ? "Auto-generated on save" : "79XXXXXXXX"}
-                      className={isEditMode || lrMode === "automatic" ? "w-full h-[42px] rounded-lg border border-white/10 bg-slate-200/10 px-3 text-[14px] text-white placeholder:text-slate-400 cursor-not-allowed" : "w-full h-[42px] rounded-lg border border-white/10 bg-white/5 px-3 text-[14px] text-white placeholder:text-slate-400 outline-none transition focus:border-orange-300 focus:ring-2 focus:ring-orange-500/30"}
+                      className={isEditMode || lrMode === "automatic" ? "w-full h-[42px] rounded-lg border border-white/10 bg-slate-200/10 px-3 text-[14px] text-white placeholder:text-slate-400 cursor-not-allowed" : "w-full h-[42px] rounded-lg border border-white/10 bg-white/5 px-3 text-[14px] text-white placeholder:text-slate-400 outline-none transition focus:border-red-300 focus:ring-2 focus:ring-red-600/30"}
                     />
                     {!isEditMode && lrMode === "automatic" ? (
                       <p className="mt-1.5 text-[10px] text-slate-400">
@@ -1498,7 +1498,7 @@ export default function NewBookingPage() {
                       name="bookingDate"
                       value={form.bookingDate}
                       onChange={handleChange("bookingDate")}
-                      className="w-full h-[42px] rounded-lg border border-white/10 bg-white/5 px-3 text-[14px] text-white outline-none transition focus:border-orange-300 focus:ring-2 focus:ring-orange-500/30 [color-scheme:dark]"
+                      className="w-full h-[42px] rounded-lg border border-white/10 bg-white/5 px-3 text-[14px] text-white outline-none transition focus:border-red-300 focus:ring-2 focus:ring-red-600/30 [color-scheme:dark]"
                     />
                   </div>
 
@@ -1524,7 +1524,7 @@ export default function NewBookingPage() {
                       name="bookingTime"
                       value={form.bookingTime}
                       onChange={handleBookingTimeChange}
-                      className="w-full h-[42px] rounded-lg border border-white/10 bg-white/5 px-3 text-[14px] text-white outline-none transition focus:border-orange-300 focus:ring-2 focus:ring-orange-500/30 [color-scheme:dark]"
+                      className="w-full h-[42px] rounded-lg border border-white/10 bg-white/5 px-3 text-[14px] text-white outline-none transition focus:border-red-300 focus:ring-2 focus:ring-red-600/30 [color-scheme:dark]"
                     />
                   </div>
                 </div>
@@ -1557,7 +1557,7 @@ export default function NewBookingPage() {
                       {customerMatches("consignor").length > 0 && (
                         <div className="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg">
                           {customerMatches("consignor").map((customer) => (
-                            <button key={customer.id} type="button" onClick={() => selectCustomer("consignor", customer)} className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-orange-50">
+                            <button key={customer.id} type="button" onClick={() => selectCustomer("consignor", customer)} className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-red-50">
                               <span className="font-semibold text-slate-800">{customer.name}</span>
                               <span className="text-xs text-slate-500">{customer.mobile}</span>
                             </button>
@@ -1565,7 +1565,7 @@ export default function NewBookingPage() {
                         </div>
                       )}
                       {form.consignorName.trim() && customerMatches("consignor").length === 0 && customerSearchRole === "consignor" && (
-                        <button type="button" onClick={() => saveNewCustomer("consignor")} className="mt-1 text-xs font-semibold text-orange-600 hover:text-orange-700">Save New Customer</button>
+                        <button type="button" onClick={() => saveNewCustomer("consignor")} className="mt-1 text-xs font-semibold text-red-700 hover:text-red-800">Save New Customer</button>
                       )}
                     </div>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1577,7 +1577,7 @@ export default function NewBookingPage() {
                         <div className="relative">
                           <input type="text" inputMode="numeric" placeholder="000000" maxLength={6} value={form.consignorPincode} onChange={handlePincodeChange("consignor")} className={inp} />
                           {pincodeLoading.consignor && (
-                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-orange-600 animate-pulse">Looking up…</span>
+                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-red-700 animate-pulse">Looking up…</span>
                           )}
                         </div>
                         {pincodeErrors.consignor && <p className="mt-1 text-[11px] font-medium text-red-600">{pincodeErrors.consignor}</p>}
@@ -1631,7 +1631,7 @@ export default function NewBookingPage() {
                       {customerMatches("consignee").length > 0 && (
                         <div className="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg">
                           {customerMatches("consignee").map((customer) => (
-                            <button key={customer.id} type="button" onClick={() => selectCustomer("consignee", customer)} className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-orange-50">
+                            <button key={customer.id} type="button" onClick={() => selectCustomer("consignee", customer)} className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-red-50">
                               <span className="font-semibold text-slate-800">{customer.name}</span>
                               <span className="text-xs text-slate-500">{customer.mobile}</span>
                             </button>
@@ -1639,7 +1639,7 @@ export default function NewBookingPage() {
                         </div>
                       )}
                       {form.consigneeName.trim() && customerMatches("consignee").length === 0 && customerSearchRole === "consignee" && (
-                        <button type="button" onClick={() => saveNewCustomer("consignee")} className="mt-1 text-xs font-semibold text-orange-600 hover:text-orange-700">Save New Customer</button>
+                        <button type="button" onClick={() => saveNewCustomer("consignee")} className="mt-1 text-xs font-semibold text-red-700 hover:text-red-800">Save New Customer</button>
                       )}
                     </div>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1675,7 +1675,7 @@ export default function NewBookingPage() {
                         <div className="relative">
                           <input type="text" inputMode="numeric" placeholder="000000" maxLength={6} value={form.consigneePincode} onChange={handlePincodeChange("consignee")} className={inp} />
                           {pincodeLoading.consignee && (
-                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-orange-600 animate-pulse">Looking up…</span>
+                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-red-700 animate-pulse">Looking up…</span>
                           )}
                         </div>
                         {pincodeErrors.consignee && <p className="mt-1 text-[11px] font-medium text-red-600">{pincodeErrors.consignee}</p>}
@@ -1710,7 +1710,7 @@ export default function NewBookingPage() {
                     <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Route</p>
                     <h3 className="text-base font-semibold text-slate-900">Movement plan</h3>
                   </div>
-                  <div className="rounded-lg bg-orange-50 p-1.5 text-orange-600">
+                  <div className="rounded-lg bg-red-50 p-1.5 text-red-700">
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
                   </div>
                 </div>
@@ -1729,7 +1729,7 @@ export default function NewBookingPage() {
                       />
                       {routeLoading.from && (
                         <span className="pointer-events-none absolute right-3 top-[11px]">
-                          <svg className="h-4 w-4 animate-spin text-orange-500" viewBox="0 0 24 24" fill="none" aria-hidden>
+                          <svg className="h-4 w-4 animate-spin text-red-600" viewBox="0 0 24 24" fill="none" aria-hidden>
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                           </svg>
@@ -1743,7 +1743,7 @@ export default function NewBookingPage() {
                     </div>
                     {routeError.from && <p className="mt-1 text-xs text-red-500">{routeError.from}</p>}
                   </Field>
-                  <div className="hidden md:flex md:items-center md:justify-center md:pt-6"><div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-orange-200 bg-orange-50 text-orange-600"><svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></div></div>
+                  <div className="hidden md:flex md:items-center md:justify-center md:pt-6"><div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-red-200 bg-red-50 text-red-700"><svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></div></div>
                   <Field label="Destination">
                     <div className="relative">
                       <SearchableSelect
@@ -1758,7 +1758,7 @@ export default function NewBookingPage() {
                       />
                       {routeLoading.to && (
                         <span className="pointer-events-none absolute right-3 top-[11px]">
-                          <svg className="h-4 w-4 animate-spin text-orange-500" viewBox="0 0 24 24" fill="none" aria-hidden>
+                          <svg className="h-4 w-4 animate-spin text-red-600" viewBox="0 0 24 24" fill="none" aria-hidden>
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                           </svg>
@@ -1772,7 +1772,7 @@ export default function NewBookingPage() {
                     </div>
                     {routeError.to && <p className="mt-1 text-xs text-red-500">{routeError.to}</p>}
                   </Field>
-                  <div className="hidden md:flex md:items-center md:justify-center md:pt-6"><div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-orange-200 bg-orange-50 text-orange-600"><svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg></div></div>
+                  <div className="hidden md:flex md:items-center md:justify-center md:pt-6"><div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-red-200 bg-red-50 text-red-700"><svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg></div></div>
                   <Field label="Delivery At">
                     <SearchableSelect
                       value={form.deliveryAt}
@@ -1799,7 +1799,7 @@ export default function NewBookingPage() {
                         onClick={() => setForm((prev) => ({ ...prev, handlingType: "fm" }))}
                         className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                           form.handlingType === "fm" || !form.handlingType
-                            ? "bg-[#071B34] text-white"
+                            ? "bg-[#0B1F3A] text-white"
                             : "text-slate-600 hover:bg-slate-50"
                         }`}
                       >
@@ -1810,7 +1810,7 @@ export default function NewBookingPage() {
                         onClick={() => setForm((prev) => ({ ...prev, handlingType: "selfdrop" }))}
                         className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                           form.handlingType === "selfdrop"
-                            ? "bg-orange-500 text-white"
+                            ? "bg-red-600 text-white"
                             : "text-slate-600 hover:bg-slate-50"
                         }`}
                       >
@@ -1833,7 +1833,7 @@ export default function NewBookingPage() {
                         onClick={() => setForm((prev) => ({ ...prev, deliveryType: "door" }))}
                         className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                           form.deliveryType === "door" || !form.deliveryType
-                            ? "bg-[#071B34] text-white"
+                            ? "bg-[#0B1F3A] text-white"
                             : "text-slate-600 hover:bg-slate-50"
                         }`}
                       >
@@ -1856,7 +1856,7 @@ export default function NewBookingPage() {
                         }}
                         className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                           form.deliveryType === "godown"
-                            ? "bg-orange-500 text-white"
+                            ? "bg-red-600 text-white"
                             : "text-slate-600 hover:bg-slate-50"
                         }`}
                       >
@@ -1871,9 +1871,9 @@ export default function NewBookingPage() {
                   </div>
                 </div>
                   {form.deliveryType === "godown" && (
-                    <div className="mt-4 grid gap-3 rounded-xl border border-orange-200 bg-orange-50/40 p-3 sm:grid-cols-2">
+                    <div className="mt-4 grid gap-3 rounded-xl border border-red-200 bg-red-50/40 p-3 sm:grid-cols-2">
                       <div className="sm:col-span-2">
-                        <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-orange-700">
+                        <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-red-800">
                           Godown Address
                         </label>
                         <input
@@ -1881,11 +1881,11 @@ export default function NewBookingPage() {
                           value={form.godownAddress || ""}
                           onChange={(e) => setForm({ ...form, godownAddress: e.target.value })}
                           placeholder="Auto-filled from rate master"
-                          className="w-full rounded-xl border border-orange-200 bg-white px-3 py-2 text-sm outline-none focus:border-orange-400"
+                          className="w-full rounded-xl border border-red-200 bg-white px-3 py-2 text-sm outline-none focus:border-red-500"
                         />
                       </div>
                       <div>
-                        <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-orange-700">
+                        <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-red-800">
                           Godown Mobile
                         </label>
                         <input
@@ -1893,7 +1893,7 @@ export default function NewBookingPage() {
                           value={form.godownMobile || ""}
                           onChange={(e) => setForm({ ...form, godownMobile: e.target.value })}
                           placeholder="Auto-filled from rate master"
-                          className="w-full rounded-xl border border-orange-200 bg-white px-3 py-2 text-sm outline-none focus:border-orange-400"
+                          className="w-full rounded-xl border border-red-200 bg-white px-3 py-2 text-sm outline-none focus:border-red-500"
                         />
                       </div>
                     </div>
@@ -1938,7 +1938,7 @@ export default function NewBookingPage() {
                       <span className="flex w-full items-center justify-between gap-2">
                         <span>COD Amount</span>
                         {(Number(form.codAmount) || 0) > 0 ? (
-                          <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-orange-700">
+                          <span className="rounded-full bg-red-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-red-800">
                             COD
                           </span>
                         ) : (
@@ -2035,7 +2035,7 @@ export default function NewBookingPage() {
                           <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-700">Manual</span>
                         )}
                         {rateBadge === "auto-customer" && (
-                          <span className="rounded-full bg-orange-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-orange-700">Customer Rate</span>
+                          <span className="rounded-full bg-red-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-red-800">Customer Rate</span>
                         )}
                         {rateBadge === "auto-general" && (
                           <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-700">General Rate</span>
@@ -2059,7 +2059,7 @@ export default function NewBookingPage() {
                       </div>
                       <p className="mt-1 text-[11px] text-slate-500">{freightRateHint}</p>
                       {form.freightManuallyEdited && (
-                        <button type="button" onClick={handleFreightAutoRecalculate} className="mt-1 text-[11px] font-semibold text-orange-600 hover:text-orange-700">
+                        <button type="button" onClick={handleFreightAutoRecalculate} className="mt-1 text-[11px] font-semibold text-red-700 hover:text-red-800">
                           Recalculate from rate
                         </button>
                       )}
@@ -2068,12 +2068,12 @@ export default function NewBookingPage() {
                           FM charges: ₹{(Number(form.fmChargeRate) || 1.5).toFixed(2)}/kg × {chargedWeight.toFixed(2)} kg = ₹{fmChargeAmount.toFixed(2)}
                         </p>
                       )}
-                      <label className="mt-3 flex cursor-pointer items-center gap-2 rounded-lg border border-orange-300 bg-orange-50 px-3 py-2 text-xs font-semibold text-orange-900">
+                      <label className="mt-3 flex cursor-pointer items-center gap-2 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-xs font-semibold text-red-950">
                         <input
                           type="checkbox"
                           checked={hideFreightOnPrint}
                           onChange={(event) => setHideFreightOnPrint(event.target.checked)}
-                          className="h-4 w-4 accent-orange-600"
+                          className="h-4 w-4 accent-red-700"
                         />
                         <span>Hide Freight on Print (Show PAID)</span>
                       </label>
@@ -2131,7 +2131,7 @@ export default function NewBookingPage() {
                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
                       <label className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
                         <span>COD Charge</span>
-                        <span className="rounded-full bg-orange-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-orange-700">Auto</span>
+                        <span className="rounded-full bg-red-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-red-800">Auto</span>
                       </label>
                       <div className="relative">
                         <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-base font-semibold text-slate-400">₹</span>
@@ -2171,13 +2171,13 @@ export default function NewBookingPage() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-orange-200 bg-orange-50 p-4 shadow-sm">
+                <div className="rounded-2xl border border-red-200 bg-red-50 p-4 shadow-sm">
                   <div className="mb-3 flex items-center justify-between">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-orange-700">Total</p>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-red-800">Total</p>
                       <h3 className="text-base font-semibold text-slate-900">Amount due</h3>
                     </div>
-                    <div className="rounded-lg bg-white/80 p-1.5 text-orange-600">
+                    <div className="rounded-lg bg-white/80 p-1.5 text-red-700">
                       <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                     </div>
                   </div>
@@ -2229,7 +2229,7 @@ export default function NewBookingPage() {
                       <div className="my-2 border-t border-dashed border-slate-200" />
                     </div>
 
-                    <div className="mt-2 flex items-center justify-between rounded-lg bg-[#071B34] px-4 py-3 text-white">
+                    <div className="mt-2 flex items-center justify-between rounded-lg bg-[#0B1F3A] px-4 py-3 text-white">
                       <span className="text-sm font-semibold">Grand Total</span>
                       <span className="text-lg font-bold">₹{grandTotal.toFixed(2)}</span>
                     </div>
@@ -2239,7 +2239,7 @@ export default function NewBookingPage() {
                     <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-600">Payment</label>
                     <div className="grid grid-cols-3 gap-2">
                       {['to_pay','paid','tbb'].map((v) => (
-                        <button key={v} type="button" name={v === "to_pay" ? "paymentType" : undefined} onClick={() => setForm((p)=>({...p,paymentType:v}))} className={`h-[42px] rounded-lg text-[13px] font-semibold transition ${form.paymentType===v ? "bg-[#0B1F33] text-white shadow-sm" : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}>
+                        <button key={v} type="button" name={v === "to_pay" ? "paymentType" : undefined} onClick={() => setForm((p)=>({...p,paymentType:v}))} className={`h-[42px] rounded-lg text-[13px] font-semibold transition ${form.paymentType===v ? "bg-[#0B1F3A] text-white shadow-sm" : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}>
                           {v === 'to_pay' ? 'To Pay' : v === 'paid' ? 'Paid' : 'TBB'}
                         </button>
                       ))}
@@ -2252,10 +2252,10 @@ export default function NewBookingPage() {
                 <button type="button" onClick={handleReset} className="inline-flex h-[42px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-[14px] font-semibold text-slate-700 hover:bg-slate-50">
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>Reset
                 </button>
-                <button type="submit" className="inline-flex h-[42px] items-center gap-2 rounded-xl px-6 text-[14px] font-semibold text-white hover:opacity-90" style={{ backgroundColor: ORANGE, boxShadow: "0 10px 22px -8px rgba(249,115,22,0.6)" }}>
+                <button type="submit" className="inline-flex h-[42px] items-center gap-2 rounded-xl px-6 text-[14px] font-semibold text-white hover:opacity-90" style={{ backgroundColor: ORANGE, boxShadow: "0 10px 22px -8px rgba(220, 38, 38,0.6)" }}>
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>{isEditMode ? "Update & Print LR" : "Save & Print LR"}
                 </button>
-                <button type="button" onClick={handlePrint} className="inline-flex h-[42px] items-center gap-2 rounded-xl border border-[#0B1F33] bg-white px-5 text-[14px] font-semibold text-[#0B1F33] hover:bg-slate-50">
+                <button type="button" onClick={handlePrint} className="inline-flex h-[42px] items-center gap-2 rounded-xl border border-[#0B1F3A] bg-white px-5 text-[14px] font-semibold text-[#0B1F3A] hover:bg-slate-50">
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2m-12 0v3h12v-3M6 13h12" /></svg>Print LR
                 </button>
               </div>

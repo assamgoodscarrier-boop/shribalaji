@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
-const inputClass = "mt-1.5 h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-orange-300 focus:bg-white";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
+const inputClass = "mt-1.5 h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-red-300 focus:bg-white";
 
 const nextTripId = (trips) => {
   const next = trips.reduce((max, trip) => Math.max(max, Number(String(trip.tripId || "").replace("TRIP", "")) || 0), 0) + 1;

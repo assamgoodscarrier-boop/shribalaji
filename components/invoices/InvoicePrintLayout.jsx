@@ -21,9 +21,9 @@ export default function InvoicePrintLayout({ invoice }) {
       <div className="sheet">
         <header className="inv-header">
           <div className="brand">
-            <img src="/brand/agc-logo.jpg" alt="Assam Goods Carrier" className="logo-img" />
+            <img src="/brand/sbt-logo.png" alt="Shri Balaji Transport" className="logo-img" />
             <div>
-              <strong>{invoice.supplierName || "ASSAM GOODS CARRIER"}</strong>
+              <strong>{invoice.supplierName || "SHRI BALAJI TRANSPORT"}</strong>
               <span>TAX INVOICE · {isIntra ? "INTRA-STATE" : "INTER-STATE"}</span>
             </div>
           </div>
@@ -144,25 +144,25 @@ export default function InvoicePrintLayout({ invoice }) {
             left: 0;
             top: 0;
             width: 100%;
-            color: #0b1f33;
+            color: #0B1F3A;
             font-family: Arial, Helvetica, sans-serif;
             font-size: 9pt;
           }
-          .sheet { border: 1px solid #0b1f33; padding: 6mm; }
-          .inv-header { display: flex; justify-content: space-between; gap: 6mm; border-bottom: 2px solid #0b1f33; padding-bottom: 3mm; margin-bottom: 3mm; }
+          .sheet { border: 1px solid #0B1F3A; padding: 6mm; }
+          .inv-header { display: flex; justify-content: space-between; gap: 6mm; border-bottom: 2px solid #0B1F3A; padding-bottom: 3mm; margin-bottom: 3mm; }
           .brand { display: flex; gap: 3mm; align-items: center; }
           .logo-img { height: 14mm; width: auto; }
           .brand strong { display: block; font-size: 14pt; letter-spacing: 0.5mm; }
-          .brand span { display: block; color: #f97316; font-size: 7pt; letter-spacing: 0.4mm; margin-top: 1mm; }
+          .brand span { display: block; color: #DC2626; font-size: 7pt; letter-spacing: 0.4mm; margin-top: 1mm; }
           .meta { text-align: right; font-size: 8.5pt; line-height: 1.5; }
           .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-bottom: 3mm; }
-          .party { border: 1px solid #0b1f33; padding: 2.5mm; }
+          .party { border: 1px solid #0B1F3A; padding: 2.5mm; }
           .party h3 { margin: 0 0 1.5mm; font-size: 7pt; letter-spacing: 0.6mm; text-transform: uppercase; }
           .party p { margin: 0.8mm 0; font-size: 8.5pt; }
           .pos { display: flex; justify-content: space-between; margin-bottom: 2mm; font-size: 8.5pt; padding: 1.5mm 2mm; background: #f8fafc; border: 1px solid #cbd5e1; }
           table.lines { width: 100%; border-collapse: collapse; margin-bottom: 3mm; }
-          table.lines th, table.lines td { border: 1px solid #0b1f33; padding: 1.5mm; font-size: 7.5pt; text-align: left; }
-          table.lines th { background: #0b1f33; color: #fff; font-size: 7pt; }
+          table.lines th, table.lines td { border: 1px solid #0B1F3A; padding: 1.5mm; font-size: 7.5pt; text-align: left; }
+          table.lines th { background: #0B1F3A; color: #fff; font-size: 7pt; }
           .summary { display: flex; justify-content: flex-end; }
           .tax-table { width: 72mm; }
           .row { display: flex; justify-content: space-between; padding: 1mm 0; border-bottom: 1px solid #e2e8f0; }

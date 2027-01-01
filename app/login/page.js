@@ -7,12 +7,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import TransportScene from "@/components/login/TransportScene";
 import "@/components/login/login-scene.css";
 
-const NAVY = "#0B1F33";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 
 function homeForRole(role) {
   if (role === "customer") return "/customer/dashboard";
-  if (role === "franchise") return "/franchise/dashboard";
   return "/dashboard";
 }
 
@@ -74,8 +73,8 @@ function LoginFormCard({
   return (
     <div className="login-card">
       <div className="mb-6 lg:hidden">
-        <img src="/brand/agc-logo.jpg" alt="" className="mx-auto mb-3 h-14 w-auto object-contain" />
-        <h2 className="text-center text-lg font-bold text-slate-800">Sign in to AGC ERP</h2>
+        <img src="/brand/sbt-logo.png" alt="" className="mx-auto mb-3 h-14 w-auto object-contain" />
+        <h2 className="text-center text-lg font-bold text-slate-800">Sign in to SBT ERP</h2>
       </div>
       <div className="mb-6 hidden lg:block">
         <h2 className="text-xl font-bold" style={{ color: NAVY }}>Welcome back</h2>
@@ -101,7 +100,7 @@ function LoginFormCard({
               placeholder="admin@agc.in"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="block w-full rounded-lg border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+              className="block w-full rounded-lg border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-[#DC2626]"
             />
           </div>
         </div>
@@ -133,7 +132,7 @@ function LoginFormCard({
               placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="block w-full rounded-lg border border-slate-200 bg-white py-3 pl-10 pr-10 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+              className="block w-full rounded-lg border border-slate-200 bg-white py-3 pl-10 pr-10 text-sm text-slate-900 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-[#DC2626]"
             />
             <button
               type="button"
@@ -177,8 +176,8 @@ function LoginFormCard({
         <button
           type="submit"
           disabled={loading}
-          className="group relative flex w-full items-center justify-center gap-2 rounded-lg py-3 text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
-          style={{ backgroundColor: ORANGE, boxShadow: "0 8px 20px -6px rgba(249,115,22,0.5)" }}
+          className="group relative flex w-full items-center justify-center gap-2 rounded-lg bg-[#DC2626] py-3 text-sm font-semibold text-white transition-all duration-200 hover:scale-[1.02] hover:bg-red-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+          style={{ backgroundColor: ORANGE, boxShadow: "0 8px 20px -6px rgba(220, 38, 38,0.5)" }}
         >
           <span>{loading ? "Signing in…" : "Sign In"}</span>
           <svg className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
@@ -195,7 +194,7 @@ function LoginFormCard({
       </p>
 
       <p className="mt-4 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} Assam Goods Carrier
+        © {new Date().getFullYear()} Shri Balaji Transport
       </p>
     </div>
   );
@@ -271,7 +270,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#071B34] text-sm text-white/70">
+        <div className="flex min-h-screen items-center justify-center bg-[#0B1F3A] text-sm text-white/70">
           Loading…
         </div>
       }

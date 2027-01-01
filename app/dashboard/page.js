@@ -22,8 +22,8 @@ import {
 } from "lucide-react";
 import AppLayout from "../../components/layout/AppLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const REFRESH_MS = 60_000;
 
 const emptySnapshot = {
@@ -80,7 +80,7 @@ const activityTone = (title) => {
   const value = String(title || "").toLowerCase();
   if (value.includes("pod") || value.includes("delivered")) return { bg: "bg-emerald-50", fg: "text-emerald-600" };
   if (value.includes("hold") || value.includes("damaged")) return { bg: "bg-rose-50", fg: "text-rose-600" };
-  if (value.includes("picked") || value.includes("booked")) return { bg: "bg-orange-50", fg: "text-orange-600" };
+  if (value.includes("picked") || value.includes("booked")) return { bg: "bg-red-50", fg: "text-red-700" };
   return { bg: "bg-sky-50", fg: "text-sky-700" };
 };
 
@@ -172,17 +172,17 @@ export default function DashboardPage() {
 
   const kpis = [
     { label: "Today's Bookings", value: data.todayBookings, hint: "LRs created today", icon: ClipboardList, tone: "text-blue-600 bg-blue-50" },
-    { label: "In Transit", value: data.inTransit, hint: "Shipments on the road", icon: Truck, tone: "text-orange-600 bg-orange-50" },
+    { label: "In Transit", value: data.inTransit, hint: "Shipments on the road", icon: Truck, tone: "text-red-700 bg-red-50" },
     { label: "Delivered", value: data.delivered, hint: "Closed deliveries", icon: PackageCheck, tone: "text-green-600 bg-green-50" },
     { label: "Pending POD", value: data.pendingPod, hint: "Arrived without POD", icon: FileCheck2, tone: "text-emerald-600 bg-emerald-50" },
     { label: "Customers", value: data.customers, hint: "Saved parties (MongoDB)", icon: Users, tone: "text-indigo-600 bg-indigo-50" },
     { label: "Branches", value: data.branches, hint: "Origin branches with bookings", icon: Building2, tone: "text-slate-700 bg-slate-100" },
-    { label: "Total LRs", value: data.totalBookings, hint: "All bookings in system", icon: Truck, tone: "text-orange-600 bg-orange-50" },
+    { label: "Total LRs", value: data.totalBookings, hint: "All bookings in system", icon: Truck, tone: "text-red-700 bg-red-50" },
   ];
 
   const financeCards = [
     { label: "Outstanding", value: money(data.outstanding), hint: "To Pay + TBB remaining", icon: Wallet, tone: "text-rose-600 bg-rose-50" },
-    { label: "To Pay Pending", value: money(data.toPayPending), hint: "Consignee receivables", icon: IndianRupee, tone: "text-orange-600 bg-orange-50" },
+    { label: "To Pay Pending", value: money(data.toPayPending), hint: "Consignee receivables", icon: IndianRupee, tone: "text-red-700 bg-red-50" },
     { label: "TBB Pending", value: money(data.tbbPending), hint: "Consignor receivables", icon: Wallet, tone: "text-amber-600 bg-amber-50" },
     { label: "Vendor Payable", value: money(data.vendorPayable), hint: "Hire vehicle dues", icon: Truck, tone: "text-sky-700 bg-sky-50" },
   ];
@@ -190,7 +190,7 @@ export default function DashboardPage() {
   const statusRows = [
     { label: "Booked", value: data.booked, color: "#3B82F6" },
     { label: "Loaded", value: data.loaded, color: "#6366F1" },
-    { label: "In Transit", value: data.inTransit, color: "#F97316" },
+    { label: "In Transit", value: data.inTransit, color: "#DC2626" },
     { label: "Arrived", value: data.arrived, color: "#8B5CF6" },
     { label: "Delivered", value: data.delivered, color: "#22C55E" },
   ];
@@ -247,7 +247,7 @@ export default function DashboardPage() {
               </Link>
               <Link
                 href="/rate-calculator"
-                className="group flex items-center justify-center gap-2 rounded-2xl border-2 border-orange-500 bg-orange-500 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-orange-500/30 transition-all hover:bg-orange-600 hover:shadow-xl lg:px-5"
+                className="group flex items-center justify-center gap-2 rounded-2xl border-2 border-red-600 bg-red-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-red-600/30 transition-all hover:bg-red-700 hover:shadow-xl lg:px-5"
               >
                 <Calculator className="h-4 w-4 shrink-0" />
                 Rate Calculator

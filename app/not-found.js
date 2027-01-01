@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-navy-50/30 px-6">
       <div className="w-full max-w-md text-center animate-fade-in">
-        <div className="mb-6 inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-orange-50 text-orange-600">
+        <div className="mb-6 inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-red-50 text-red-700">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"

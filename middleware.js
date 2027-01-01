@@ -4,6 +4,18 @@ import { authConfig } from "./auth.config";
 
 const { auth } = NextAuth(authConfig);
 
+const PUBLIC_EXACT_PATHS = [
+  "/",
+  "/track",
+  "/rates",
+  "/coverage",
+  "/services",
+  "/about",
+  "/fleet",
+  "/network",
+  "/contact",
+];
+
 const PUBLIC_PATHS = [
   "/login",
   "/signup",
@@ -15,7 +27,6 @@ const PUBLIC_PATHS = [
   "/api/reset-password",
   "/api/auth",
   "/api/health",
-  "/api/marketing/cron",
 ];
 
 function applySecurityHeaders(response) {
@@ -37,7 +48,10 @@ function applySecurityHeaders(response) {
 }
 
 function isPublicPath(pathname) {
-  return PUBLIC_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+  return (
+    PUBLIC_EXACT_PATHS.includes(pathname) ||
+    PUBLIC_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`))
+  );
 }
 
 function isPortalAllowedPath(pathname, portalPrefix) {
@@ -56,21 +70,40 @@ export default auth((request) => {
   const status = request.auth?.user?.status;
 
   if (pathname === "/login" && request.auth) {
-    const home =
-      status === "pending_approval"
-        ? "/pending-approval"
-        : role === "customer"
-          ? "/customer/dashboard"
-          : role === "franchise"
-            ? "/franchise/dashboard"
-            : "/dashboard";
-    return applySecurityHeaders(NextResponse.redirect(new URL(home, request.url)));
+    if (status === "pending_approval") {
+      return applySecurityHeaders(
+        NextResponse.redirect(new URL("/pending-approval", request.url)),
+      );
+    }
+    if (role === "customer" || role === "admin") {
+      const home = role === "customer" ? "/customer/dashboard" : "/dashboard";
+      return applySecurityHeaders(NextResponse.redirect(new URL(home, request.url)));
+    }
   }
 
   if (!request.auth && !isPublic) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("callbackUrl", pathname);
     return applySecurityHeaders(NextResponse.redirect(loginUrl));
+  }
+
+  if (
+    request.auth &&
+    role !== "admin" &&
+    role !== "customer" &&
+    !isPublic
+  ) {
+    return applySecurityHeaders(
+      NextResponse.redirect(new URL("/login", request.url)),
+    );
+  }
+
+  if (request.auth && pathname === "/rates") {
+    if (role === "customer") {
+      return applySecurityHeaders(
+        NextResponse.redirect(new URL("/customer/dashboard", request.url)),
+      );
+    }
   }
 
   // Pending approval users: restrict to only pending-approval page and public auth routes
@@ -101,15 +134,9 @@ export default auth((request) => {
       );
     }
 
-    if (role === "franchise" && !isPortalAllowedPath(pathname, "/franchise")) {
-      return applySecurityHeaders(
-        NextResponse.redirect(new URL("/franchise/dashboard", request.url)),
-      );
-    }
-
     if (
       role === "admin" &&
-      (pathname.startsWith("/customer/dashboard") || pathname.startsWith("/franchise/dashboard"))
+      pathname.startsWith("/customer/dashboard")
     ) {
       return applySecurityHeaders(NextResponse.redirect(new URL("/dashboard", request.url)));
     }

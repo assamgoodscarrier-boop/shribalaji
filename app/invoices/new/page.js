@@ -4,9 +4,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import AppLayout from "@/components/layout/AppLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
-const inputClass = "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-orange-300 focus:bg-white";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
+const inputClass = "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-red-300 focus:bg-white";
 
 const money = (value) => `₹${Number(value || 0).toFixed(2)}`;
 
@@ -182,7 +182,7 @@ export default function NewInvoicePage() {
                       const taxable = grand > gstAmt ? grand - gstAmt : grand;
                       const lockedOut = Boolean(lockedCustomer) && customerKey(booking) !== lockedCustomer && !selected.includes(booking.lrNumber);
                       return (
-                        <tr key={booking.lrNumber} className={lockedOut ? "opacity-40" : "hover:bg-orange-50/30"}>
+                        <tr key={booking.lrNumber} className={lockedOut ? "opacity-40" : "hover:bg-red-50/30"}>
                           <td className="px-4 py-3">
                             <input type="checkbox" checked={selected.includes(booking.lrNumber)} disabled={lockedOut} onChange={() => toggle(booking)} />
                           </td>

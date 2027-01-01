@@ -58,7 +58,7 @@ export default function PartySearchSelect({
 
   // Keep trigger compact; booking form passes `inp` (h-[42px]) — do not apply that to the trigger.
   const triggerClass =
-    "flex h-8 min-h-8 w-full items-center justify-between gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-left text-xs text-slate-600 outline-none transition hover:border-orange-300 focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+    "flex h-8 min-h-8 w-full items-center justify-between gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-left text-xs text-slate-600 outline-none transition hover:border-red-300 focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 
   return (
     <div ref={boxRef} className="relative">
@@ -89,7 +89,7 @@ export default function PartySearchSelect({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by name, mobile, city…"
-              className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm outline-none focus:border-orange-400"
+              className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm outline-none focus:border-red-500"
               autoFocus
             />
           </div>
@@ -110,7 +110,7 @@ export default function PartySearchSelect({
                 key={party.id}
                 type="button"
                 onClick={() => handleSelect(party)}
-                className="block w-full border-b border-slate-100 px-3 py-2 text-left last:border-0 hover:bg-orange-50"
+                className="block w-full border-b border-slate-100 px-3 py-2 text-left last:border-0 hover:bg-red-50"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="truncate text-sm font-semibold text-slate-800">

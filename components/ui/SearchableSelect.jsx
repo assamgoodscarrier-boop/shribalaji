@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const defaultInputClass =
-  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-[14px] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-[14px] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 const isExactPincode = (value) => /^\d{6}$/.test(String(value || "").trim());
 const isPartialPincode = (value) => /^\d{1,5}$/.test(String(value || "").trim());
@@ -144,7 +144,7 @@ export default function SearchableSelect({
               role="option"
               aria-selected={index === highlightIndex}
               className={`flex w-full px-3 py-2 text-left text-sm ${
-                index === highlightIndex ? "bg-orange-50 text-slate-900" : "text-slate-700 hover:bg-slate-50"
+                index === highlightIndex ? "bg-red-50 text-slate-900" : "text-slate-700 hover:bg-slate-50"
               }`}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => selectOption(option)}

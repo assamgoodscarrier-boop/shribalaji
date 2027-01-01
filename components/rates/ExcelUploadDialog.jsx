@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 
 const ACCEPTED_EXTENSIONS = [".xlsx", ".xls", ".csv"];
 const ACCEPTED_MIME = new Set([
@@ -237,7 +237,7 @@ export default function ExcelUploadDialog({ open, onClose, onImport }) {
 
         <div className="space-y-4 px-6 py-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <label className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:border-orange-300 hover:bg-orange-50/40">
+            <label className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:border-red-300 hover:bg-red-50/40">
               <input
                 ref={inputRef}
                 type="file"

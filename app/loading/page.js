@@ -4,8 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import AppLayout from "../../components/layout/AppLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 
 function formatDate(value) {
   if (!value) return "-";
@@ -71,7 +71,7 @@ function LoadingPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search manifest, truck or route"
-            className="h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-orange-300 focus:bg-white"
+            className="h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-red-300 focus:bg-white"
           />
         </div>
 
@@ -94,11 +94,11 @@ function LoadingPage() {
                   </tr>
                 ) : visibleSheets.length ? (
                   visibleSheets.map((sheet) => (
-                    <tr key={sheet.id || sheet.manifestNumber} className="hover:bg-orange-50/30">
+                    <tr key={sheet.id || sheet.manifestNumber} className="hover:bg-red-50/30">
                       <td className="px-5 py-4">
                         <Link
                           href={`/loading/${encodeURIComponent(sheet.manifestNumber)}`}
-                          className="text-sm font-bold hover:text-orange-600"
+                          className="text-sm font-bold hover:text-red-700"
                           style={{ color: NAVY }}
                         >
                           {sheet.manifestNumber}
@@ -112,7 +112,7 @@ function LoadingPage() {
                       <td className="px-5 py-4 text-sm text-slate-700">{sheet.totalPackages ?? 0}</td>
                       <td className="px-5 py-4 text-sm text-slate-700">{Number(sheet.totalWeight || 0).toFixed(2)} KG</td>
                       <td className="px-5 py-4">
-                        <span className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-semibold text-orange-700">
+                        <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-800">
                           {statusLabel(sheet.status)}
                         </span>
                       </td>

@@ -6,8 +6,8 @@ import LrTermsHalf from "./LrTermsHalf";
 import { TRANSPORTER_ID } from "@/lib/constants";
 
 const LR_COPIES = [
-  { type: "CONSIGNOR", color: "#071B34", label: "CONSIGNOR COPY" },
-  { type: "CONSIGNEE", color: "#F97316", label: "CONSIGNEE COPY" },
+  { type: "CONSIGNOR", color: "#0B1F3A", label: "CONSIGNOR COPY" },
+  { type: "CONSIGNEE", color: "#DC2626", label: "CONSIGNEE COPY" },
 ];
 
 const money = (value) => `₹${Number(value || 0).toFixed(2)}`;
@@ -128,16 +128,16 @@ function LRCopy({
       <div className="lr-copy-inner">
       <header className="lr-h-company">
         <div className="lr-h-logo">
-          <img src="/brand/agc-logo.jpg" alt="" className="lr-logo-img" onError={(e) => { e.currentTarget.src = "/logo.svg"; }} />
+          <img src="/brand/sbt-logo.png" alt="" className="lr-logo-img" />
           <div className="lr-h-brand-text">
-            <strong className="lr-company-name">ASSAM GOODS CARRIER</strong>
+            <strong className="lr-company-name">SHRI BALAJI TRANSPORT</strong>
             <span className="lr-tagline">A UNIT OF SD ENTERPRISES</span>
           </div>
         </div>
         <div className="lr-h-details">
           <p>Head Office: PLOT NO. 5A IND AREA PHASE 2 PANCHKULA, Panchkula, Haryana - 134113</p>
-          <p>Ph: 8847428801 • info@assamgoodscarrier.com</p>
-          <p>www.assamgoodscarrier.com • GSTIN: 06HNAPM3923G1Z3</p>
+          <p>Ph: 9876543210</p>
+          <p>Shri Balaji Transport • GSTIN: 06HNAPM3923G1Z3</p>
           <p>TRANSPORTER ID: {TRANSPORTER_ID}</p>
         </div>
       </header>
@@ -169,7 +169,13 @@ function LRCopy({
             <Code128Barcode value={lrNumber} />
           </div>
         </div>
-        <LrUpiQr lrNumber={lrNumber} amount={grandTotalNum} size={120} compact />
+        <LrUpiQr
+          lrNumber={lrNumber}
+          amount={grandTotalNum}
+          size={120}
+          compact
+          hideAmount={hideFreightOnPrint}
+        />
       </div>
 
       <div className={`lr-route-row${form.deliveryType === "godown" ? " lr-route-row-godown" : ""}`}>
@@ -398,7 +404,7 @@ export default function LrPrintLayout(props) {
   const packageCount = Math.max(0, Math.floor(Number(goods?.packages || form?.noOfPackages || 1)));
 
   return (
-    <section className="lr-print-sheet" aria-label="Assam Goods Carrier LR print view">
+    <section className="lr-print-sheet" aria-label="Shri Balaji Transport LR print view">
       <div className="lr-print-container lr-print-container--portrait-dual">
         <div className="lr-print-page lr-print-page--bilty">
           <LRCopy copy={LR_COPIES[0]} {...copyProps} />
@@ -425,14 +431,11 @@ export default function LrPrintLayout(props) {
             <div key={`sticker-${i}`} className="lr-sticker">
               <div className="lr-sticker-header">
                 <img
-                  src="/brand/agc-logo.jpg"
+                  src="/brand/sbt-logo.png"
                   alt=""
                   className="lr-sticker-logo"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
                 />
-                <span className="lr-sticker-brand">ASSAM GOODS CARRIER</span>
+                <span className="lr-sticker-brand">SHRI BALAJI TRANSPORT</span>
                 <span className="lr-sticker-tag">A UNIT OF SD ENTERPRISES</span>
               </div>
 
@@ -442,8 +445,8 @@ export default function LrPrintLayout(props) {
               </div>
 
               <div className="lr-sticker-footer">
-                <span>Ph: 8847428801</span>
-                <span>www.assamgoodscarrier.com</span>
+                <span>Ph: 9876543210</span>
+                <span>Shri Balaji Transport</span>
                 <span>GSTIN: 06HNAPM3923G1Z3</span>
               </div>
             </div>

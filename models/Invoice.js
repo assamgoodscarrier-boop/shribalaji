@@ -41,8 +41,8 @@ const InvoiceSchema = new mongoose.Schema(
     customerState: { type: String, default: "" },
     customerPincode: { type: String, default: "" },
 
-    // Supplier (AGC)
-    supplierName: { type: String, default: "ASSAM GOODS CARRIER" },
+    // Supplier (SBT)
+    supplierName: { type: String, default: "SHRI BALAJI TRANSPORT" },
     supplierGstin: { type: String, default: "06HNAPM3923G1Z3" },
     supplierAddress: {
       type: String,

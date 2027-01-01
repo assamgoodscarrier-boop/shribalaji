@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const inputClass =
-  "block w-full rounded-xl border border-slate-200 bg-slate-50 py-3 px-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "block w-full rounded-xl border border-slate-200 bg-slate-50 py-3 px-3 text-sm text-slate-900 outline-none transition focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 export default function ForgotPasswordPage() {
   const router = useRouter();
@@ -137,12 +137,9 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
         <div className="text-center">
           <img
-            src="/brand/agc-logo.jpg"
-            alt="Assam Goods Carrier"
+            src="/brand/sbt-logo.png"
+            alt="Shri Balaji Transport"
             className="mx-auto h-14 w-auto object-contain"
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
           />
           <h1 className="mt-3 text-xl font-bold" style={{ color: NAVY }}>
             Reset Your Password
@@ -215,7 +212,7 @@ export default function ForgotPasswordPage() {
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                     placeholder="123456"
-                    className="block w-full rounded-xl border border-slate-200 bg-slate-50 py-3 px-3 text-center text-lg font-bold tracking-widest text-slate-900 outline-none transition focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-100"
+                    className="block w-full rounded-xl border border-slate-200 bg-slate-50 py-3 px-3 text-center text-lg font-bold tracking-widest text-slate-900 outline-none transition focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-100"
                     autoFocus
                   />
                 </div>
@@ -308,7 +305,7 @@ export default function ForgotPasswordPage() {
               type="submit"
               disabled={loading}
               className="flex w-full items-center justify-center rounded-xl py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
-              style={{ backgroundColor: ORANGE, boxShadow: "0 8px 20px -6px rgba(249,115,22,0.5)" }}
+              style={{ backgroundColor: ORANGE, boxShadow: "0 8px 20px -6px rgba(220, 38, 38,0.5)" }}
             >
               {loading
                 ? "Please wait..."

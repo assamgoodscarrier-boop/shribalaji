@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="border-t border-navy-100 bg-white/50">
       <div className="flex flex-col items-center justify-between gap-2 px-4 py-4 sm:flex-row sm:px-6">
         <p className="text-xs text-navy-500">
-          © {year} AGC Manual ERP. All rights reserved.
+          © {year} SBT Manual ERP. All rights reserved.
         </p>
         <div className="flex items-center gap-4 text-xs text-navy-500">
           <a href="/terms" className="hover:text-navy-900">

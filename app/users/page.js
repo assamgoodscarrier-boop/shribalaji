@@ -4,14 +4,13 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
 import AppLayout from "@/components/layout/AppLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 
 const EMPTY_FORM = {
   name: "",
   email: "",
   password: "",
-  role: "customer",
   companyName: "",
   gstNumber: "",
   phone: "",
@@ -22,15 +21,14 @@ const FILTERS = [
   { id: "all", label: "All" },
   { id: "pending", label: "Pending" },
   { id: "customer", label: "Customers" },
-  { id: "franchise", label: "Franchisees" },
   { id: "inactive", label: "Inactive" },
 ];
 
 const inputClass =
-  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 const textareaClass =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 function isPending(user) {
   return user?.status === "pending_approval";
@@ -42,9 +40,6 @@ function roleBadgeClass(user) {
   }
   if (!user.isActive || user.status === "inactive" || user.status === "suspended") {
     return "bg-red-50 text-red-700 ring-1 ring-red-200";
-  }
-  if (user.role === "franchise") {
-    return "bg-purple-50 text-purple-700 ring-1 ring-purple-200";
   }
   return "bg-blue-50 text-blue-700 ring-1 ring-blue-200";
 }
@@ -112,7 +107,7 @@ export default function UsersPage() {
           (!u.isActive || u.status === "inactive" || u.status === "suspended"),
       );
     }
-    if (filter === "customer" || filter === "franchise") {
+    if (filter === "customer") {
       return users.filter((u) => u.role === filter);
     }
     return users;
@@ -323,7 +318,7 @@ export default function UsersPage() {
       ? { title: "No pending approvals", hint: "New signups awaiting approval will appear here." }
       : {
           title: "No users found",
-          hint: "Create a customer or franchisee to get started.",
+          hint: "Create a customer to get started.",
         };
 
   return (
@@ -351,7 +346,7 @@ export default function UsersPage() {
               <h1 className="mt-1 text-3xl font-bold" style={{ color: NAVY }}>
                 User Management
               </h1>
-              <p className="mt-1 text-sm text-slate-500">Manage customers and franchisees</p>
+              <p className="mt-1 text-sm text-slate-500">Manage customer accounts</p>
             </div>
             <button
               type="button"
@@ -403,17 +398,6 @@ export default function UsersPage() {
                     className={inputClass}
                     placeholder="Min 6 characters"
                   />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-600">Role *</label>
-                  <select
-                    value={createForm.role}
-                    onChange={(e) => setCreateForm((p) => ({ ...p, role: e.target.value }))}
-                    className={inputClass}
-                  >
-                    <option value="customer">Customer</option>
-                    <option value="franchise">Franchise</option>
-                  </select>
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-slate-600">Company Name</label>
@@ -487,7 +471,7 @@ export default function UsersPage() {
                 className={`rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wide transition ${
                   filter === item.id
                     ? "text-white shadow-sm"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-orange-200"
+                    : "border border-slate-200 bg-white text-slate-600 hover:border-red-200"
                 }`}
                 style={filter === item.id ? { backgroundColor: NAVY } : undefined}
               >

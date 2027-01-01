@@ -12,8 +12,8 @@ const LrPrintLayout = dynamic(() => import("@/components/bookings/LrPrintLayout"
 import { fetchRatesFromApi } from "@/lib/rateClient";
 import { godownFieldsFromRateMaster } from "@/lib/rateStationMatch";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 
 const paymentLabel = (value) => value === "to_pay" ? "TO PAY" : value === "paid" ? "PAID" : "TBB";
 const deliveryTypeLabel = (value) => (value === "godown" ? "GODOWN DELIVERY" : "DOOR DELIVERY");
@@ -102,7 +102,7 @@ const trackingTone = (event) => {
 };
 
 const trackingColors = {
-  pickup: { bg: "bg-orange-50", fg: "text-orange-600", ring: "bg-orange-500" },
+  pickup: { bg: "bg-red-50", fg: "text-red-700", ring: "bg-red-600" },
   transit: { bg: "bg-sky-50", fg: "text-sky-700", ring: "bg-sky-500" },
   delivery: { bg: "bg-emerald-50", fg: "text-emerald-700", ring: "bg-emerald-500" },
   hold: { bg: "bg-amber-50", fg: "text-amber-700", ring: "bg-amber-500" },
@@ -289,10 +289,10 @@ export default function BookingDetailsPage() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <a href="/bookings" className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 hover:text-orange-600">Bookings / Details</a>
+            <a href="/bookings" className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 hover:text-red-700">Bookings / Details</a>
             <div className="mt-2 flex items-center gap-3">
               <h1 className="text-2xl font-bold" style={{ color: NAVY }}>LR {booking.lrNumber}</h1>
-              <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">{booking.status || "Booked"}</span>
+              <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-800">{booking.status || "Booked"}</span>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -351,7 +351,7 @@ export default function BookingDetailsPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-bold uppercase tracking-[0.12em]" style={{ color: NAVY }}>Payment</h2>
-              <div className="mt-3 flex flex-wrap gap-5 text-sm text-slate-600"><span>Type: <b className="text-slate-900">{paymentLabel(booking.paymentType)}</b></span><span>Grand Total: <b className="text-slate-900">{money(booking.grandTotal)}</b></span><span>Status: <b className={`rounded-full px-2.5 py-1 text-xs ${paymentStatus === "Paid" ? "bg-green-50 text-green-700" : paymentStatus === "Partial" ? "bg-blue-50 text-blue-700" : "bg-orange-50 text-orange-700"}`}>{paymentStatus}</b></span></div>
+              <div className="mt-3 flex flex-wrap gap-5 text-sm text-slate-600"><span>Type: <b className="text-slate-900">{paymentLabel(booking.paymentType)}</b></span><span>Grand Total: <b className="text-slate-900">{money(booking.grandTotal)}</b></span><span>Status: <b className={`rounded-full px-2.5 py-1 text-xs ${paymentStatus === "Paid" ? "bg-green-50 text-green-700" : paymentStatus === "Partial" ? "bg-blue-50 text-blue-700" : "bg-red-50 text-red-800"}`}>{paymentStatus}</b></span></div>
             </div>
             {accountCustomerId && <a href={`/accounts/${accountCustomerId}`} className="rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: ORANGE }}>View Ledger</a>}
           </div>
@@ -447,7 +447,7 @@ export default function BookingDetailsPage() {
             ) : (
               <p className="py-8 text-center text-sm text-slate-500">
                 No tracking updates yet.{" "}
-                <a href="/tracking-updates" className="font-semibold text-orange-600 hover:underline">Add one from Tracking Updates</a>.
+                <a href="/tracking-updates" className="font-semibold text-red-700 hover:underline">Add one from Tracking Updates</a>.
               </p>
             )}
           </div>

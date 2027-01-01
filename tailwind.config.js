@@ -7,28 +7,30 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        primary: "#0B1F3A",
+        secondary: "#DC2626",
         agc: {
-          navy: "#071B34",
+          navy: "#0B1F3A",
           dark: "#0B1F3A",
-          orange: "#F97316",
+          orange: "#DC2626",
           bg: "#F5F7FA",
           card: "#FFFFFF",
           border: "#E5E7EB",
           text: "#1F2937",
         },
         navy: {
-          50: "#F5F7FA",
+          50: "#F8FAFC",
           100: "#E5E7EB",
           300: "#94A3B8",
           500: "#64748B",
           600: "#475569",
           800: "#0B1F3A",
-          900: "#071B34",
+          900: "#0B1F3A",
         },
       },
       boxShadow: {
-        card: "0 8px 24px rgba(7, 27, 52, 0.06)",
-        "card-lg": "0 16px 40px rgba(7, 27, 52, 0.10)",
+        card: "0 8px 24px rgba(11, 31, 58, 0.06)",
+        "card-lg": "0 16px 40px rgba(11, 31, 58, 0.10)",
       },
       borderRadius: {
         agc: "18px",

@@ -6,7 +6,6 @@ import User from "@/models/User";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const ALLOWED_ROLES = new Set(["customer", "franchise"]);
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function POST(req) {
@@ -20,23 +19,16 @@ export async function POST(req) {
   const name = String(body?.name || "").trim();
   const email = String(body?.email || "").trim().toLowerCase();
   const password = String(body?.password || "");
-  const role = String(body?.role || "").trim();
+  const role = "customer";
   let companyName = String(body?.companyName || "").trim();
   const gstNumber = String(body?.gstNumber || "").trim().toUpperCase();
   const panNumber = String(body?.panNumber || "").trim().toUpperCase();
   const phone = String(body?.phone || "").trim();
   const address = String(body?.address || "").trim();
 
-  if (!name || !email || !password || !role) {
+  if (!name || !email || !password) {
     return NextResponse.json(
-      { error: "name, email, password, and role are required." },
-      { status: 400 },
-    );
-  }
-
-  if (!ALLOWED_ROLES.has(role)) {
-    return NextResponse.json(
-      { error: 'role must be "customer" or "franchise".' },
+      { error: "name, email, and password are required." },
       { status: 400 },
     );
   }
@@ -61,10 +53,6 @@ export async function POST(req) {
       { error: "Either GST Number or PAN Number is required." },
       { status: 400 },
     );
-  }
-
-  if (role === "franchise" && !companyName) {
-    companyName = name;
   }
 
   await dbConnect();

@@ -27,7 +27,7 @@ export default function Error({ error, reset }) {
             <line x1="12" y1="17" x2="12.01" y2="17" />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#071B34]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#0B1F3A]">
           Something went wrong
         </h1>
         <p className="mt-3 text-sm text-slate-500">
@@ -36,7 +36,7 @@ export default function Error({ error, reset }) {
         <button
           type="button"
           onClick={() => reset()}
-          className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-[#F97316] px-6 text-sm font-semibold text-white transition hover:opacity-90"
+          className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-[#DC2626] px-6 text-sm font-semibold text-white transition hover:opacity-90"
         >
           Try again
         </button>

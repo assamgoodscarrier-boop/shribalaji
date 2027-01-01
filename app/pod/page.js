@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import AppLayout from "../../components/layout/AppLayout";
 
-const NAVY = "#071B34";
-const ORANGE = "#F97316";
+const NAVY = "#0B1F3A";
+const ORANGE = "#DC2626";
 const STORAGE_KEY = "agc_bookings";
 const MAX_BYTES = 5 * 1024 * 1024;
-const inputClass = "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-orange-300 focus:bg-white focus:ring-2 focus:ring-orange-100";
+const inputClass = "h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-red-300 focus:bg-white focus:ring-2 focus:ring-red-100";
 
 const nextTrackingId = (history) => {
   const highest = (history || []).reduce((max, item) => Math.max(max, Number(String(item.id || "").replace("EVT", "")) || 0), 0);
@@ -146,13 +146,13 @@ export default function PodPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {visible.length ? visible.map((booking) => (
-                    <tr key={booking.lrNumber} className="hover:bg-orange-50/30">
+                    <tr key={booking.lrNumber} className="hover:bg-red-50/30">
                       <td className="px-5 py-4 text-sm font-bold" style={{ color: NAVY }}>{booking.lrNumber}</td>
                       <td className="px-5 py-4 text-sm font-semibold text-slate-800">{booking.consignee?.name || "-"}</td>
                       <td className="px-5 py-4 text-sm text-slate-600">{deliveredDate(booking)}</td>
                       <td className="px-5 py-4 text-sm text-slate-600">{booking.delivery?.receiverName || "-"}</td>
                       <td className="whitespace-nowrap px-5 py-4 text-xs font-bold">
-                        <button type="button" onClick={() => openModal(booking)} className="text-orange-600 hover:text-orange-700">Upload</button>
+                        <button type="button" onClick={() => openModal(booking)} className="text-red-700 hover:text-red-800">Upload</button>
                       </td>
                     </tr>
                   )) : (
@@ -182,7 +182,7 @@ export default function PodPage() {
                   required
                   type="file"
                   accept="image/*,application/pdf,.pdf"
-                  className="mt-1.5 w-full text-sm text-slate-600 file:mr-3 file:h-[42px] file:rounded-xl file:border-0 file:bg-orange-50 file:px-4 file:text-sm file:font-semibold file:text-orange-700"
+                  className="mt-1.5 w-full text-sm text-slate-600 file:mr-3 file:h-[42px] file:rounded-xl file:border-0 file:bg-red-50 file:px-4 file:text-sm file:font-semibold file:text-red-800"
                   onChange={(e) => setForm((previous) => ({ ...previous, file: e.target.files?.[0] || null }))}
                 />
               </label>
@@ -190,7 +190,7 @@ export default function PodPage() {
                 <input className={`${inputClass} mt-1.5`} value={form.podNumber} onChange={(e) => setForm((previous) => ({ ...previous, podNumber: e.target.value }))} />
               </label>
               <label className="block text-xs font-semibold text-slate-700">Remark
-                <textarea className="mt-1.5 min-h-[80px] w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-orange-300 focus:bg-white" value={form.remark} onChange={(e) => setForm((previous) => ({ ...previous, remark: e.target.value }))} />
+                <textarea className="mt-1.5 min-h-[80px] w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-red-300 focus:bg-white" value={form.remark} onChange={(e) => setForm((previous) => ({ ...previous, remark: e.target.value }))} />
               </label>
               {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
               <p className="text-xs text-slate-500">Maximum file size 5 MB.</p>
