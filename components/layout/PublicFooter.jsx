@@ -1,21 +1,27 @@
 import Link from "next/link";
 import BrandLogo from "@/components/brand/BrandLogo";
+import { contactInfo, mailHref, telHref, whatsappLink } from "@/lib/contactInfo";
 
 const serviceLinks = [
-  ["All Services", "/services"],
   ["Full Truck Load", "/services#full-truck-load"],
   ["Part Truck Load", "/services#part-truck-load"],
   ["Express Cargo", "/services#express-delivery"],
   ["Warehousing", "/services#warehousing"],
+  ["Door-to-Door", "/services#door-to-door"],
+  ["Northeast Special", "/services#northeast-special"],
 ];
 
 const quickLinks = [
-  ["Track Shipment", "/track"],
-  ["Contact Us", "/contact"],
-  ["Our Services", "/services"],
+  ["Home", "/"],
   ["About Us", "/about"],
+  ["Our Services", "/services"],
   ["Coverage Area", "/coverage"],
-  ["ERP Login", "/login"],
+  ["Our Network", "/network"],
+  ["Fleet", "/fleet"],
+  ["How It Works", "/how-it-works"],
+  ["Track Shipment", "/track"],
+  ["FAQ", "/faq"],
+  ["Contact Us", "/contact"],
 ];
 
 const badges = ["ISO 9001", "GST REGISTERED", "MSME", "PAN INDIA"];
@@ -89,27 +95,26 @@ export default function PublicFooter() {
             Head Office
           </h3>
           <address className="mt-2 space-y-3 break-words text-sm not-italic leading-6 text-gray-300">
+            <p>{contactInfo.address}</p>
             <p>
-              Plot No. 89/90, Industrial Area Phase-1, Panchkula, Haryana -
-              134113
-            </p>
-            <p>
-              <a
-                className="transition hover:text-white"
-                href="tel:+919056762686"
-              >
-                +91 9056762686
+              <a className="transition hover:text-white" href={`tel:${telHref}`}>
+                {contactInfo.phone}
               </a>
             </p>
             <p>
               <a
                 className="break-all transition hover:text-white"
-                href="mailto:info@shribalajitransport.com"
+                href={mailHref}
               >
-                info@shribalajitransport.com
+                {contactInfo.email}
               </a>
             </p>
-            <p>24x7 Customer Support</p>
+            <p>
+              <a className="transition hover:text-white" href={whatsappLink()} target="_blank" rel="noreferrer">
+                Chat on WhatsApp
+              </a>
+            </p>
+            <p>{contactInfo.hours}</p>
           </address>
         </div>
       </div>
@@ -120,8 +125,11 @@ export default function PublicFooter() {
             Copyright © {new Date().getFullYear()} Shri Balaji Transport. All
             Rights Reserved.
           </p>
-          <p>Made in IN with ❤️</p>
-          <p>Website Designed &amp; Maintained By SD Enterprises</p>
+          <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-end">
+            <Link href="/privacy" className="transition hover:text-white">Privacy</Link>
+            <Link href="/terms" className="transition hover:text-white">Terms</Link>
+            <Link href="/faq" className="transition hover:text-white">FAQ</Link>
+          </div>
         </div>
       </div>
     </footer>

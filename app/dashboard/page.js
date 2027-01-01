@@ -246,11 +246,11 @@ export default function DashboardPage() {
                 New Booking
               </Link>
               <Link
-                href="/rate-calculator"
+                href="/rates"
                 className="group flex items-center justify-center gap-2 rounded-2xl border-2 border-red-600 bg-red-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-red-600/30 transition-all hover:bg-red-700 hover:shadow-xl lg:px-5"
               >
                 <Calculator className="h-4 w-4 shrink-0" />
-                Rate Calculator
+                Rate Master
               </Link>
             </div>
           </div>

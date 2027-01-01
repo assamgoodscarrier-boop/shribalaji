@@ -8,7 +8,7 @@
   "theme_color": "#DC2626",
   "icons": [
     {
-      "src": "/icon.png",
+      "src": "/brand/sbt-logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

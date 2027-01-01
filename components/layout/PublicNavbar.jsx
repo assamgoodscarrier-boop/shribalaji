@@ -6,12 +6,15 @@ import { Menu, X } from "lucide-react";
 import BrandLogo from "@/components/brand/BrandLogo";
 
 const links = [
-  { label: "Track", href: "/track" },
-  { label: "Coverage", href: "/coverage" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "About Us", href: "/about" },
-  { label: "Fleet", href: "/fleet" },
+  { label: "Coverage", href: "/coverage" },
   { label: "Network", href: "/network" },
+  { label: "Fleet", href: "/fleet" },
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "Track", href: "/track" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -33,23 +36,38 @@ export default function PublicNavbar() {
           <BrandLogo inverted={false} height={44} />
         </Link>
 
-        <div className="hidden items-center gap-5 lg:flex xl:gap-7">
-          {links.map(({ label, href }) => (
+          <div className="hidden items-center gap-3 lg:flex xl:gap-4">
+            {links.map(({ label, href }) => (
+              <Link
+                key={href}
+                href={href}
+                className="text-sm font-semibold text-[#0B1F3A] transition hover:text-[#DC2626]"
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="hidden items-center gap-2 lg:flex">
             <Link
-              key={href}
-              href={href}
-              className="text-sm font-semibold text-[#0B1F3A] transition hover:text-[#DC2626]"
+              href="/contact"
+              className="rounded-lg px-4 py-2.5 text-sm font-bold text-[#0B1F3A] transition hover:text-[#DC2626]"
             >
-              {label}
+              Get a Quote
             </Link>
-          ))}
-          <Link
-            href="/login"
-            className="rounded-lg bg-[#DC2626] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-2 focus:ring-offset-white"
-          >
-            Login
-          </Link>
-        </div>
+            <Link
+              href="/login"
+              className="rounded-lg bg-[#DC2626] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-2 focus:ring-offset-white"
+            >
+              Login
+            </Link>
+            <Link
+              href="/signup"
+              className="rounded-lg border border-[#0B1F3A]/20 px-4 py-2.5 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white"
+            >
+              Sign Up
+            </Link>
+          </div>
 
         <button
           type="button"
@@ -77,11 +95,25 @@ export default function PublicNavbar() {
               </Link>
             ))}
             <Link
+              href="/contact"
+              onClick={() => setMenuOpen(false)}
+              className="mt-1 rounded-lg px-3 py-3 text-center text-sm font-bold text-[#DC2626] transition hover:bg-gray-100"
+            >
+              Get a Quote
+            </Link>
+            <Link
               href="/login"
               onClick={() => setMenuOpen(false)}
               className="mt-2 rounded-lg bg-[#DC2626] px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-red-700"
             >
               Login
+            </Link>
+            <Link
+              href="/signup"
+              onClick={() => setMenuOpen(false)}
+              className="mt-2 rounded-lg border border-[#0B1F3A]/20 px-4 py-3 text-center text-sm font-bold text-[#0B1F3A] transition hover:bg-gray-100"
+            >
+              Sign Up
             </Link>
           </div>
         </div>

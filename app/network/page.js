@@ -1,7 +1,9 @@
-import { ArrowRight, Building2, MapPinned, Route } from "lucide-react";
 import Link from "next/link";
+import { ArrowRight, Building2, MapPinned, Route } from "lucide-react";
 import PageHero from "@/components/public/PageHero";
 import PublicPageLayout from "@/components/layout/PublicPageLayout";
+import { dbConnect } from "@/lib/mongodb";
+import Branch from "@/models/Branch";
 
 const hubs = [
   { city: "Panchkula", region: "Haryana", role: "Company office and operations coordination" },
@@ -10,7 +12,26 @@ const hubs = [
   { city: "Guwahati", region: "Assam", role: "Northeast shipment enquiries" },
 ];
 
-export default function NetworkPage() {
+async function getBranches() {
+  try {
+    await dbConnect();
+    const branches = await Branch.find({ status: "active" })
+      .select("name city state")
+      .sort({ city: 1 })
+      .lean();
+    return branches;
+  } catch (error) {
+    console.error("[network] branch lookup failed", error);
+    return [];
+  }
+}
+
+export default async function NetworkPage() {
+  const branches = await getBranches();
+  const branchCities = branches
+    .map((branch) => `${branch.name} — ${branch.city}`)
+    .filter(Boolean);
+
   return (
     <PublicPageLayout>
       <PageHero
@@ -37,7 +58,7 @@ export default function NetworkPage() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             {hubs.map(({ city, region, role }) => (
-              <article key={city} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <article key={city} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                 <div className="flex items-center justify-between">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-700">
                     <Building2 className="h-5 w-5" aria-hidden="true" />
@@ -51,6 +72,21 @@ export default function NetworkPage() {
             ))}
           </div>
         </div>
+
+        {branchCities.length > 0 && (
+          <div className="mx-auto mt-8 max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#DC2626]">
+              Active branch locations
+            </p>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {branchCities.map((branch) => (
+                <li key={branch} className="rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700">
+                  {branch}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
     </PublicPageLayout>
   );

@@ -10,6 +10,8 @@ import LoadingSheet from "./LoadingSheet";
 import Manifest from "./Manifest";
 import Party from "./Party";
 import Rate from "./Rate";
+import Branch from "./Branch";
+import Enquiry from "./Enquiry";
 
 const models = {
   User,
@@ -24,6 +26,8 @@ const models = {
   Manifest,
   Party,
   Rate,
+  Branch,
+  Enquiry,
 };
 
 export default models;
@@ -41,4 +45,6 @@ export {
   Manifest,
   Party,
   Rate,
+  Branch,
+  Enquiry,
 };

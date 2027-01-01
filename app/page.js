@@ -9,6 +9,10 @@ import {
   Clock3,
   Headset,
   PackageCheck,
+  MapPin,
+  Building2,
+  Star,
+  Quote,
   ShieldCheck,
   Truck,
   Warehouse,
@@ -16,6 +20,7 @@ import {
 } from "lucide-react";
 import PublicFooter from "@/components/layout/PublicFooter";
 import PublicNavbar from "@/components/layout/PublicNavbar";
+import HomeShowcase from "@/components/public/HomeShowcase";
 
 function CountUp({ end, suffix = "", decimals = 0, duration = 2000 }) {
   const [hasStarted, setHasStarted] = useState(false);
@@ -197,17 +202,30 @@ export default function HomePage() {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
-                href="/rates"
+                href="/contact"
                 className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#DC2626] px-7 text-sm font-extrabold text-white shadow-lg shadow-red-950/25 transition hover:-translate-y-0.5 hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-300/50"
               >
-                Get a Quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Get a Quote / Enquiry <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="/services"
+                href="/track"
                 className="inline-flex min-h-14 items-center justify-center rounded-xl border border-white/60 bg-white/5 px-7 text-sm font-extrabold text-white backdrop-blur-sm transition hover:bg-white hover:text-[#0B1F3A] focus:outline-none focus:ring-4 focus:ring-white/30"
               >
-                Explore Services
+                Track Shipment
               </a>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-300">
+              {["Safe Handling", "On-Time Delivery", "Pan-India & Northeast", "Dedicated Support"].map(
+                (badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#DC2626]" />
+                    {badge}
+                  </span>
+                ),
+              )}
             </div>
           </div>
         </div>
@@ -423,6 +441,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <HomeShowcase />
 
       <PublicFooter />
     </main>

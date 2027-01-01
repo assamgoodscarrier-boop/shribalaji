@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import PublicPageLayout from "@/components/layout/PublicPageLayout";
+import { contactInfo, whatsappLink } from "@/lib/contactInfo";
 
 const OFFICE_ADDRESS =
   "Plot No. 89/90, Industrial Area Phase-1, Panchkula, Haryana - 134113";
@@ -12,25 +13,36 @@ const inputClass =
 
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
 
-  function sendMessage(event) {
+  async function sendMessage(event) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const message = [
-      `Name: ${formData.get("name")}`,
-      `Email: ${formData.get("email")}`,
-      `Phone: ${formData.get("phone")}`,
-      `Subject: ${formData.get("subject")}`,
-      "",
-      `Message: ${formData.get("message")}`,
-    ].join("\n");
-
-    window.open(
-      `https://wa.me/919056762686?text=${encodeURIComponent(`Hello Shri Balaji Transport,\n${message}`)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
-    setSent(true);
+    setError("");
+    setSent(false);
+    setSending(true);
+    try {
+      const formData = new FormData(event.currentTarget);
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(formData.get("name") || "").trim(),
+          email: String(formData.get("email") || "").trim(),
+          phone: String(formData.get("phone") || "").trim(),
+          subject: String(formData.get("subject") || "").trim(),
+          message: String(formData.get("message") || "").trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "Unable to send enquiry");
+      setSent(true);
+      event.currentTarget.reset();
+    } catch (err) {
+      setError(err.message || "Unable to send enquiry");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -129,15 +141,29 @@ export default function ContactPage() {
 
             <button
               type="submit"
-              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-5 py-3 text-sm font-bold text-white transition hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-200"
+              disabled={sending}
+              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-5 py-3 text-sm font-bold text-white transition hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-200 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Send Message
+              {sending ? "Sending..." : "Send Message"}
             </button>
-            {sent && (
-              <p role="status" className="mt-4 text-sm font-medium text-green-700">
-                Your message is ready in WhatsApp. Send it there to reach our team.
+            {error && (
+              <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+                {error}
               </p>
+            )}
+            {sent && (
+              <div role="status" className="mt-4 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-800">
+                <p>Thank you. Your enquiry has been received. Our team will contact you.</p>
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2 inline-block font-bold underline underline-offset-2"
+                >
+                  Chat on WhatsApp instead
+                </a>
+              </div>
             )}
           </form>
 

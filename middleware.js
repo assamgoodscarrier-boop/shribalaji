@@ -13,6 +13,10 @@ const PUBLIC_EXACT_PATHS = [
   "/about",
   "/fleet",
   "/network",
+  "/how-it-works",
+  "/faq",
+  "/terms",
+  "/privacy",
   "/contact",
 ];
 
@@ -25,6 +29,9 @@ const PUBLIC_PATHS = [
   "/api/send-otp",
   "/api/verify-otp",
   "/api/reset-password",
+  "/api/enquiries",
+  "/api/track",
+  "/api/public",
   "/api/auth",
   "/api/health",
 ];
@@ -85,6 +92,11 @@ export default auth((request) => {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("callbackUrl", pathname);
     return applySecurityHeaders(NextResponse.redirect(loginUrl));
+  }
+
+  if (pathname === "/enquiries" && request.auth && role !== "admin") {
+    const home = role === "customer" ? "/customer/dashboard" : "/dashboard";
+    return applySecurityHeaders(NextResponse.redirect(new URL(home, request.url)));
   }
 
   if (
