@@ -44,7 +44,7 @@ export async function GET(req) {
 
   await dbConnect();
 
-  const query = { role: "customer" };
+  const query = {};
 
   const users = await User.find(query)
     .select("-passwordHash")
@@ -70,8 +70,9 @@ export async function POST(req) {
   const name = String(body?.name || "").trim();
   const email = String(body?.email || "").trim().toLowerCase();
   const password = String(body?.password || "");
-  const role = "customer";
-  const companyName = String(body?.companyName || "").trim();
+  const role = ["admin", "customer"].includes(body?.role) ? body.role : "customer";
+  const status = body?.status || "active";
+  const isActive = body?.isActive !== undefined ? !!body.isActive : true;
   const gstNumber = String(body?.gstNumber || "").trim().toUpperCase();
   const phone = String(body?.phone || "").trim();
   const address = String(body?.address || "").trim();
@@ -101,8 +102,8 @@ export async function POST(req) {
     gstNumber,
     phone,
     address,
-    isActive: true,
-    status: "active",
+    isActive,
+    status,
     failedLoginCount: 0,
   });
 

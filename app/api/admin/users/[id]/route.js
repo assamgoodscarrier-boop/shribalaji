@@ -30,80 +30,69 @@ function serializeUser(doc) {
 
 async function requireAdmin() {
   const session = await auth();
-  if (!session?.user || session.user.role !== "admin") {
-    return null;
-  }
+  if (!session?.user || session.user.role !== "admin") return null;
   return session;
 }
 
-export async function PATCH(req, { params }) {
+export async function GET(_req, { params }) {
   const session = await requireAdmin();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await params;
+  await dbConnect();
+  const user = await User.findById(id).select("-passwordHash").lean();
+  if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
+  return NextResponse.json({ user: serializeUser(user) });
+}
 
+export async function PATCH(_req, { params }) {
+  const session = await requireAdmin();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const { id } = await params;
   let body;
-  try {
-    body = await req.json();
-  } catch {
+  try { body = await _req.json(); } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
-
   await dbConnect();
-
   const user = await User.findById(id);
-  if (!user) {
-    return NextResponse.json({ error: "User not found" }, { status: 404 });
+  if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
+
+  const update = {};
+  if (body.name !== undefined) update.name = String(body.name).trim();
+  if (body.email !== undefined) {
+    const clean = String(body.email).trim().toLowerCase();
+    const existing = await User.findOne({ email: clean, _id: { $ne: id } });
+    if (existing) return NextResponse.json({ error: "Email already in use" }, { status: 409 });
+    update.email = clean;
+  }
+  if (body.role !== undefined) update.role = body.role;
+  if (body.status !== undefined) update.status = body.status;
+  if (body.isActive !== undefined) update.isActive = !!body.isActive;
+  if (body.companyName !== undefined) update.companyName = String(body.companyName).trim();
+  if (body.gstNumber !== undefined) update.gstNumber = String(body.gstNumber).trim().toUpperCase();
+  if (body.phone !== undefined) update.phone = String(body.phone).trim();
+  if (body.address !== undefined) update.address = String(body.address).trim();
+  if (body.password) {
+    if (String(body.password).length < 6) return NextResponse.json({ error: "Password too short" }, { status: 400 });
+    update.passwordHash = await bcrypt.hash(String(body.password), 10);
   }
 
-  if (body.name !== undefined) {
-    user.name = String(body.name).trim();
-  }
-  if (body.companyName !== undefined) {
-    user.companyName = String(body.companyName).trim();
-  }
-  if (body.gstNumber !== undefined) {
-    user.gstNumber = String(body.gstNumber).trim().toUpperCase();
-  }
-  if (body.phone !== undefined) {
-    user.phone = String(body.phone).trim();
-  }
-  if (body.address !== undefined) {
-    user.address = String(body.address).trim();
-  }
-  if (body.isActive !== undefined) {
-    user.isActive = Boolean(body.isActive);
-  }
-  if (body.status !== undefined) {
-    user.status = String(body.status).trim();
-  }
-
-  if (body.password !== undefined && String(body.password).length > 0) {
-    user.passwordHash = await bcrypt.hash(String(body.password), 10);
-  }
-
+  Object.assign(user, update);
   await user.save();
-
-  const updated = await User.findById(id).select("-passwordHash").lean();
-  return NextResponse.json({ user: serializeUser(updated) });
+  return NextResponse.json({ user: serializeUser(user.toObject()), message: "User updated" });
 }
 
 export async function DELETE(_req, { params }) {
   const session = await requireAdmin();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await params;
-
+  if (session.user.id === id) return NextResponse.json({ error: "Cannot delete own account" }, { status: 400 });
   await dbConnect();
-
-  const deleted = await User.findByIdAndDelete(id);
-  if (!deleted) {
-    return NextResponse.json({ error: "User not found" }, { status: 404 });
+  const user = await User.findById(id);
+  if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
+  if (user.role === "admin") {
+    const adminCount = await User.countDocuments({ role: "admin" });
+    if (adminCount <= 1) return NextResponse.json({ error: "Cannot delete last admin" }, { status: 400 });
   }
-
-  return NextResponse.json({ success: true });
+  await User.deleteOne({ _id: id });
+  return NextResponse.json({ success: true, message: "User deleted" });
 }

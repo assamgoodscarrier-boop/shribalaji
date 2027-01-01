@@ -12,6 +12,12 @@ const OTP_EXPIRY_MINUTES = 10;
 const RATE_LIMIT_SECONDS = 60;
 
 export async function POST(req) {
+  if (!process.env.RESEND_API_KEY) {
+    return NextResponse.json(
+      { success: false, message: "Email service is not configured. Contact admin to reset password." },
+      { status: 503 },
+    );
+  }
   let body;
   try {
     body = await req.json();

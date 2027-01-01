@@ -6,6 +6,12 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(req) {
+  if (!process.env.RESEND_API_KEY) {
+    return NextResponse.json(
+      { success: false, message: "Email service is not configured. Contact admin to reset password." },
+      { status: 503 },
+    );
+  }
   let body;
   try {
     body = await req.json();

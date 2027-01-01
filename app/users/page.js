@@ -15,6 +15,8 @@ const EMPTY_FORM = {
   gstNumber: "",
   phone: "",
   address: "",
+  role: "customer",
+  status: "active",
 };
 
 const FILTERS = [
@@ -148,6 +150,9 @@ export default function UsersPage() {
       gstNumber: user.gstNumber || "",
       phone: user.phone || "",
       address: user.address || "",
+      role: user.role || "customer",
+      status: user.status || "active",
+      password: "",
     });
   };
 
@@ -161,14 +166,17 @@ export default function UsersPage() {
         name: editForm.name,
         companyName: editForm.companyName,
         gstNumber: editForm.gstNumber,
-        phone: editForm.phone,
-        address: editForm.address,
-      };
-      const res = await fetch(`/api/admin/users/${editingUser.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      phone: editForm.phone || "",
+      address: editForm.address || "",
+      role: editForm.role || "customer",
+      status: editForm.status || "active",
+      password: editForm.password || "",
+    };
+    const res = await fetch(`/api/admin/users/${editingUser.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Update failed");
       setEditingUser(null);
@@ -398,6 +406,30 @@ export default function UsersPage() {
                     className={inputClass}
                     placeholder="Min 6 characters"
                   />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-600">Role</label>
+                  <select
+                    value={createForm.role}
+                    onChange={(e) => setCreateForm((p) => ({ ...p, role: e.target.value }))}
+                    className={inputClass}
+                  >
+                    <option value="customer">Customer</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-600">Status</label>
+                  <select
+                    value={createForm.status}
+                    onChange={(e) => setCreateForm((p) => ({ ...p, status: e.target.value }))}
+                    className={inputClass}
+                  >
+                    <option value="active">Active</option>
+                    <option value="pending_approval">Pending Approval</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="suspended">Suspended</option>
+                  </select>
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-slate-600">Company Name</label>
@@ -637,11 +669,42 @@ export default function UsersPage() {
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-600">Email</label>
-                <input readOnly value={editForm.email} className={`${inputClass} cursor-not-allowed bg-slate-100`} />
+                <input value={editForm.email} onChange={(e) => setEditForm((p) => ({ ...p, email: e.target.value }))} className={inputClass} />
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-600">Role</label>
-                <input readOnly value={editForm.role} className={`${inputClass} cursor-not-allowed bg-slate-100`} />
+                <select
+                  value={editForm.role}
+                  onChange={(e) => setEditForm((p) => ({ ...p, role: e.target.value }))}
+                  className={inputClass}
+                >
+                  <option value="customer">Customer</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-600">Status</label>
+                <select
+                  value={editForm.status}
+                  onChange={(e) => setEditForm((p) => ({ ...p, status: e.target.value }))}
+                  className={inputClass}
+                >
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                  <option value="suspended">Suspended</option>
+                  <option value="pending_approval">Pending Approval</option>
+                </select>
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-600">Password (optional)</label>
+                <input
+                  type="password"
+                  value={editForm.password}
+                  onChange={(e) => setEditForm((p) => ({ ...p, password: e.target.value }))}
+                  className={inputClass}
+                  placeholder="Leave blank to keep"
+                  autoComplete="new-password"
+                />
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-600">Company Name</label>
