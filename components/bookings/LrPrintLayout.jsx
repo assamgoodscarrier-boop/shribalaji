@@ -419,6 +419,7 @@ function LRCopy({
         </div>
 
       </div>
+      </div>
 
       <footer className="lr-copy-footer">
         <div className="lr-signatures">
@@ -436,7 +437,6 @@ function LRCopy({
           </div>
         </div>
       </footer>
-      </div>
       </div>
     </article>
   );
