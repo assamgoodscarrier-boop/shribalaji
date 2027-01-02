@@ -328,14 +328,14 @@ body {
   flex-direction: column;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 16px;
-  padding: 24px 16px 48px;
+  gap: 12px;
+  padding: 16px 12px 24px;
 }
 
 .sticker-page .lr-sticker {
   width: 102mm;
   height: 63.5mm;
-  padding: 4mm;
+  padding: 2.5mm;
   border: 1.5px solid #000;
   border-radius: 2mm;
   box-sizing: border-box;
@@ -351,10 +351,10 @@ body {
 
 .sticker-page .lr-sticker-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 1mm;
-  padding-bottom: 1mm;
+  padding-bottom: 0.6mm;
   border-bottom: 1px solid #000;
 }
 
@@ -382,22 +382,22 @@ body {
 
 .sticker-page .lr-sticker-brand {
   font-size: 8.5pt;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .sticker-page .lr-sticker-sub {
   color: #666;
   font-size: 6pt;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
 .sticker-page .lr-sticker-box-badge {
   flex-shrink: 0;
-  padding: 0.8mm 1.5mm;
+  padding: 0.5mm 1mm;
   border: 1.5px solid #000;
-  font-size: 6pt;
-  font-weight: 700;
+  font-size: 6.5pt;
+  font-weight: 800;
   white-space: nowrap;
 }
 
@@ -408,26 +408,57 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 1mm 0;
+  gap: 0.7mm;
+  padding: 0.5mm 0;
 }
 
 .sticker-page .lr-sticker-ref-label {
-  font-size: 6pt;
-  font-weight: 700;
+  font-size: 7pt;
+  font-weight: 800;
   text-transform: uppercase;
   color: #333;
 }
 
 .sticker-page .lr-sticker-ref-value {
-  margin-top: 0.5mm;
+  margin-top: 0;
   font-family: "Courier New", Courier, monospace;
-  font-size: 17pt;
-  font-weight: 700;
+  font-size: 18pt;
+  font-weight: 800;
   line-height: 1.05;
 }
 
+.sticker-page .lr-sticker-route {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5mm;
+  width: 100%;
+}
+
+.sticker-page .lr-sticker-route-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.3mm;
+  padding: 0.7mm 1mm;
+  border: 1px solid #000;
+  text-align: left;
+}
+
+.sticker-page .lr-sticker-route-label {
+  font-size: 6pt;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.sticker-page .lr-sticker-route-value {
+  font-size: 7pt;
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
 .sticker-page .lr-sticker-footer {
-  padding-top: 1mm;
+  padding-top: 0.6mm;
   border-top: 1px solid #000;
   text-align: center;
   line-height: 1.15;
@@ -435,13 +466,14 @@ body {
 
 .sticker-page .lr-sticker-addr {
   font-size: 5.5pt;
+  font-weight: 700;
   color: #222;
 }
 
 .sticker-page .lr-sticker-mobile {
-  margin-top: 0.5mm;
-  font-size: 6pt;
-  font-weight: 700;
+  margin-top: 0.3mm;
+  font-size: 6.5pt;
+  font-weight: 800;
 }
 
 @media print {
@@ -1943,7 +1975,7 @@ body {
     min-height: 63.5mm !important;
     max-width: 102mm !important;
     max-height: 63.5mm !important;
-    padding: 4mm;
+    padding: 2.5mm;
     border: 1.5px solid #000;
     border-radius: 0;
     box-sizing: border-box;
@@ -1969,10 +2001,10 @@ body {
 
   .sticker-page .lr-sticker-header {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 1mm;
-    padding-bottom: 1mm;
+    padding-bottom: 0.6mm;
     border-bottom: 1px solid #000;
   }
 
@@ -2001,24 +2033,24 @@ body {
   .sticker-page .lr-sticker-brand {
     color: #000;
     font-size: 8.5pt;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.1px;
   }
 
   .sticker-page .lr-sticker-sub {
     color: #666;
     font-size: 6pt;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.2px;
     text-transform: uppercase;
   }
 
   .sticker-page .lr-sticker-box-badge {
     flex-shrink: 0;
-    padding: 0.8mm 1.5mm;
+    padding: 0.5mm 1mm;
     border: 1.5px solid #000;
-    font-size: 6pt;
-    font-weight: 700;
+    font-size: 6.5pt;
+    font-weight: 800;
     line-height: 1.1;
     white-space: nowrap;
   }
@@ -2030,28 +2062,29 @@ body {
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 1mm 0;
+    gap: 0.7mm;
+    padding: 0.5mm 0;
   }
 
   .sticker-page .lr-sticker-ref-label {
-    font-size: 6pt;
-    font-weight: 700;
+    font-size: 7pt;
+    font-weight: 800;
     letter-spacing: 0.25px;
     text-transform: uppercase;
     color: #333;
   }
 
   .sticker-page .lr-sticker-ref-value {
-    margin-top: 0.5mm;
+    margin-top: 0;
     font-family: "Courier New", Courier, monospace;
-    font-size: 17pt;
-    font-weight: 700;
+    font-size: 18pt;
+    font-weight: 800;
     letter-spacing: 0.3px;
     line-height: 1.05;
   }
 
   .sticker-page .lr-sticker-footer {
-    padding-top: 1mm;
+    padding-top: 0.6mm;
     border-top: 1px solid #000;
     text-align: center;
     line-height: 1.15;
@@ -2059,13 +2092,14 @@ body {
 
   .sticker-page .lr-sticker-addr {
     font-size: 5.5pt;
+    font-weight: 700;
     color: #222;
   }
 
   .sticker-page .lr-sticker-mobile {
-    margin-top: 0.5mm;
-    font-size: 6pt;
-    font-weight: 700;
+    margin-top: 0.3mm;
+    font-size: 6.5pt;
+    font-weight: 800;
     color: #000;
   }
 

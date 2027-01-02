@@ -74,6 +74,23 @@ export default function StickerPrintPage() {
   const lrNumber = booking.lrNumber;
   const totalBoxes = Math.max(1, Math.floor(Number(booking.goods?.packages || 1)));
   const deliveryRef = booking.lrNumber || booking.shippingRefNo || "—";
+  const route = booking.route || {};
+  const consignor = booking.consignor || {};
+  const consignee = booking.consignee || {};
+  const fromLocation = route.fromStation
+    || route.bookingBranch
+    || booking.fromStation
+    || consignor.city
+    || consignor.branch
+    || "—";
+  const toLocation = route.toStation
+    || route.deliveryBranch
+    || booking.toStation
+    || booking.deliveryBranch
+    || consignee.city
+    || consignee.branch
+    || route.deliveryAt
+    || "—";
 
   return (
     <div className="sticker-print-root">
@@ -124,15 +141,25 @@ export default function StickerPrintPage() {
             </div>
 
             <div className="lr-sticker-body">
-              <div className="lr-sticker-ref-label">DELIVERY REFERENCE NO.</div>
+              <div className="lr-sticker-ref-label">LR NO.</div>
               <div className="lr-sticker-ref-value">{deliveryRef}</div>
+              <div className="lr-sticker-route">
+                <div className="lr-sticker-route-cell">
+                  <span className="lr-sticker-route-label">FROM</span>
+                  <span className="lr-sticker-route-value">{fromLocation}</span>
+                </div>
+                <div className="lr-sticker-route-cell">
+                  <span className="lr-sticker-route-label">TO</span>
+                  <span className="lr-sticker-route-value">{toLocation}</span>
+                </div>
+              </div>
             </div>
 
             <div className="lr-sticker-footer">
               <div className="lr-sticker-addr">
-                Plot No. 5A, Industrial Area, Phase-2, Panchkula, Haryana - 134113
+                Plot No. 89/90, Phase 1, Industrial Area, Panchkula, Haryana - 134113
               </div>
-              <div className="lr-sticker-mobile">Mobile: +91 9876543210</div>
+              <div className="lr-sticker-mobile">Mobile: 9056762686</div>
             </div>
           </div>
         ))}
