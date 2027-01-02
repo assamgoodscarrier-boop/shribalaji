@@ -83,6 +83,12 @@ function TrackPageContent() {
     void searchTracking(lrNumber);
   }
 
+  const timeline = Array.isArray(shipment?.timeline) ? shipment.timeline : [];
+  const currentIndex = timeline.length - 1;
+  const progress = currentIndex > 0 ? (currentIndex / (timeline.length - 1)) * 100 : 0;
+  const trackInset = timeline.length > 1 ? 50 / timeline.length : 50;
+  const lastUpdate = timeline[currentIndex]?.timestamp;
+
   const statusIcon =
     shipment?.status === "Delivered"
       ? PackageCheck
@@ -198,7 +204,7 @@ function TrackPageContent() {
           {shipment && !loading && (
             <section
               aria-live="polite"
-              className="mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_16px_50px_rgba(11,31,58,0.08)]"
+              className="tracking-result-card mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_16px_50px_rgba(11,31,58,0.08)]"
             >
               <div className="border-b border-slate-100 p-6 sm:p-8">
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
@@ -247,6 +253,24 @@ function TrackPageContent() {
                     </div>
                   </div>
                 </div>
+
+                <div className="tracking-shipment-facts">
+                  <div className="tracking-shipment-fact">
+                    <Package className="h-4 w-4" aria-hidden="true" />
+                    <span>Packages</span>
+                    <strong>{Number(shipment.packages) || 0}</strong>
+                  </div>
+                  <div className="tracking-shipment-fact">
+                    <Truck className="h-4 w-4" aria-hidden="true" />
+                    <span>Weight</span>
+                    <strong>{(Number(shipment.weight) || 0).toFixed(2)} kg</strong>
+                  </div>
+                  <div className="tracking-shipment-fact tracking-shipment-last-update">
+                    <Clock3 className="h-4 w-4" aria-hidden="true" />
+                    <span>Last update</span>
+                    <strong>{lastUpdate ? formatEventDate(lastUpdate) : "—"}</strong>
+                  </div>
+                </div>
               </div>
 
               <div className="px-5 py-6 sm:px-8 sm:py-8">
@@ -260,11 +284,34 @@ function TrackPageContent() {
                   </div>
                 </div>
 
-                <ol className="mt-7">
-                  {shipment.timeline.map((item, index) => {
-                    const currentIndex = shipment.timeline.length - 1;
+                <div className="tracking-timeline-viewport">
+                  <div
+                    className="tracking-timeline-canvas"
+                    style={{ minWidth: `${Math.max(1, timeline.length) * 170}px` }}
+                  >
+                    <div
+                      className="tracking-track-rail"
+                      style={{
+                        left: `${trackInset}%`,
+                        right: `${trackInset}%`,
+                        "--tracking-progress": `${progress}%`,
+                      }}
+                      aria-hidden="true"
+                    >
+                      <span className="tracking-road-line" />
+                      <span className="tracking-road-progress" style={{ width: `${progress}%` }} />
+                      <span className="tracking-moving-truck">
+                        <Truck className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                    <ol
+                      className="tracking-timeline"
+                      style={{ gridTemplateColumns: `repeat(${Math.max(1, timeline.length)}, minmax(150px, 1fr))` }}
+                    >
+                  {timeline.map((item, index) => {
                     const isCompleted = index < currentIndex;
                     const isCurrent = index === currentIndex;
+                    const isPending = index > currentIndex;
                     const eventName = String(item.event || "").toLowerCase();
                     const EventIcon = eventName.includes("dispatch") || eventName.includes("transit")
                       ? Truck
@@ -274,57 +321,44 @@ function TrackPageContent() {
                           ? Package
                           : CheckCircle2;
                     return (
-                      <li key={`${item.event}-${item.timestamp}`} className="relative flex gap-4 pb-6 last:pb-0">
-                        {index < shipment.timeline.length - 1 && (
-                          <span
-                            className={`absolute bottom-0 left-[17px] top-9 w-0.5 ${
-                              isCompleted ? "bg-green-500" : "bg-slate-200"
-                            }`}
-                            aria-hidden="true"
-                          />
-                        )}
+                      <li
+                        key={`${item.event}-${item.timestamp}`}
+                        className={`tracking-step${isCompleted ? " is-completed" : ""}${isCurrent ? " is-current" : ""}${isPending ? " is-pending" : ""}`}
+                        style={{ animationDelay: `${Math.min(index * 70, 560)}ms` }}
+                      >
                         <span
-                          className={`relative z-10 mt-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                            isCompleted
-                              ? "bg-green-500 text-white"
-                              : isCurrent
-                                ? "bg-[#DC2626] text-white ring-4 ring-red-100"
-                                : "border-2 border-slate-300 bg-white text-slate-400"
-                          }`}
+                          className="tracking-step-marker"
+                          aria-label={isCompleted ? "Completed" : isCurrent ? "Current status" : "Pending"}
                         >
-                          {isCurrent ? (
-                            <>
-                              <span className="absolute inset-0 animate-ping rounded-full bg-red-400/50" />
-                              <Clock3 className="relative z-10 h-4 w-4" aria-hidden="true" />
-                            </>
-                          ) : isCompleted ? (
+                          {isCompleted ? (
                             <Check className="h-4 w-4" aria-hidden="true" />
+                          ) : isCurrent ? (
+                            <Clock3 className="h-4 w-4" aria-hidden="true" />
                           ) : (
-                            <span className="h-2 w-2 rounded-full bg-slate-300" />
+                            <span className="tracking-pending-dot" />
                           )}
                         </span>
-                        <div className="min-w-0 flex-1 rounded-2xl border border-slate-100 bg-white px-4 py-4 transition-colors hover:bg-slate-50 sm:px-5">
-                          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                            <p className="flex items-center gap-2 font-bold text-[#0B1F3A]">
-                              <EventIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-[#DC2626]" : "text-slate-500"}`} aria-hidden="true" />
-                              {item.event}
-                            </p>
-                            <time className="text-xs font-medium text-slate-500">
-                              {formatEventDate(item.timestamp)}
-                            </time>
-                          </div>
+                        <div className="tracking-step-card">
+                          <time className="tracking-step-time">{formatEventDate(item.timestamp)}</time>
+                          <p className="tracking-step-title">
+                            <EventIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                            <span>{item.event}</span>
+                          </p>
                           {item.location && (
-                            <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600">
-                              <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-                              {item.location}
+                            <p className="tracking-step-location">
+                              <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                              <span>{item.location}</span>
                             </p>
                           )}
-                          {item.note && <p className="mt-1 text-sm text-slate-500">{item.note}</p>}
+                          {item.note && <p className="tracking-step-note">{item.note}</p>}
                         </div>
                       </li>
                     );
                   })}
-                </ol>
+                    </ol>
+                  </div>
+                </div>
+                <p className="tracking-scroll-hint">Scroll to view all shipment updates</p>
               </div>
             </section>
           )}
