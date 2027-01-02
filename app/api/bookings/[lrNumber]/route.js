@@ -6,6 +6,7 @@ import {
   serializeBooking,
   stripLegacyBookingFields,
 } from "@/lib/serializeBooking";
+import { learnBookingRate } from "@/lib/learnBookingRate";
 import { isAdmin } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
@@ -27,6 +28,12 @@ export async function GET(_req, { params }) {
   const booking = await Booking.findOne({ lrNumber: decodeLr(lrNumber) }).lean();
   if (!booking) {
     return NextResponse.json({ error: "Booking not found" }, { status: 404 });
+  }
+
+  try {
+    await learnBookingRate(body, session.user.id);
+  } catch (error) {
+    console.warn("[booking-rate-learning] Could not learn rate from booking.", error);
   }
 
   return NextResponse.json({ booking: serializeBooking(booking) });

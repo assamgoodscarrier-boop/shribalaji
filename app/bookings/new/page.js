@@ -214,6 +214,7 @@ const pickApplicableRate = (rates, chargedWeight, packages) => {
 const findMatchingRate = ({
   consignorName,
   consignorMobile,
+  consignorRateCustomerId,
   bookingBranch,
   deliveryBranch,
   chargedWeight,
@@ -230,14 +231,16 @@ const findMatchingRate = ({
   const name = String(consignorName || "").trim().toLowerCase();
   const mobile = String(consignorMobile || "").replace(/\D/g, "");
   const customer = customers.find((item) => (
-    (name && item.name.toLowerCase() === name)
+    (name && String(item.name || "").trim().toLowerCase() === name)
     || (mobile && item.mobile === mobile)
   ));
   const customerRates = onRoute.filter((rate) => (
     !rate.generalRate
     && (
+      (consignorRateCustomerId && rate.customerId === consignorRateCustomerId)
+      ||
       (customer && rate.customerId === customer.id)
-      || (name && String(rate.customerName || "").toLowerCase() === name)
+      || (name && String(rate.customerName || "").trim().toLowerCase() === name)
     )
   ));
   const generalRates = onRoute.filter((rate) => rate.generalRate);
@@ -298,12 +301,13 @@ export default function NewBookingPage() {
     consigneeName: "", consigneeMobile: "", consigneeIdType: "GST", consigneeIdNumber: "", consigneeGst: "", consigneePincode: "",
     consigneeCity: "", consigneeState: "", consigneeAddress: "",
     deliveryBranch: "", toStation: "", deliveryAt: "", godownAddress: "", godownMobile: "",
-    rate: "", rateSource: "manual", rateType: "Per Kg",
+    rate: "", rateSource: "manual", rateType: "Per Kg", rateManuallyEdited: false, consignorRateCustomerId: "",
     articles: "", packageType: "", noOfPackages: "", goodsDescription: "",
     invoiceNumber: "", ewayBillNumber: "", actualWeight: "", chargedWeight: "",
     riskType: "", declaredValue: "", codAmount: 0,
     freight: "", freightManuallyEdited: false, fmChargeRate: 1.50, fmChargeAmount: "", hamali: "", doorDelivery: "", localCartageCharges: "", selfBuiltyCharge: "", otherCharges: "",
     builtyCharge: "150",
+    toPayBuiltyCharge: "0",
     paymentType: "to_pay",
     deliveryType: "door",
     handlingType: "fm",
@@ -316,7 +320,7 @@ export default function NewBookingPage() {
   const autoFillRate = useCallback((station, deliveryTypeOverride) => {
     const key = normalizeStationKey(station);
     if (!key) {
-      setForm((previous) => ({ ...previous, rate: "", rateSource: "manual" }));
+      setForm((previous) => ({ ...previous, rate: "", rateSource: "manual", rateManuallyEdited: false }));
       return;
     }
     const match = findGeneralRateByStation(station, rateMaster);
@@ -330,6 +334,7 @@ export default function NewBookingPage() {
           rate: String(match.rate ?? ""),
           rateType: match.rateType || "Per Kg",
           rateSource: "auto",
+          rateManuallyEdited: false,
           freightManuallyEdited: false,
           godownAddress,
           godownMobile,
@@ -341,7 +346,7 @@ export default function NewBookingPage() {
       });
       setRateBadge("auto-general");
     } else {
-      setForm((previous) => ({ ...previous, rate: "", rateSource: "manual" }));
+      setForm((previous) => ({ ...previous, rate: "", rateSource: "manual", rateManuallyEdited: false }));
       setRateBadge("missing");
     }
   }, [rateMaster]);
@@ -357,7 +362,7 @@ export default function NewBookingPage() {
     if (!/^\d{6}$/.test(String(value || "").trim())) {
       lastRoutePincodeFetchRef.current.from = "";
     }
-    setForm((previous) => ({ ...previous, bookingBranch: value }));
+    setForm((previous) => ({ ...previous, bookingBranch: value, rateManuallyEdited: false }));
     enableRateLookup();
   };
 
@@ -411,7 +416,11 @@ export default function NewBookingPage() {
       }
       const display = `${result.city}, ${result.state}`;
       if (role === "from") {
-        setForm((previous) => ({ ...previous, bookingBranch: display }));
+        setForm((previous) => ({
+          ...previous,
+          bookingBranch: display,
+          rateManuallyEdited: false,
+        }));
         enableRateLookup();
       } else {
         const branchKey = result.city;
@@ -434,7 +443,7 @@ export default function NewBookingPage() {
 
   const handleRateChange = (event) => {
     const value = event.target.value;
-    setForm((previous) => ({ ...previous, rate: value, rateSource: "manual" }));
+    setForm((previous) => ({ ...previous, rate: value, rateSource: "manual", rateManuallyEdited: true }));
     setRateBadge("manual");
     enableRateLookup();
   };
@@ -472,6 +481,7 @@ export default function NewBookingPage() {
           bookingTime: record.time || "",
           bookingBranch: route.bookingBranch || DEFAULT_BOOKING_BRANCH,
           consignorName: consignor.name || "",
+          consignorRateCustomerId: consignor.rateCustomerId || "",
           consignorMobile: consignor.mobile || "",
           consignorGst: consignor.gst || "",
           consignorPincode: consignor.pincode || "",
@@ -499,6 +509,7 @@ export default function NewBookingPage() {
           godownMobile: record.godownMobile || route.godownMobile || "",
           rate: record.unitRate ? String(record.unitRate) : "",
           rateSource: record.rateSource || "manual",
+          rateManuallyEdited: false,
           rateType: record.rateType || "Per Kg",
           articles: goods.articles || "",
           packageType: goods.packageType || "",
@@ -519,6 +530,7 @@ export default function NewBookingPage() {
           otherCharges: charges.otherCharges ?? "",
           freightManuallyEdited: false,
           builtyCharge: charges.builtyCharge ?? "150",
+          toPayBuiltyCharge: charges.toPayBuiltyCharge != null ? String(charges.toPayBuiltyCharge) : "0",
           fmChargeRate: charges.fmChargeRate ?? 1.5,
           fmChargeAmount: charges.fmChargeAmount != null ? String(charges.fmChargeAmount) : "",
           handlingType: record.handlingType || (Boolean(charges.fmCharges) || Number(charges.fmChargeAmount) > 0 ? "fm" : "selfdrop"),
@@ -707,7 +719,13 @@ export default function NewBookingPage() {
 
   const handleCustomerNameChange = (role) => (e) => {
     const field = customerRoleFields[role].name;
-    setForm((previous) => ({ ...previous, [field]: e.target.value }));
+    setForm((previous) => ({
+      ...previous,
+      [field]: e.target.value,
+      ...(role === "consignor"
+        ? { consignorRateCustomerId: "", rateManuallyEdited: false }
+        : {}),
+    }));
     setCustomerSearchRole(role);
     if (role === "consignor") enableRateLookup();
   };
@@ -728,7 +746,10 @@ export default function NewBookingPage() {
           consigneeIdType: "GST",
           consigneeIdNumber: customer.gst || "",
         }
-        : {}),
+        : {
+          consignorRateCustomerId: customer.id || "",
+          rateManuallyEdited: false,
+        }),
       paymentType: role === "consignor" && customer.defaultPayment ? customer.defaultPayment : previous.paymentType,
     }));
     setCustomerSearchRole("");
@@ -737,6 +758,12 @@ export default function NewBookingPage() {
 
   const applySavedParty = (role, party) => {
     const fields = customerRoleFields[role];
+    const savedCustomer = role === "consignor"
+      ? customers.find((customer) => (
+        (party.mobile && customer.mobile === party.mobile)
+        || String(customer.name || "").trim().toLowerCase() === String(party.name || "").trim().toLowerCase()
+      ))
+      : null;
     const cityState = [party.city, party.state].filter(Boolean).join(", ");
     const consigneeIdType = party.idType || (party.gst ? "GST" : "GST");
     const consigneeIdNumber = party.idNumber || party.gst || "";
@@ -753,6 +780,12 @@ export default function NewBookingPage() {
         ? {
           consigneeIdType,
           consigneeIdNumber,
+        }
+        : {}),
+      ...(role === "consignor"
+        ? {
+          consignorRateCustomerId: savedCustomer?.id || party.id || "",
+          rateManuallyEdited: false,
         }
         : {}),
       ...(role === "consignor" && cityState ? { bookingBranch: cityState } : {}),
@@ -810,7 +843,16 @@ export default function NewBookingPage() {
         return;
       }
       const savedId = data.party?.id;
-      if (role === "consignor" && savedId) setConsignorPartyId(savedId);
+      if (role === "consignor" && savedId) {
+        setConsignorPartyId(savedId);
+        const savedCustomer = customers.find((customer) => (
+          (payload.mobile && customer.mobile === payload.mobile)
+          || String(customer.name || "").trim().toLowerCase() === payload.name.toLowerCase()
+        ));
+        if (!savedCustomer) {
+          setForm((previous) => ({ ...previous, consignorRateCustomerId: savedId }));
+        }
+      }
       if (role === "consignee" && savedId) setConsigneePartyId(savedId);
       setPartySaveState((previous) => ({ ...previous, [role]: "saved" }));
       window.setTimeout(() => {
@@ -846,6 +888,13 @@ export default function NewBookingPage() {
     const nextCustomers = [...customers, customer];
     window.localStorage.setItem("agc_customers", JSON.stringify(nextCustomers));
     setCustomers(nextCustomers);
+    if (role === "consignor") {
+      setForm((previous) => ({
+        ...previous,
+        consignorRateCustomerId: nextId,
+        rateManuallyEdited: false,
+      }));
+    }
     setCustomerSearchRole("");
     if (role === "consignor") enableRateLookup();
   };
@@ -880,7 +929,11 @@ export default function NewBookingPage() {
   };
 
   const selectBranch = (role, branch) => {
-    setForm((previous) => ({ ...previous, [role === "booking" ? "bookingBranch" : "deliveryBranch"]: branch.code }));
+    setForm((previous) => ({
+      ...previous,
+      [role === "booking" ? "bookingBranch" : "deliveryBranch"]: branch.code,
+      ...(role === "booking" ? { rateManuallyEdited: false } : {}),
+    }));
     setBranchSearchRole("");
     enableRateLookup();
   };
@@ -933,18 +986,19 @@ export default function NewBookingPage() {
       consigneeCity: "", consigneeState: "", consigneeAddress: "",
       deliveryBranch: "", toStation: "", deliveryAt: "", godownAddress: "", godownMobile: "",
       rate: "", rateSource: "manual", rateType: "Per Kg",
+      rateManuallyEdited: false, consignorRateCustomerId: "",
       articles: "", packageType: "", noOfPackages: "", goodsDescription: "",
       invoiceNumber: "", ewayBillNumber: "", actualWeight: "", chargedWeight: "",
       riskType: "", declaredValue: "", codAmount: 0,
       freight: "", freightManuallyEdited: false, fmChargeRate: 1.50, fmChargeAmount: "", hamali: "", doorDelivery: "", localCartageCharges: "", selfBuiltyCharge: "", otherCharges: "",
       builtyCharge: "150",
+      toPayBuiltyCharge: "0",
       paymentType: "to_pay",
       deliveryType: "door",
       handlingType: "fm",
     });
   };
 
-  // Visual UI-only auto total with fixed builty charge and to-pay surcharge
   const compute = (k) => parseFloat(form[k]) || 0;
   const actualWeight = compute("actualWeight");
   const packagesCount = compute("noOfPackages");
@@ -1000,8 +1054,7 @@ export default function NewBookingPage() {
   }, [form.noOfPackages, hamaliManuallyEdited, packagesCount]);
 
   useEffect(() => {
-    if (!rateLookupReady || form.freightManuallyEdited) return;
-    if (form.rateSource === "auto" && Number(form.rate) > 0) return;
+    if (!rateLookupReady || form.freightManuallyEdited || form.rateManuallyEdited) return;
     if (!String(form.bookingBranch || "").trim() || !String(form.deliveryBranch || "").trim()) {
       setRateBadge("");
       return;
@@ -1009,6 +1062,7 @@ export default function NewBookingPage() {
     const match = findMatchingRate({
       consignorName: form.consignorName,
       consignorMobile: form.consignorMobile,
+      consignorRateCustomerId: form.consignorRateCustomerId,
       bookingBranch: form.bookingBranch,
       deliveryBranch: form.deliveryBranch,
       chargedWeight,
@@ -1026,14 +1080,17 @@ export default function NewBookingPage() {
       rate: String(match.rate.rate ?? ""),
       rateType: match.rate.rateType || "Per Kg",
       rateSource: "auto",
+      rateManuallyEdited: false,
       freightManuallyEdited: false,
     }));
     setRateBadge(match.source === "customer" ? "auto-customer" : "auto-general");
   }, [
     rateLookupReady,
     form.freightManuallyEdited,
+    form.rateManuallyEdited,
     form.consignorName,
     form.consignorMobile,
+    form.consignorRateCustomerId,
     form.bookingBranch,
     form.deliveryBranch,
     chargedWeight,
@@ -1045,7 +1102,7 @@ export default function NewBookingPage() {
     form.rateSource,
   ]);
 
-  const toPayBuiltyCharge = form.paymentType === "to_pay" ? 100 : 0;
+  const toPayBuiltyCharge = compute("toPayBuiltyCharge");
   const builtyCharge = compute("builtyCharge") || 150;
   const freightTotal = compute("freight");
   const codAmountNum = Number(form.codAmount) || 0;
@@ -1097,7 +1154,6 @@ export default function NewBookingPage() {
     + compute("selfBuiltyCharge")
     + compute("otherCharges")
     + builtyCharge
-    + toPayBuiltyCharge
   ), [
     form.hamali,
     form.doorDelivery,
@@ -1105,7 +1161,6 @@ export default function NewBookingPage() {
     form.selfBuiltyCharge,
     form.otherCharges,
     builtyCharge,
-    toPayBuiltyCharge,
   ]);
 
   const rateTypeLabel = useMemo(() => {
@@ -1128,7 +1183,25 @@ export default function NewBookingPage() {
     return `₹${unitRate} fixed`;
   }, [form.rate, form.rateType, chargedWeight, packagesCount]);
 
-  const buildBookingPayload = (existingStatus) => ({
+  const buildBookingPayload = (existingStatus) => {
+    const matchedCustomer = customers.find((customer) => (
+      (form.consignorMobile && customer.mobile === form.consignorMobile)
+      || String(customer.name || "").trim().toLowerCase() === form.consignorName.trim().toLowerCase()
+    ));
+    const rateCustomerId = form.consignorRateCustomerId || matchedCustomer?.id || consignorPartyId || "";
+    let manualRateValue = Number(form.rate) || 0;
+    if (form.freightManuallyEdited && !form.rateManuallyEdited) {
+      const freightValue = Number(form.freight);
+      if (form.rateType === "Per Kg" && chargedWeight > 0) {
+        manualRateValue = roundMoney(freightValue / chargedWeight);
+      } else if (form.rateType === "Per Package" && packagesCount > 0) {
+        manualRateValue = roundMoney(freightValue / packagesCount);
+      } else if (form.rateType === "Fixed") {
+        manualRateValue = roundMoney(freightValue);
+      }
+    }
+
+    return ({
     lrCode: form.lrCode,
     lrMode: isEditMode ? "manual" : lrMode,
     lrNumber: isEditMode || lrMode === "manual" ? form.lrNumber : "",
@@ -1150,6 +1223,7 @@ export default function NewBookingPage() {
       city: form.consignorCity,
       state: form.consignorState,
       address: form.consignorAddress,
+      rateCustomerId,
     },
     consignee: {
       name: form.consigneeName,
@@ -1173,6 +1247,9 @@ export default function NewBookingPage() {
     unitRate: Number(form.rate) || 0,
     rateSource: form.rateSource,
     rateType: form.rateType,
+    rateCustomerId,
+    manualRateEntered: form.rateManuallyEdited || form.freightManuallyEdited || form.rateSource === "manual",
+    manualRateValue,
     goods: {
       articles: form.articles,
       packageType: form.packageType,
@@ -1203,7 +1280,8 @@ export default function NewBookingPage() {
       applyGst: false,
       gstRate: 0,
     },
-  });
+    });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -2101,10 +2179,19 @@ export default function NewBookingPage() {
                       <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">To Pay Builty Charge</label>
                       <div className="relative">
                         <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-base font-semibold text-slate-400">₹</span>
-                        <input type="text" readOnly value={toPayBuiltyCharge.toFixed(2)} className={`${inpRo} pl-8`} />
+                        <input
+                          type="number"
+                          name="toPayBuiltyCharge"
+                          min="0"
+                          step="0.01"
+                          placeholder="0.00"
+                          value={form.toPayBuiltyCharge}
+                          onChange={handleChange("toPayBuiltyCharge")}
+                          className={`${inp} pl-8`}
+                        />
                       </div>
                       <p className="mt-1 text-[11px] text-slate-500">
-                        {form.paymentType === "to_pay" ? "Applied for To Pay bookings" : "Not applicable for this payment type"}
+                        Optional charge; enter 0 when not applicable.
                       </p>
                     </div>
                   </div>
@@ -2152,6 +2239,13 @@ export default function NewBookingPage() {
                         <div className="flex items-center justify-between">
                           <span className="text-slate-600">Other Charges</span>
                           <span className="font-semibold text-slate-800">₹{otherChargesTotal.toFixed(2)}</span>
+                        </div>
+                      )}
+
+                      {toPayBuiltyCharge > 0 && (
+                        <div className="flex items-center justify-between">
+                          <span className="text-slate-600">To Pay Builty Charge</span>
+                          <span className="font-semibold text-slate-800">₹{toPayBuiltyCharge.toFixed(2)}</span>
                         </div>
                       )}
 

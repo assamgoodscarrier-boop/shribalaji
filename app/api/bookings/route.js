@@ -8,6 +8,7 @@ import {
   stripLegacyBookingFields,
 } from "@/lib/serializeBooking";
 import { upsertParty } from "@/lib/partyService";
+import { learnBookingRate } from "@/lib/learnBookingRate";
 import { isAdmin } from "@/lib/apiAuth";
 
 export const runtime = "nodejs";
@@ -135,6 +136,12 @@ export async function POST(req) {
   }
   if (body.consignee?.name) {
     await upsertParty(body.consignee, "consignee", session.user.id);
+  }
+
+  try {
+    await learnBookingRate(body, session.user.id);
+  } catch (error) {
+    console.warn("[booking-rate-learning] Could not learn rate from booking.", error);
   }
 
   return NextResponse.json(

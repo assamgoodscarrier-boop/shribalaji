@@ -230,7 +230,7 @@ export default function BookingDetailsPage() {
   const actualWeight = Number(goods.actualWeight) || 0;
   const chargedWeight = Number(goods.chargedWeight) || 0;
   const builtyCharge = Number(charges.builtyCharge) || 150;
-  const toPayBuiltyCharge = Number(charges.toPayBuiltyCharge) || (booking.paymentType === "to_pay" ? 100 : 0);
+  const toPayBuiltyCharge = Number(charges.toPayBuiltyCharge) || 0;
   const codHandlingFee = Number(charges.codHandlingFee) || 0;
 
   const openDeleteModal = () => {
@@ -505,7 +505,7 @@ export default function BookingDetailsPage() {
         <div className="mt-4">
           <DetailCard title="Charges">
             <div className="grid gap-x-8 sm:grid-cols-2">
-              {[["Freight", charges.freight], ["FM Charges", charges.fmChargeAmount], ["Hamali", charges.hamali], ["Door Delivery", charges.doorDelivery], ["Local Cartage Charges", charges.localCartageCharges], ["Self Builty Charge", charges.selfBuiltyCharge], ["Builty Charge", charges.builtyCharge], ["To Pay Extra Charge", charges.toPayBuiltyCharge], ["Other Charges", charges.otherCharges]].map(([label, value]) => <div key={label} className="flex justify-between border-b border-slate-100 py-3 text-sm"><span className="text-slate-600">{label}</span><strong className="text-slate-900">{money(value)}</strong></div>)}
+              {[["Freight", charges.freight], ["FM Charges", charges.fmChargeAmount], ["Hamali", charges.hamali], ["Door Delivery", charges.doorDelivery], ["Local Cartage Charges", charges.localCartageCharges], ["Self Builty Charge", charges.selfBuiltyCharge], ["Builty Charge", charges.builtyCharge], ["To Pay Builty Charge", toPayBuiltyCharge], ["Other Charges", charges.otherCharges]].map(([label, value]) => <div key={label} className="flex justify-between border-b border-slate-100 py-3 text-sm"><span className="text-slate-600">{label}</span><strong className="text-slate-900">{money(value)}</strong></div>)}
             </div>
             <div className="mt-4 flex items-center justify-between rounded-xl px-4 py-4 text-white" style={{ backgroundColor: NAVY }}><span className="text-sm font-bold uppercase tracking-[0.12em]">Grand Total</span><strong className="text-2xl" style={{ color: ORANGE }}>{money(booking.grandTotal)}</strong></div>
           </DetailCard>

@@ -93,6 +93,7 @@ function LRCopy({
     localCartageCharges: compute("localCartageCharges"),
     localCartage: compute("localCartageCharges"),
     builtyCharge,
+    toPayBuiltyCharge: Number(toPayBuiltyCharge) || 0,
     otherCharges: compute("otherCharges"),
     fmChargeAmount: Number(compute("fmChargeAmount")) || 0,
   };
@@ -104,6 +105,7 @@ function LRCopy({
     + Number(charges.doorDelivery)
     + Number(charges.localCartageCharges || charges.localCartage)
     + Number(charges.builtyCharge)
+    + Number(charges.toPayBuiltyCharge)
     + Number(charges.otherCharges)
   );
 
@@ -309,6 +311,11 @@ function LRCopy({
                 </tr>
                 <tr>
                   <td className="col-sn">7</td>
+                  <td>To Pay Builty Charge</td>
+                  <td className={fareAmountCellClass}>{fareAmount(charges.toPayBuiltyCharge)}</td>
+                </tr>
+                <tr>
+                  <td className="col-sn">8</td>
                   <td>Other Charges</td>
                   <td className={fareAmountCellClass}>{fareAmount(charges.otherCharges)}</td>
                 </tr>
