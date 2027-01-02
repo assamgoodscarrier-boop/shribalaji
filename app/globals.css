@@ -142,6 +142,10 @@ body {
     animation: agc-marquee 32s linear infinite;
   }
 
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
   .animate-gradient-x {
     background-size: 200% 200%;
     animation: agc-gradient-x 9s ease-in-out infinite;
@@ -278,6 +282,11 @@ body {
 
   .btn-shimmer::after {
     display: none;
+  }
+
+  .animate-marquee {
+    animation: none !important;
+    transform: none !important;
   }
 }
 

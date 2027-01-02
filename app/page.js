@@ -158,7 +158,34 @@ export default function HomePage() {
     <main className="min-h-screen overflow-x-clip bg-[#F8FAFC] text-slate-900">
       <PublicNavbar />
 
-      <section className="relative isolate min-h-[620px] bg-[#0B1F3A] sm:min-h-[680px]">
+      <section
+        aria-label="Trusted logistics highlights"
+        className="overflow-hidden border-y border-slate-200 bg-white py-3.5"
+      >
+        <div className="flex w-max animate-marquee items-center">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex items-center" aria-hidden={copy === 1}>
+              {[
+                "Pan-India transport",
+                "Live LR tracking",
+                "GPS-enabled fleet",
+                "Cargo documentation",
+                "Dedicated support",
+              ].map((item) => (
+                <span
+                  key={`${copy}-${item}`}
+                  className="mx-5 inline-flex items-center gap-3 whitespace-nowrap text-xs font-extrabold uppercase tracking-[0.16em] text-[#0B1F3A] sm:mx-8"
+                >
+                  <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
+                  {item}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="relative isolate flex min-h-[560px] items-center bg-[#0B1F3A] sm:min-h-[620px]">
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-20 bg-cover bg-center"
@@ -189,7 +216,7 @@ export default function HomePage() {
           className="absolute right-1/4 top-40 -z-10 h-40 w-40 animate-pulse-slow rounded-full bg-white/10 blur-2xl"
         />
 
-        <div className="mx-auto flex max-w-7xl items-center px-5 pb-36 pt-24 sm:px-8 sm:pb-40 sm:pt-28 lg:min-h-[680px] lg:pb-44">
+        <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
           <div className="max-w-3xl">
             <Reveal direction="left">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
@@ -245,82 +272,53 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div
-          id="track"
-          className="absolute inset-x-0 bottom-0 z-10 translate-y-1/2 px-5 sm:px-8"
-        >
-          <div className="mx-auto max-w-5xl rounded-2xl border border-slate-100 bg-white p-5 shadow-[0_24px_70px_-24px_rgba(11,31,58,0.42)] sm:p-7 lg:flex lg:items-center lg:gap-8">
-            <div className="mb-5 lg:mb-0 lg:w-2/5">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#DC2626]">
-                Shipment updates
-              </p>
-              <h2 className="mt-2 text-2xl font-black tracking-tight text-[#0B1F3A] sm:text-3xl">
-                Track Your Shipment
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-slate-600">
-                Enter your LR or docket number to request an update.
-              </p>
-            </div>
-            <form onSubmit={handleTrack} className="min-w-0 flex-1">
-              <label
-                htmlFor="lr-number"
-                className="sr-only"
-              >
-                Enter LR / Docket Number
-              </label>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <input
-                  id="lr-number"
-                  name="lrNumber"
-                  type="text"
-                  required
-                  value={lrNumber}
-                  onChange={(event) => setLrNumber(event.target.value)}
-                  placeholder="Enter LR / Docket Number"
-                  className="h-14 min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:ring-4 focus:ring-red-100"
-                />
-                <button
-                  type="submit"
-                  className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-6 text-sm font-extrabold text-white transition hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-200"
-                >
-                  Track Now <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-              <p className="mt-2 text-xs text-slate-500">
-                Enter your LR number to see real-time updates.
-              </p>
-            </form>
-          </div>
-        </div>
       </section>
 
-      <section aria-label="Trusted logistics highlights" className="overflow-hidden border-y border-slate-200 bg-white py-4">
-        <div className="flex w-max animate-marquee items-center">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex items-center" aria-hidden={copy === 1}>
-              {[
-                "Pan-India transport",
-                "Live LR tracking",
-                "GPS-enabled fleet",
-                "Cargo documentation",
-                "Dedicated support",
-              ].map((item) => (
-                <span
-                  key={`${copy}-${item}`}
-                  className="mx-5 inline-flex items-center gap-3 whitespace-nowrap text-xs font-extrabold uppercase tracking-[0.16em] text-[#0B1F3A] sm:mx-8"
-                >
-                  <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
-                  {item}
-                </span>
-              ))}
+      <section id="track" className="relative z-10 px-5 py-8 sm:px-8 sm:py-10">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-slate-100 bg-white p-5 shadow-[0_24px_70px_-24px_rgba(11,31,58,0.25)] sm:p-7 lg:flex lg:items-center lg:gap-8">
+          <div className="mb-5 lg:mb-0 lg:w-2/5">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#DC2626]">
+              Shipment updates
+            </p>
+            <h2 className="mt-2 text-2xl font-black tracking-tight text-[#0B1F3A] sm:text-3xl">
+              Track Your Shipment
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Enter your LR or docket number to request an update.
+            </p>
+          </div>
+          <form onSubmit={handleTrack} className="min-w-0 flex-1">
+            <label htmlFor="lr-number" className="sr-only">
+              Enter LR / Docket Number
+            </label>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <input
+                id="lr-number"
+                name="lrNumber"
+                type="text"
+                required
+                value={lrNumber}
+                onChange={(event) => setLrNumber(event.target.value)}
+                placeholder="Enter LR / Docket Number"
+                className="h-14 min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:ring-4 focus:ring-red-100"
+              />
+              <button
+                type="submit"
+                className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-6 text-sm font-extrabold text-white transition hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-200"
+              >
+                Track Now <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
-          ))}
+            <p className="mt-2 text-xs text-slate-500">
+              Enter your LR number to see real-time updates.
+            </p>
+          </form>
         </div>
       </section>
 
       <section
         aria-label="Company highlights"
-        className="bg-gradient-to-b from-slate-100 to-[#F8FAFC] px-5 pb-20 pt-44 sm:px-8 sm:pt-40 lg:pt-36"
+        className="bg-gradient-to-b from-slate-100 to-[#F8FAFC] px-5 py-16 sm:px-8 sm:py-20"
       >
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
           {stats.map(({ end, suffix, decimals, label, icon: Icon }, index) => (
