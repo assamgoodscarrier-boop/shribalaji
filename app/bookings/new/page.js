@@ -294,6 +294,9 @@ export default function NewBookingPage() {
   const [routeAutoFilled, setRouteAutoFilled] = useState({ from: false, to: false });
   const lastPincodeFetchRef = useRef({ consignor: "", consignee: "" });
   const lastRoutePincodeFetchRef = useRef({ from: "", to: "" });
+  const godownAddressManuallyEditedRef = useRef(false);
+  const godownMobileManuallyEditedRef = useRef(false);
+  const godownLookupRequestRef = useRef(0);
   const [form, setForm] = useState({
     lrNumber: "", lrCode: DEFAULT_LR_CODE, bookingDate: getTodayDate(), bookingTime: getCurrentTime(), bookingBranch: DEFAULT_BOOKING_BRANCH,
     consignorName: "", consignorMobile: "", consignorGst: "", consignorPincode: "",
@@ -317,7 +320,7 @@ export default function NewBookingPage() {
 
   const cityOptions = useMemo(() => INDIA_CITY_OPTIONS, []);
 
-  const autoFillRate = useCallback((station, deliveryTypeOverride) => {
+  const autoFillRate = useCallback((station) => {
     const key = normalizeStationKey(station);
     if (!key) {
       setForm((previous) => ({ ...previous, rate: "", rateSource: "manual", rateManuallyEdited: false }));
@@ -326,9 +329,6 @@ export default function NewBookingPage() {
     const match = findGeneralRateByStation(station, rateMaster);
     if (match) {
       setForm((previous) => {
-        const deliveryType = deliveryTypeOverride ?? previous.deliveryType;
-        const godownAddress = match.godownAddress || previous.godownAddress || "";
-        const godownMobile = match.godownMobile || previous.godownMobile || "";
         const updates = {
           ...previous,
           rate: String(match.rate ?? ""),
@@ -336,12 +336,7 @@ export default function NewBookingPage() {
           rateSource: "auto",
           rateManuallyEdited: false,
           freightManuallyEdited: false,
-          godownAddress,
-          godownMobile,
         };
-        if (deliveryType === "godown" && godownAddress) {
-          updates.deliveryAt = godownAddress;
-        }
         return updates;
       });
       setRateBadge("auto-general");
@@ -374,19 +369,42 @@ export default function NewBookingPage() {
     }
     const station = String(value || "").trim();
     const branchKey = station.split(",")[0].trim() || station;
-    setForm((previous) => ({ ...previous, toStation: station, deliveryBranch: branchKey }));
+    const destinationChanged = normalizeStationKey(form.deliveryBranch || form.toStation)
+      !== normalizeStationKey(branchKey);
+    if (destinationChanged) {
+      godownAddressManuallyEditedRef.current = false;
+      godownMobileManuallyEditedRef.current = false;
+    }
+    setForm((previous) => ({
+      ...previous,
+      toStation: station,
+      deliveryBranch: branchKey,
+      ...(destinationChanged ? { godownAddress: "", godownMobile: "" } : {}),
+    }));
     autoFillRate(branchKey);
     enableRateLookup();
   };
 
   const handleDeliveryAtChange = (value) => {
     const trimmed = String(value || "").trim();
+    const destinationIsNew = !String(form.toStation || "").trim()
+      && normalizeStationKey(trimmed) !== normalizeStationKey(form.deliveryBranch);
+    if (destinationIsNew) {
+      godownAddressManuallyEditedRef.current = false;
+      godownMobileManuallyEditedRef.current = false;
+    }
     setForm((previous) => {
       const destEmpty = !String(previous.toStation || "").trim();
       return {
         ...previous,
         deliveryAt: trimmed,
-        ...(destEmpty ? { toStation: trimmed, deliveryBranch: trimmed } : {}),
+        ...(destEmpty
+          ? {
+            toStation: trimmed,
+            deliveryBranch: trimmed,
+            ...(destinationIsNew ? { godownAddress: "", godownMobile: "" } : {}),
+          }
+          : {}),
       };
     });
     const rateKey = trimmed.split(",")[0].trim() || trimmed;
@@ -424,10 +442,14 @@ export default function NewBookingPage() {
         enableRateLookup();
       } else {
         const branchKey = result.city;
+        godownAddressManuallyEditedRef.current = false;
+        godownMobileManuallyEditedRef.current = false;
         setForm((previous) => ({
           ...previous,
           toStation: display,
           deliveryBranch: branchKey,
+          godownAddress: "",
+          godownMobile: "",
         }));
         autoFillRate(branchKey);
         enableRateLookup();
@@ -468,6 +490,8 @@ export default function NewBookingPage() {
         const route = record.route || {};
         const goods = record.goods || {};
         const charges = record.charges || {};
+        godownAddressManuallyEditedRef.current = Boolean(record.godownAddress || route.godownAddress);
+        godownMobileManuallyEditedRef.current = Boolean(record.godownMobile || route.godownMobile);
         setIsEditMode(true);
         setTimeIsManual(true);
         setHamaliManuallyEdited(false);
@@ -613,6 +637,69 @@ export default function NewBookingPage() {
     return () => { cancelled = true; };
   }, []);
 
+  useEffect(() => {
+    if (form.deliveryType !== "godown") return undefined;
+
+    const pincode = String(form.consigneePincode || "").replace(/\D/g, "");
+    const destinationPending = pincodeLoading.consignee || routeLoading.to;
+    const destination = destinationPending
+      ? ""
+      : String(form.deliveryBranch || form.toStation || "").trim();
+    if (!/^\d{6}$/.test(pincode) && !destination) return undefined;
+
+    const requestId = ++godownLookupRequestRef.current;
+    let cancelled = false;
+    const params = new URLSearchParams();
+    if (/^\d{6}$/.test(pincode)) params.set("pincode", pincode);
+    if (destination) params.set("destination", destination);
+
+    const applyGodownDetails = (directory) => {
+      if (cancelled || requestId !== godownLookupRequestRef.current) return;
+      const rateFallback = destination
+        ? findGeneralRateByStation(destination, rateMaster)
+        : null;
+      const address = directory?.godownAddress || rateFallback?.godownAddress || "";
+      const mobile = directory?.godownMobile || rateFallback?.godownMobile || "";
+
+      setForm((previous) => {
+        if (previous.deliveryType !== "godown") return previous;
+        return {
+          ...previous,
+          ...(!godownAddressManuallyEditedRef.current && address
+            ? { godownAddress: address }
+            : {}),
+          ...(!godownMobileManuallyEditedRef.current && mobile
+            ? { godownMobile: mobile }
+            : {}),
+        };
+      });
+    };
+
+    (async () => {
+      try {
+        const response = await fetch(`/api/godown?${params.toString()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Godown lookup failed (${response.status}).`);
+        const data = await response.json();
+        applyGodownDetails(data.godown);
+      } catch (error) {
+        console.warn("[booking-godown-lookup] Could not load saved godown details.", error);
+        applyGodownDetails(null);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    form.deliveryType,
+    form.consigneePincode,
+    form.deliveryBranch,
+    form.toStation,
+    pincodeLoading.consignee,
+    routeLoading.to,
+    rateMaster,
+  ]);
+
   const handleChange = (field) => (e) => {
     const value = e.target.value;
     if (field === "freight") {
@@ -665,7 +752,27 @@ export default function NewBookingPage() {
   const handlePincodeChange = (role) => async (event) => {
     const digits = event.target.value.replace(/\D/g, "").slice(0, 6);
     const fields = customerRoleFields[role];
-    setForm((previous) => ({ ...previous, [fields.pincode]: digits }));
+    const destinationPincodeChanged = role === "consignee"
+      && digits !== String(form.consigneePincode || "");
+    if (destinationPincodeChanged) {
+      godownAddressManuallyEditedRef.current = false;
+      godownMobileManuallyEditedRef.current = false;
+    }
+    setForm((previous) => ({
+      ...previous,
+      [fields.pincode]: digits,
+      ...(destinationPincodeChanged
+        ? {
+          consigneeCity: "",
+          consigneeState: "",
+          toStation: "",
+          deliveryBranch: "",
+          godownAddress: "",
+          godownMobile: "",
+          rateManuallyEdited: false,
+        }
+        : {}),
+    }));
     setPincodeErrors((previous) => ({ ...previous, [role]: "" }));
 
     if (digits.length < 6) {
@@ -732,6 +839,17 @@ export default function NewBookingPage() {
 
   const selectCustomer = (role, customer) => {
     const fields = customerRoleFields[role];
+    const customerDestination = [customer.city, customer.state].filter(Boolean).join(", ");
+    const destinationChanged = role === "consignee"
+      && (
+        String(form.consigneePincode || "") !== String(customer.pincode || "")
+        || normalizeStationKey(form.deliveryBranch || form.toStation)
+          !== normalizeStationKey(customer.city || customerDestination)
+      );
+    if (destinationChanged) {
+      godownAddressManuallyEditedRef.current = false;
+      godownMobileManuallyEditedRef.current = false;
+    }
     setForm((previous) => ({
       ...previous,
       [fields.name]: customer.name,
@@ -741,6 +859,15 @@ export default function NewBookingPage() {
       [fields.pincode]: customer.pincode,
       [fields.city]: customer.city,
       [fields.state]: customer.state,
+      ...(role === "consignee" && destinationChanged
+        ? {
+          toStation: customerDestination,
+          deliveryBranch: customer.city || customerDestination,
+          godownAddress: "",
+          godownMobile: "",
+          rateManuallyEdited: false,
+        }
+        : {}),
       ...(role === "consignee"
         ? {
           consigneeIdType: "GST",
@@ -753,7 +880,12 @@ export default function NewBookingPage() {
       paymentType: role === "consignor" && customer.defaultPayment ? customer.defaultPayment : previous.paymentType,
     }));
     setCustomerSearchRole("");
-    if (role === "consignor") enableRateLookup();
+    if (role === "consignor") {
+      enableRateLookup();
+    } else if (customerDestination && destinationChanged) {
+      autoFillRate(customer.city || customerDestination);
+      enableRateLookup();
+    }
   };
 
   const applySavedParty = (role, party) => {
@@ -765,6 +897,16 @@ export default function NewBookingPage() {
       ))
       : null;
     const cityState = [party.city, party.state].filter(Boolean).join(", ");
+    const destinationChanged = role === "consignee"
+      && (
+        String(form.consigneePincode || "") !== String(party.pincode || "")
+        || normalizeStationKey(form.deliveryBranch || form.toStation)
+          !== normalizeStationKey(party.city || cityState)
+      );
+    if (destinationChanged) {
+      godownAddressManuallyEditedRef.current = false;
+      godownMobileManuallyEditedRef.current = false;
+    }
     const consigneeIdType = party.idType || (party.gst ? "GST" : "GST");
     const consigneeIdNumber = party.idNumber || party.gst || "";
     setForm((previous) => ({
@@ -780,6 +922,15 @@ export default function NewBookingPage() {
         ? {
           consigneeIdType,
           consigneeIdNumber,
+          ...(destinationChanged
+            ? {
+              toStation: cityState,
+              deliveryBranch: party.city || cityState,
+              godownAddress: "",
+              godownMobile: "",
+              rateManuallyEdited: false,
+            }
+            : {}),
         }
         : {}),
       ...(role === "consignor"
@@ -974,6 +1125,8 @@ export default function NewBookingPage() {
     setRouteAutoFilled({ from: false, to: false });
     setConsignorPartyId("");
     setConsigneePartyId("");
+    godownAddressManuallyEditedRef.current = false;
+    godownMobileManuallyEditedRef.current = false;
     setPartySaveState({ consignor: "", consignee: "" });
     setHamaliManuallyEdited(false);
     setHideFreightOnPrint(false);
@@ -1419,8 +1572,8 @@ export default function NewBookingPage() {
     const { godownAddress, godownMobile } = godownFieldsFromRateMaster(pseudoBooking, rateMaster);
     return {
       ...form,
-      godownAddress,
-      godownMobile,
+      godownAddress: godownAddressManuallyEditedRef.current ? form.godownAddress : godownAddress,
+      godownMobile: godownMobileManuallyEditedRef.current ? form.godownMobile : godownMobile,
       deliveryAt: form.deliveryAt || (form.deliveryType === "godown" ? godownAddress : ""),
     };
   }, [form, rateMaster]);
@@ -1881,19 +2034,7 @@ export default function NewBookingPage() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => {
-                          let station = "";
-                          setForm((prev) => {
-                            station = prev.deliveryBranch || prev.toStation || prev.deliveryAt;
-                            const godownAddress = prev.godownAddress || "";
-                            return {
-                              ...prev,
-                              deliveryType: "godown",
-                              ...(godownAddress ? { deliveryAt: godownAddress } : {}),
-                            };
-                          });
-                          if (station) autoFillRate(station, "godown");
-                        }}
+                        onClick={() => setForm((prev) => ({ ...prev, deliveryType: "godown" }))}
                         className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                           form.deliveryType === "godown"
                             ? "bg-red-600 text-white"
@@ -1919,8 +2060,11 @@ export default function NewBookingPage() {
                         <input
                           type="text"
                           value={form.godownAddress || ""}
-                          onChange={(e) => setForm({ ...form, godownAddress: e.target.value })}
-                          placeholder="Auto-filled from rate master"
+                          onChange={(e) => {
+                            godownAddressManuallyEditedRef.current = true;
+                            setForm((previous) => ({ ...previous, godownAddress: e.target.value }));
+                          }}
+                          placeholder="Saved address or rate-master fallback"
                           className="w-full rounded-xl border border-red-200 bg-white px-3 py-2 text-sm outline-none focus:border-red-500"
                         />
                       </div>
@@ -1931,8 +2075,11 @@ export default function NewBookingPage() {
                         <input
                           type="text"
                           value={form.godownMobile || ""}
-                          onChange={(e) => setForm({ ...form, godownMobile: e.target.value })}
-                          placeholder="Auto-filled from rate master"
+                          onChange={(e) => {
+                            godownMobileManuallyEditedRef.current = true;
+                            setForm((previous) => ({ ...previous, godownMobile: e.target.value }));
+                          }}
+                          placeholder="Saved mobile or rate-master fallback"
                           className="w-full rounded-xl border border-red-200 bg-white px-3 py-2 text-sm outline-none focus:border-red-500"
                         />
                       </div>

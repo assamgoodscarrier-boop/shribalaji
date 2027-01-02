@@ -7,6 +7,7 @@ import {
   stripLegacyBookingFields,
 } from "@/lib/serializeBooking";
 import { learnBookingRate } from "@/lib/learnBookingRate";
+import { learnGodownDetails } from "@/lib/godownDirectory";
 import { isAdmin } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
@@ -34,6 +35,11 @@ export async function GET(_req, { params }) {
     await learnBookingRate(body, session.user.id);
   } catch (error) {
     console.warn("[booking-rate-learning] Could not learn rate from booking.", error);
+  }
+  try {
+    await learnGodownDetails(body);
+  } catch (error) {
+    console.warn("[booking-godown-learning] Could not save godown details from booking.", error);
   }
 
   return NextResponse.json({ booking: serializeBooking(booking) });
