@@ -145,7 +145,10 @@ function LRCopy({
               <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
               <circle cx="12" cy="10" r="2.5" />
             </svg>
-            <span><b>Head Office:</b> PLOT NO. 89/90, PHASE 1 INDUSTRIAL AREA, PANCHKULA, HARYANA 134113</span>
+            <span>
+              <b>Head Office:</b> PLOT NO. 89/90, PHASE 1 INDUSTRIAL AREA
+              <br />PANCHKULA, HARYANA 134113
+            </span>
           </p>
           <p>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -158,7 +161,7 @@ function LRCopy({
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="M7 10h4M7 14h10M15 10h2" />
             </svg>
-            <span><b>Transporter ID:</b> 06UDEPA4946P1Z0</span>
+            <span><b>Transporter ID :</b> 06UDEPA4946P1Z0</span>
           </p>
         </div>
       </header>

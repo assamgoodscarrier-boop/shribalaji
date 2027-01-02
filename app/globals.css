@@ -941,15 +941,17 @@ body {
 
   .lr-h-company {
     display: grid;
-    grid-template-columns: 20mm minmax(0, 1fr) 78mm;
+    grid-template-columns: 38mm minmax(0, 1fr) 78mm;
     gap: 2mm;
     align-items: center;
-    min-height: 21mm;
+    min-height: 38mm;
     padding: 1.5mm 2mm;
     margin: 0;
     border: 1px solid #0B1F3A;
     background: #fff;
     box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .lr-h-logo {
@@ -969,12 +971,16 @@ body {
   }
 
   .lr-logo-img {
-    width: 17mm;
-    height: 17mm;
+    width: 32mm;
+    height: 32mm;
     object-fit: contain;
-    border: 1px solid #0B1F3A;
+    border: 1.2mm solid #0B1F3A;
     border-radius: 50%;
+    box-shadow: 0 0 0 1mm #D9232E;
     background: #fff;
+    box-sizing: content-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .lr-company-name {
@@ -983,7 +989,8 @@ body {
     justify-content: center;
     gap: 1.5mm;
     color: #0B1F3A;
-    font-size: 17pt;
+    font-family: "Arial Black", Arial, Helvetica, sans-serif;
+    font-size: 30pt;
     font-weight: 900;
     letter-spacing: 0.5px;
     line-height: 1;
@@ -991,7 +998,7 @@ body {
   }
 
   .lr-company-name-shri {
-    color: #DC2626;
+    color: #D9232E;
   }
 
   .lr-company-name-main {
@@ -1005,7 +1012,8 @@ body {
     gap: 1.5mm;
     margin-top: 0.5mm;
     color: #0B1F3A;
-    font-size: 10pt;
+    font-family: "Arial Black", Arial, Helvetica, sans-serif;
+    font-size: 18pt;
     font-weight: 900;
     letter-spacing: 1.1px;
     line-height: 1;
@@ -1013,22 +1021,26 @@ body {
 
   .lr-company-transport-rule {
     display: inline-block;
-    width: 7mm;
-    height: 0.4mm;
-    background: #DC2626;
+    width: 10mm;
+    height: 0.7mm;
+    background: #D9232E;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .lr-tagline {
     display: inline-block;
-    margin-top: 1mm;
-    padding: 0.8mm 3mm;
+    margin-top: 1.2mm;
+    padding: 1.2mm 4mm;
     border-radius: 999px;
-    background: #DC2626;
+    background: #D9232E;
     color: #fff;
-    font-size: 8pt;
-    font-weight: 800;
-    letter-spacing: 0.3px;
+    font-size: 14pt;
+    font-weight: 900;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .lr-h-details {
@@ -1036,23 +1048,25 @@ body {
     flex-direction: column !important;
     align-items: flex-start !important;
     justify-content: center !important;
-    gap: 0.8mm !important;
+    gap: 1mm !important;
     width: 100% !important;
     max-width: none !important;
-    padding: 0 !important;
+    padding: 0 0 0 2mm !important;
     margin: 0 !important;
     font-weight: 400;
     text-align: left !important;
+    border-left: 1.5px solid #0B1F3A;
+    box-sizing: border-box !important;
   }
 
   .lr-h-details p {
     display: flex !important;
     align-items: flex-start !important;
-    gap: 1mm !important;
+    gap: 1.2mm !important;
     width: 100% !important;
-    font-size: 8.5pt !important;
-    line-height: 1.15 !important;
-    font-weight: 600 !important;
+    font-size: 11.5pt !important;
+    line-height: 1.12 !important;
+    font-weight: 700 !important;
     color: #0B1F3A !important;
     margin: 0 !important;
     white-space: normal !important;
@@ -1062,15 +1076,21 @@ body {
   }
 
   .lr-h-details svg {
-    flex: 0 0 2.8mm;
-    width: 2.8mm;
-    height: 2.8mm;
-    margin-top: 0.2mm;
+    flex: 0 0 6mm;
+    width: 6mm;
+    height: 6mm;
+    margin-top: 0;
+    padding: 1mm;
+    box-sizing: border-box;
+    border-radius: 0.8mm;
+    background: #D9232E;
     fill: none;
-    stroke: #DC2626;
+    stroke: #fff;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-width: 1.8;
+    stroke-width: 2;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .lr-h-details p span {
@@ -1080,14 +1100,16 @@ body {
   .lr-booking-point {
     width: 100%;
     margin: 1mm 0 0;
-    border: 1px solid #DC2626;
+    border: 1px solid #D9232E;
     box-sizing: border-box;
     text-align: center;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .lr-booking-point-title {
     padding: 0.8mm 2mm;
-    background: #DC2626;
+    background: #D9232E;
     color: #fff;
     font-size: 8.5pt;
     font-weight: 900;
@@ -1111,7 +1133,7 @@ body {
   }
 
   .lr-booking-point-separator {
-    color: #DC2626;
+    color: #D9232E;
     font-size: 7pt;
     font-weight: 900;
   }
