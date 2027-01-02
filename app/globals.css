@@ -596,7 +596,7 @@ body {
   }
 
   .lr-print-section .lr-copy-inner {
-    zoom: 0.68 !important;
+    zoom: 0.64 !important;
     transform: none !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -1521,7 +1521,7 @@ body {
 
   .lr-grand-banner-amount,
   .lr-grand-total-amount {
-    font-size: 16pt !important;
+    font-size: 17pt !important;
   }
 
   .lr-grand-banner-words,
@@ -1650,6 +1650,37 @@ body {
 
   .lr-tc-line + .lr-tc-line {
     margin-top: 2px;
+  }
+
+  .lr-liability-notice {
+    margin-top: 2mm !important;
+    padding: 1.5mm 2mm !important;
+    border: 1.5px solid #7f1d1d !important;
+    background: #fff1f2 !important;
+    color: #000 !important;
+    text-align: center !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .lr-liability-notice-title {
+    margin: 0 0 0.8mm !important;
+    color: #7f1d1d !important;
+    font-size: 12pt !important;
+    font-weight: 900 !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  .lr-liability-notice-text {
+    margin: 0 !important;
+    color: #000 !important;
+    font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", Arial, sans-serif !important;
+    font-size: 16pt !important;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
   }
 
   .lr-godown-block-top {
