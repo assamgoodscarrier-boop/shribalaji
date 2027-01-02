@@ -26,6 +26,57 @@ body {
   overflow-x: hidden;
 }
 
+.manifest-summary-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.manifest-summary-label {
+  color: #475569;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.manifest-summary-packages {
+  color: #0B1F3A;
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.manifest-summary-metrics {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 0;
+}
+
+.manifest-summary-metrics > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: #0B1F3A;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.manifest-summary-metrics dt {
+  color: #475569;
+}
+
+.manifest-summary-metrics dd {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
 * {
   scrollbar-width: thin;
   scrollbar-color: #cbd5e1 transparent;
@@ -2220,5 +2271,147 @@ body {
     width: 100% !important;
     table-layout: fixed;
     border-collapse: collapse !important;
+  }
+
+  html.printing-manifest .manifest-print-header {
+    display: grid !important;
+    grid-template-columns: 20mm minmax(0, 1fr) 68mm !important;
+    gap: 1.5mm !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 22mm !important;
+    margin: 0 0 3mm !important;
+    padding: 1mm 1.5mm !important;
+    border: 1px solid #0B1F3A !important;
+    border-bottom: 1mm solid #D9232E !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+    color: #0B1F3A !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html.printing-manifest .manifest-print-header .lr-logo-img {
+    width: 18mm !important;
+    height: 18mm !important;
+    border: 0.6mm solid #0B1F3A !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0 0 0.5mm #D9232E !important;
+    box-sizing: border-box !important;
+  }
+
+  html.printing-manifest .manifest-print-header .lr-company-name {
+    gap: 1.2mm !important;
+    font-size: 21pt !important;
+    letter-spacing: 0.2px !important;
+  }
+
+  html.printing-manifest .manifest-print-header .lr-company-transport {
+    gap: 1.2mm !important;
+    margin-top: 0.4mm !important;
+    font-size: 11pt !important;
+    letter-spacing: 0.7px !important;
+  }
+
+  html.printing-manifest .manifest-print-header .lr-company-transport-rule {
+    width: 7mm !important;
+    height: 0.5mm !important;
+  }
+
+  html.printing-manifest .manifest-print-header .lr-tagline {
+    margin-top: 1mm !important;
+    padding: 0.8mm 2.5mm !important;
+    font-size: 8pt !important;
+    letter-spacing: 0.3px !important;
+  }
+
+  html.printing-manifest .manifest-print-header .lr-h-details {
+    gap: 0.7mm !important;
+    padding-left: 1.5mm !important;
+  }
+
+  html.printing-manifest .manifest-print-header .lr-h-details p {
+    gap: 1mm !important;
+    font-size: 6.4pt !important;
+    line-height: 1.12 !important;
+  }
+
+  html.printing-manifest .manifest-print-header .lr-h-details svg {
+    flex-basis: 3.5mm !important;
+    width: 3.5mm !important;
+    height: 3.5mm !important;
+    padding: 0.5mm !important;
+  }
+
+  html.printing-manifest .manifest-info-layout {
+    grid-template-columns: minmax(0, 1fr) 52mm !important;
+    gap: 3mm !important;
+  }
+
+  html.printing-manifest .manifest-information {
+    padding-bottom: 2mm !important;
+  }
+
+  html.printing-manifest .manifest-info-details h2 {
+    margin: 0 !important;
+    font-size: 15pt !important;
+    line-height: 1.15 !important;
+  }
+
+  html.printing-manifest .manifest-info-details > div {
+    margin-top: 2mm !important;
+    gap: 1.2mm !important;
+    font-size: 8pt !important;
+    line-height: 1.2 !important;
+  }
+
+  html.printing-manifest .manifest-summary-box {
+    align-self: stretch;
+    padding: 2mm !important;
+    border: 1.5px solid #0B1F3A !important;
+    border-radius: 1.5mm !important;
+    background: #F8FAFC !important;
+    color: #0B1F3A !important;
+    box-sizing: border-box !important;
+    break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html.printing-manifest .manifest-summary-highlight {
+    gap: 0.5mm !important;
+    padding-bottom: 1.2mm !important;
+    border-bottom: 1px solid #94A3B8 !important;
+  }
+
+  html.printing-manifest .manifest-summary-label {
+    color: #0B1F3A !important;
+    font-size: 7pt !important;
+    font-weight: 900 !important;
+    line-height: 1.15 !important;
+  }
+
+  html.printing-manifest .manifest-summary-packages {
+    color: #D9232E !important;
+    font-size: 20pt !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+  }
+
+  html.printing-manifest .manifest-summary-metrics {
+    gap: 1mm !important;
+    margin-top: 1.2mm !important;
+  }
+
+  html.printing-manifest .manifest-summary-metrics > div {
+    gap: 1mm !important;
+    color: #0B1F3A !important;
+    font-size: 7.5pt !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+  }
+
+  html.printing-manifest .manifest-summary-metrics dt {
+    color: #334155 !important;
   }
 }
