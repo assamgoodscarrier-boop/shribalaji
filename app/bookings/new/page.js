@@ -16,7 +16,7 @@ import { godownFieldsFromRateMaster } from "@/lib/rateStationMatch";
 const NAVY = "#0B1F3A";
 const NAVY_LIGHT = "#14304D";
 const ORANGE = "#DC2626";
-const FIRST_LR_NUMBER = 7900000001;
+const FIRST_LR_NUMBER = 21000001;
 const COD_HANDLING_FEE = 100;
 const HAMALI_PER_PACKAGE = 5;
 const DEFAULT_LR_CODE = "SBT";
@@ -884,10 +884,7 @@ export default function NewBookingPage() {
 
   const handleLrNumberChange = (e) => {
     if (isEditMode) return;
-    const digitsOnly = e.target.value.replace(/\D/g, "").slice(0, 10);
-    if (digitsOnly && digitsOnly[0] !== "7") return;
-    if (digitsOnly.length > 1 && !digitsOnly.startsWith("79")) return;
-    setForm((p) => ({ ...p, lrNumber: digitsOnly }));
+    setForm((p) => ({ ...p, lrNumber: e.target.value }));
   };
 
   const branchMatches = (role) => {
@@ -1258,8 +1255,8 @@ export default function NewBookingPage() {
       field?.focus();
     };
 
-    if ((isEditMode || lrMode === "manual") && !/^79\d{8}$/.test(form.lrNumber)) {
-      failValidation("Please enter a valid LR number (79 followed by 8 digits).", "lrNumber");
+    if ((isEditMode || lrMode === "manual") && !String(form.lrNumber || "").trim()) {
+      failValidation("Please enter an LR number.", "lrNumber");
       return;
     }
     if (!form.bookingDate) {
@@ -1364,9 +1361,10 @@ export default function NewBookingPage() {
   const paymentLabel = form.paymentType === "to_pay" ? "TO PAY" : form.paymentType === "paid" ? "PAID" : "TBB";
   const deliveryTypeLabel = form.deliveryType === "godown" ? "GODOWN DELIVERY" : "DOOR DELIVERY";
   const handlingTypeLabel = form.handlingType === "selfdrop" ? "SELF DROP" : "FM PICKUP";
-  const currentLrNumber = /^79\d{8}$/.test(form.lrNumber)
-    ? form.lrNumber
-    : (nextLrPreview || String(FIRST_LR_NUMBER));
+  const currentLrNumber =
+    String(form.lrNumber || "").trim() ||
+    nextLrPreview ||
+    String(FIRST_LR_NUMBER);
 
   const lrPrintForm = useMemo(() => {
     const pseudoBooking = {
@@ -1465,21 +1463,26 @@ export default function NewBookingPage() {
                       ref={lrInputRef}
                       name="lrNumber"
                       type="text"
-                      inputMode="numeric"
-                      pattern="[0-9]*"
-                      min="1"
-                      step="1"
+                      inputMode={lrMode === "automatic" ? "numeric" : "text"}
                       readOnly={isEditMode || lrMode === "automatic"}
-                      value={form.lrNumber}
+                      value={
+                        !isEditMode && lrMode === "automatic"
+                          ? nextLrPreview || String(FIRST_LR_NUMBER)
+                          : form.lrNumber
+                      }
                       onChange={handleLrNumberChange}
-                      placeholder={lrMode === "automatic" && !isEditMode ? "Auto-generated on save" : "79XXXXXXXX"}
+                      placeholder={lrMode === "automatic" && !isEditMode ? "21000001" : "Enter any LR number"}
                       className={isEditMode || lrMode === "automatic" ? "w-full h-[42px] rounded-lg border border-white/10 bg-slate-200/10 px-3 text-[14px] text-white placeholder:text-slate-400 cursor-not-allowed" : "w-full h-[42px] rounded-lg border border-white/10 bg-white/5 px-3 text-[14px] text-white placeholder:text-slate-400 outline-none transition focus:border-red-300 focus:ring-2 focus:ring-red-600/30"}
                     />
                     {!isEditMode && lrMode === "automatic" ? (
                       <p className="mt-1.5 text-[10px] text-slate-400">
                         {nextLrPreview
                           ? `Next LR will be: ${nextLrPreview} (subject to change if another booking is saved first)`
-                          : "Auto-generated on save"}
+                          : `Next LR will be: ${FIRST_LR_NUMBER} (subject to change if another booking is saved first)`}
+                      </p>
+                    ) : !isEditMode ? (
+                      <p className="mt-1.5 text-[10px] text-slate-400">
+                        Enter any unique letters, numbers, or symbols. Spaces at either end are trimmed.
                       </p>
                     ) : null}
                   </div>

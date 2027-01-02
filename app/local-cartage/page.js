@@ -300,7 +300,7 @@ function LocalCartagePage() {
                 value={form.lrNumber}
                 onChange={(e) => setForm((prev) => ({ ...prev, lrNumber: e.target.value }))}
                 className={`${inputClass} mt-1`}
-                placeholder="e.g. 07900000001"
+                placeholder="e.g. 21000001"
               />
               {lrLookup.loading && <span className="mt-1 block text-xs text-slate-500">Looking up LR…</span>}
               {lrLookup.error && <span className="mt-1 block text-xs text-amber-700">{lrLookup.error}</span>}

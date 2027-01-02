@@ -67,23 +67,21 @@ export async function POST(req) {
 
   const requestedLr = String(body?.lrNumber || "").trim();
   const lrMode = String(body?.lrMode || "automatic").toLowerCase().trim();
-  const useManual = lrMode === "manual" && requestedLr;
+  if (!["automatic", "manual"].includes(lrMode)) {
+    return NextResponse.json({ error: "Invalid LR mode." }, { status: 400 });
+  }
 
   let lrNumber;
-  if (useManual) {
-    // Validate format: 10 digits starting with "79"
-    if (!/^79\d{8}$/.test(requestedLr)) {
-      return NextResponse.json(
-        { error: "Invalid LR number. Must be 10 digits starting with 79." },
-        { status: 400 },
-      );
+  if (lrMode === "manual") {
+    if (!requestedLr) {
+      return NextResponse.json({ error: "Please enter an LR number." }, { status: 400 });
     }
-    // Duplicate check
+
     const existing = await Booking.findOne({ lrNumber: requestedLr }).lean();
     if (existing) {
       return NextResponse.json(
-        { error: "This LR number is already used. Please try another." },
-        { status: 400 },
+        { error: "This LR number already exists. Please enter a unique LR number." },
+        { status: 409 },
       );
     }
     lrNumber = requestedLr;
@@ -100,20 +98,34 @@ export async function POST(req) {
     ...rest
   } = body;
 
-  const booking = await Booking.create({
-    ...rest,
-    lrNumber,
-    createdBy: session.user.id,
-    status: body.status || "Booked",
-    trackingHistory: [
-      {
-        status: "Booked",
-        timestamp: new Date(),
-        branch: body.route?.bookingBranch || body.bookingBranch || "Origin",
-        note: "Booking created",
-      },
-    ],
-  });
+  let booking;
+  try {
+    booking = await Booking.create({
+      ...rest,
+      lrNumber,
+      createdBy: session.user.id,
+      status: body.status || "Booked",
+      trackingHistory: [
+        {
+          status: "Booked",
+          timestamp: new Date(),
+          branch: body.route?.bookingBranch || body.bookingBranch || "Origin",
+          note: "Booking created",
+        },
+      ],
+    });
+  } catch (error) {
+    if (
+      error?.code === 11000 &&
+      (error.keyPattern?.lrNumber || error.keyValue?.lrNumber !== undefined)
+    ) {
+      return NextResponse.json(
+        { error: "This LR number already exists. Please enter a unique LR number." },
+        { status: 409 },
+      );
+    }
+    throw error;
+  }
 
   if (body.consignor?.name) {
     await upsertParty(body.consignor, "consignor", session.user.id);
