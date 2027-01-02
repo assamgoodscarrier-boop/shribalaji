@@ -7,7 +7,7 @@ export default function LrTermsHalf() {
         <img src="/brand/sbt-logo.png" alt="" className="lr-terms-half-logo" />
         <div>
           <div className="lr-terms-half-company">SHRI BALAJI TRANSPORT</div>
-          <div className="lr-terms-half-tagline">A UNIT OF SD ENTERPRISES</div>
+          <div className="lr-terms-half-tagline">BALAJI CHOICE • RIGHT CHOICE</div>
           <div className="lr-terms-half-addr">
             Plot No. 5A, Phase-2, Panchkula, Haryana - 134113 • Ph: 9876543210
           </div>

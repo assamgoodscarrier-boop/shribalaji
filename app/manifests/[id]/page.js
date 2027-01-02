@@ -118,7 +118,7 @@ export default function ManifestDetailPage() {
                 TRANSPORT
                 <span className="lr-company-transport-rule" aria-hidden="true" />
               </span>
-              <span className="lr-tagline">A UNIT OF SB ENTERPRISES</span>
+              <span className="lr-tagline">BALAJI CHOICE • RIGHT CHOICE</span>
             </div>
             <div className="lr-h-details">
               <p>

@@ -18,8 +18,8 @@ export default function TransportScene() {
         <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
           Shri Balaji Transport
         </h1>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500">
-          A unit of SB Enterprises
+        <p className="text-xs font-bold italic uppercase tracking-[0.12em] text-red-400">
+          BALAJI CHOICE • RIGHT CHOICE
         </p>
         <p className="hidden max-w-md text-sm leading-6 text-white/70 sm:block">
           Transport ERP — bookings, manifests, billing &amp; tracking in one place.

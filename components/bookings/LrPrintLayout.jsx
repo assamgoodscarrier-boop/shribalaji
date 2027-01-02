@@ -151,7 +151,7 @@ function LRCopy({
             TRANSPORT
             <span className="lr-company-transport-rule" aria-hidden="true" />
           </span>
-          <span className="lr-tagline">A UNIT OF SB ENTERPRISES</span>
+          <span className="lr-tagline">BALAJI CHOICE • RIGHT CHOICE</span>
         </div>
         <div className="lr-h-details">
           <p>
@@ -176,6 +176,13 @@ function LRCopy({
               <path d="M7 10h4M7 14h10M15 10h2" />
             </svg>
             <span><b>Transporter ID :</b> 06UDEPA4946P1Z0</span>
+          </p>
+          <p>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
+            </svg>
+            <span><b>Website:</b> www.shribalajitransport.in</span>
           </p>
         </div>
       </header>
@@ -236,18 +243,6 @@ function LRCopy({
         <span><b>Booking Branch</b>{printText(form.bookingBranch)}</span>
         <span><b>Delivery Branch</b>{printText(form.deliveryBranch)}</span>
         <span><b>Delivery At</b>{printText(form.deliveryAt)}</span>
-        <div className="lr-tracking-prompt" aria-label="Shipment tracking instructions">
-          <p>
-            Track your shipment online at{" "}
-            <strong className="lr-tracking-url">www.shribalajitransport.in</strong>
-            {" "}using LR No. <strong className="lr-tracking-number">{lrNumber}</strong>
-          </p>
-          <p lang="hi">
-            अपने LR नंबर से{" "}
-            <strong className="lr-tracking-url">www.shribalajitransport.in</strong>
-            {" "}पर शिपमेंट ट्रैक करें
-          </p>
-        </div>
       </div>
       {form.deliveryType === "godown" && (
         <div className="lr-godown-block-top">
@@ -487,7 +482,7 @@ export default function LrPrintLayout(props) {
                   className="lr-sticker-logo"
                 />
                 <span className="lr-sticker-brand">SHRI BALAJI TRANSPORT</span>
-                <span className="lr-sticker-tag">A UNIT OF SD ENTERPRISES</span>
+                <span className="lr-sticker-tag">BALAJI CHOICE • RIGHT CHOICE</span>
               </div>
 
               <div className="lr-sticker-lr">
