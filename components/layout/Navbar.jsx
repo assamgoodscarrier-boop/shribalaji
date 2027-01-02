@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import {
   Bell,
@@ -26,16 +27,73 @@ export default function Navbar({
   profileHref = "/settings",
 }) {
   const { data: session } = useSession();
+  const router = useRouter();
   const userName = userNameProp || session?.user?.name || "User";
   const userRole = userRoleProp || formatRole(session?.user?.role);
   const userEmail = userEmailProp || session?.user?.email || "";
   const [searchFocused, setSearchFocused] = useState(false);
+  const [trackingQuery, setTrackingQuery] = useState("");
+  const [trackingSuggestion, setTrackingSuggestion] = useState(null);
+  const [trackingSearchState, setTrackingSearchState] = useState("idle");
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+
+  useEffect(() => {
+    const lrNumber = trackingQuery.trim();
+    if (!lrNumber) {
+      setTrackingSuggestion(null);
+      setTrackingSearchState("idle");
+      return undefined;
+    }
+
+    let cancelled = false;
+    const timeoutId = window.setTimeout(async () => {
+      setTrackingSearchState("loading");
+      setTrackingSuggestion(null);
+
+      try {
+        const response = await fetch(`/api/track/${encodeURIComponent(lrNumber)}`, {
+          cache: "no-store",
+        });
+        const result = await response.json();
+
+        if (cancelled) return;
+        if (response.status === 404) {
+          setTrackingSearchState("not-found");
+          return;
+        }
+        if (!response.ok || !result.lrNumber) {
+          throw new Error(result.error || "Unable to search bookings.");
+        }
+
+        setTrackingSuggestion({
+          lrNumber: result.lrNumber,
+          origin: result.origin || "",
+          destination: result.destination || "",
+          status: result.status || "Booked",
+        });
+        setTrackingSearchState("found");
+      } catch {
+        if (!cancelled) setTrackingSearchState("error");
+      }
+    }, 275);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeoutId);
+    };
+  }, [trackingQuery]);
 
   const openLogoutModal = () => {
     setUserMenuOpen(false);
     setShowLogoutModal(true);
+  };
+
+  const openTracking = (lrNumber = trackingQuery) => {
+    const value = lrNumber.trim();
+    if (!value) return;
+    setSearchFocused(false);
+    router.push(`/track?lr=${encodeURIComponent(value)}`);
   };
 
   const handleConfirmLogout = () => {
@@ -58,20 +116,90 @@ export default function Navbar({
 
         <div className="hidden justify-center md:flex">
           <div
-            className={`flex items-center gap-2 rounded-xl border bg-[#F5F7FA] px-3 py-2 transition-all ${
-              searchFocused
-                ? "w-full max-w-xl border-red-300 bg-white ring-2 ring-red-100"
-                : "w-full max-w-xl border-[#E5E7EB]"
-            }`}
+            className="relative w-full max-w-xl"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setSearchFocused(false);
+              }
+            }}
           >
-            <Search className="h-4 w-4 shrink-0 text-slate-400" />
-            <input
-              type="search"
-              placeholder="Search bookings, shipments, customers..."
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setSearchFocused(false)}
-              className="w-full bg-transparent text-sm text-[#1F2937] placeholder:text-slate-400 focus:outline-none"
-            />
+            <form
+              role="search"
+              onSubmit={(event) => {
+                event.preventDefault();
+                openTracking();
+              }}
+              className={`flex items-center gap-2 rounded-xl border bg-[#F5F7FA] px-3 py-2 transition-all ${
+                searchFocused
+                  ? "w-full border-red-300 bg-white ring-2 ring-red-100"
+                  : "w-full border-[#E5E7EB]"
+              }`}
+            >
+              <Search className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+              <input
+                type="search"
+                value={trackingQuery}
+                placeholder="Search LR / Track shipment..."
+                onChange={(event) => setTrackingQuery(event.target.value)}
+                onFocus={() => setSearchFocused(true)}
+                aria-label="Search LR number and track shipment"
+                aria-autocomplete="list"
+                aria-controls="navbar-lr-suggestions"
+                aria-expanded={searchFocused && Boolean(trackingQuery.trim())}
+                className="w-full min-w-0 bg-transparent text-sm text-[#1F2937] placeholder:text-slate-400 focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="rounded-lg bg-[#DC2626] px-2.5 py-1 text-xs font-bold text-white hover:bg-red-700"
+              >
+                Track
+              </button>
+            </form>
+
+            {searchFocused && trackingQuery.trim() && trackingSearchState !== "idle" && (
+              <div
+                id="navbar-lr-suggestions"
+                role="listbox"
+                className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
+              >
+                {trackingSearchState === "loading" && (
+                  <p className="px-4 py-3 text-sm text-slate-500">Looking up LR...</p>
+                )}
+                {trackingSearchState === "found" && trackingSuggestion && (
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected="false"
+                    onClick={() => openTracking(trackingSuggestion.lrNumber)}
+                    className="block w-full px-4 py-3 text-left hover:bg-slate-50"
+                  >
+                    <span className="flex items-center justify-between gap-3">
+                      <span className="text-sm font-bold text-[#0B1F3A]">
+                        LR {trackingSuggestion.lrNumber}
+                      </span>
+                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+                        {trackingSuggestion.status}
+                      </span>
+                    </span>
+                    <span className="mt-1 block truncate text-xs text-slate-600">
+                      {trackingSuggestion.origin || "Origin"}
+                      {" → "}
+                      {trackingSuggestion.destination || "Destination"}
+                    </span>
+                  </button>
+                )}
+                {trackingSearchState === "not-found" && (
+                  <p className="px-4 py-3 text-sm text-slate-500">
+                    No exact LR match. Press Enter to track anyway.
+                  </p>
+                )}
+                {trackingSearchState === "error" && (
+                  <p role="status" className="px-4 py-3 text-sm text-rose-600">
+                    Could not search bookings. Press Enter to open tracking.
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         </div>
 

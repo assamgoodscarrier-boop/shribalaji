@@ -1,38 +1,8 @@
 import { NextResponse } from "next/server";
+import { dbConnect } from "@/lib/mongodb";
+import Booking from "@/models/Booking";
 
 export const dynamic = "force-dynamic";
-
-function createMockTracking(lrNumber) {
-  const now = Date.now();
-  const events = [
-    {
-      event: "Booking Confirmed",
-      location: "Panchkula",
-      timestamp: new Date(now - 30 * 60 * 60 * 1000).toISOString(),
-      note: "Shipment details received and LR generated.",
-    },
-    {
-      event: "Dispatched from Panchkula",
-      location: "Panchkula Transport Hub",
-      timestamp: new Date(now - 22 * 60 * 60 * 1000).toISOString(),
-      note: "Shipment loaded and dispatched to the next hub.",
-    },
-    {
-      event: "Reached Delhi Hub",
-      location: "Delhi Logistics Hub",
-      timestamp: new Date(now - 8 * 60 * 60 * 1000).toISOString(),
-      note: "Shipment received at the transit hub and is moving onward.",
-    },
-  ];
-
-  return {
-    lrNumber,
-    status: "In Transit",
-    origin: "Panchkula",
-    destination: "Delhi",
-    timeline: events,
-  };
-}
 
 export async function GET(_request, { params }) {
   try {
@@ -53,14 +23,58 @@ export async function GET(_request, { params }) {
       );
     }
 
-    return NextResponse.json(createMockTracking(lrNumber), {
-      headers: { "Cache-Control": "no-store" },
-    });
+    await dbConnect();
+    const booking = await Booking.findOne({ lrNumber })
+      .select("lrNumber status route trackingHistory createdAt")
+      .lean();
+
+    if (!booking) {
+      return NextResponse.json(
+        { error: "LR number not found, please check and try again." },
+        { status: 404, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
+    const route = booking.route || {};
+    const timeline = (Array.isArray(booking.trackingHistory) ? booking.trackingHistory : [])
+      .map((entry) => ({
+        event: entry.event || entry.status || "Status Update",
+        location: entry.location || entry.branch || "",
+        timestamp: entry.timestamp || entry.createdAt || booking.createdAt,
+        note: entry.note || entry.remark || "",
+      }))
+      .filter((entry) => entry.timestamp)
+      .sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+
+    if (timeline.length === 0) {
+      timeline.push({
+        event: booking.status || "Booked",
+        location: route.bookingBranch || "",
+        timestamp: booking.createdAt,
+        note: "Booking confirmed.",
+      });
+    }
+
+    const latestEvent = timeline[timeline.length - 1];
+    const status = ["Delivered", "Out for Delivery", "In Transit"].includes(booking.status)
+      ? booking.status
+      : latestEvent.event || booking.status || "Booked";
+
+    return NextResponse.json(
+      {
+        lrNumber: booking.lrNumber,
+        status,
+        origin: route.fromStation || route.bookingBranch || "",
+        destination: route.toStation || route.deliveryBranch || route.deliveryAt || "",
+        timeline,
+      },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch (error) {
-    console.error("[track] Unable to create tracking response:", error);
+    console.error("[track] Unable to retrieve tracking details:", error);
     return NextResponse.json(
       { error: "Unable to retrieve tracking details. Please try again." },
-      { status: 500 },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
     );
   }
 }
