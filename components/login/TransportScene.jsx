@@ -19,7 +19,7 @@ export default function TransportScene() {
           Shri Balaji Transport
         </h1>
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500">
-          A unit of SD Enterprises
+          A unit of SB Enterprises
         </p>
         <p className="hidden max-w-md text-sm leading-6 text-white/70 sm:block">
           Transport ERP — bookings, manifests, billing &amp; tracking in one place.

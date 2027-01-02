@@ -226,7 +226,7 @@ function LRCopy({
         <LrUpiQr
           lrNumber={lrNumber}
           amount={grandTotalNum}
-          size={256}
+          size={120}
           compact
           hideAmount={hideFreightOnPrint}
         />
@@ -323,12 +323,6 @@ function LRCopy({
             <div className={`lr-builty-type ${builtyTypeClass}`}>
               {builtyType}
             </div>
-            <section className="lr-liability-notice" aria-label="Liability notice">
-              <h2 className="lr-liability-notice-title">NOTICE / नोटिस</h2>
-              <p className="lr-liability-notice-text">
-                नोटिस: माल की जिम्मेदारी 5 से 10 दिन तक ही कंपनी की होगी। इस अवधि के बाद कंपनी किसी भी प्रकार की हानि, शिकायत या दावे के लिए जिम्मेदार नहीं होगी।
-              </p>
-            </section>
           </div>
         </div>
 
@@ -418,6 +412,12 @@ function LRCopy({
           </section>
         </div>
 
+      <section className="lr-liability-notice" aria-label="Liability notice">
+        <h2 className="lr-liability-notice-title">NOTICE / नोटिस</h2>
+        <p className="lr-liability-notice-text">
+          नोटिस: माल की जिम्मेदारी 5 से 10 दिन तक ही कंपनी की होगी। इस अवधि के बाद कंपनी किसी भी प्रकार की हानि, शिकायत या दावे के लिए जिम्मेदार नहीं होगी।
+        </p>
+      </section>
       </div>
       </div>
 
