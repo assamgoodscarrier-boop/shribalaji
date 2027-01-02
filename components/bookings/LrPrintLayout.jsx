@@ -394,7 +394,6 @@ function LRCopy({
             </div>
           </section>
         </div>
-      </div>
 
       <section className="lr-liability-notice" aria-label="Liability notice">
         <h2 className="lr-liability-notice-title">NOTICE / नोटिस</h2>
@@ -402,6 +401,7 @@ function LRCopy({
           नोटिस: माल की जिम्मेदारी 5 से 10 दिन तक ही कंपनी की होगी। इस अवधि के बाद कंपनी किसी भी प्रकार की हानि, शिकायत या दावे के लिए जिम्मेदार नहीं होगी।
         </p>
       </section>
+      </div>
       </div>
 
       <footer className="lr-copy-footer">
