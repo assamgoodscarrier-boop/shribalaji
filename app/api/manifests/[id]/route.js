@@ -6,6 +6,7 @@ import Manifest from "@/models/Manifest";
 import Booking from "@/models/Booking";
 import { serializeManifest } from "@/lib/manifestService";
 import { serializeBooking } from "@/lib/serializeBooking";
+import { isAdmin } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,9 @@ export async function DELETE(_req, { params }) {
   const session = await auth();
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!isAdmin(session)) {
+    return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
   }
 
   await dbConnect();

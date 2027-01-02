@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { dbConnect } from "@/lib/mongodb";
 import Party from "@/models/Party";
 import { normalizePartyInput, serializeParty } from "@/lib/partyService";
+import { isAdmin } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,9 @@ export async function PUT(req, { params }) {
   const session = await auth();
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!isAdmin(session)) {
+    return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
   }
 
   const { id } = await params;

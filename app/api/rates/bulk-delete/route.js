@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import { auth } from "@/auth";
 import { dbConnect } from "@/lib/mongodb";
 import Rate from "@/models/Rate";
+import { isAdmin } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +11,9 @@ export async function POST(req) {
   const session = await auth();
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!isAdmin(session)) {
+    return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
   }
 
   const body = await req.json();

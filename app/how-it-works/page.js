@@ -13,6 +13,7 @@ import {
 import PublicPageLayout from "@/components/layout/PublicPageLayout";
 import PageHero from "@/components/public/PageHero";
 import { contactInfo, mailHref, telHref, whatsappLink } from "@/lib/contactInfo";
+import Reveal from "@/components/public/Reveal";
 
 const steps = [
   {
@@ -67,8 +68,8 @@ export default function HowItWorksPage() {
             {steps.map((step, index) => {
               const Icon = step.icon;
               return (
+                <Reveal key={step.number} delay={index * 100}>
                 <article
-                  key={step.number}
                   className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-[#DC2626]/30 hover:shadow-lg"
                 >
                   <div className="flex items-start justify-between">
@@ -90,6 +91,7 @@ export default function HowItWorksPage() {
                     </span>
                   )}
                 </article>
+                </Reveal>
               );
             })}
           </div>

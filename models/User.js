@@ -83,7 +83,6 @@ const UserSchema = new mongoose.Schema(
   schemaOptions
 );
 
-UserSchema.index({ email: 1 });
 UserSchema.index({ role: 1 });
 UserSchema.index({ status: 1 });
 UserSchema.index({ isActive: 1 });

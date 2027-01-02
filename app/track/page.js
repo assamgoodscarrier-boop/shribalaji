@@ -15,6 +15,7 @@ import {
   Truck,
 } from "lucide-react";
 import PublicPageLayout from "@/components/layout/PublicPageLayout";
+import Reveal from "@/components/public/Reveal";
 
 function formatEventDate(value) {
   const date = new Date(value);
@@ -95,16 +96,18 @@ function TrackPageContent() {
       <section className="relative overflow-hidden bg-[#0B1F3A] px-5 pb-36 pt-16 text-white sm:px-8 sm:pb-40 sm:pt-20">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(220,38,38,0.2),transparent_48%)]" />
         <div className="relative mx-auto max-w-4xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-200">
-            <PackageSearch className="h-4 w-4 text-red-400" aria-hidden="true" />
-            Shipment tracking
-          </span>
-          <h1 className="mt-6 text-4xl font-black tracking-tight sm:text-5xl">
-            Track Your Shipment
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-            Enter your LR number to get real-time updates on your shipment.
-          </p>
+          <Reveal>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-200">
+              <PackageSearch className="h-4 w-4 text-red-400" aria-hidden="true" />
+              Shipment tracking
+            </span>
+            <h1 className="mt-6 text-4xl font-black tracking-tight sm:text-5xl">
+              Track Your Shipment
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
+              Enter your LR number to get real-time updates on your shipment.
+            </p>
+          </Reveal>
         </div>
       </section>
 

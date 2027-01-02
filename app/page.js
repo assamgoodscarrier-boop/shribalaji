@@ -21,6 +21,7 @@ import {
 import PublicFooter from "@/components/layout/PublicFooter";
 import PublicNavbar from "@/components/layout/PublicNavbar";
 import HomeShowcase from "@/components/public/HomeShowcase";
+import Reveal from "@/components/public/Reveal";
 
 function CountUp({ end, suffix = "", decimals = 0, duration = 2000 }) {
   const [hasStarted, setHasStarted] = useState(false);
@@ -181,25 +182,36 @@ export default function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="absolute -right-24 top-16 -z-10 h-72 w-72 rounded-full bg-[#DC2626]/20 blur-3xl"
+          className="absolute -right-24 top-16 -z-10 h-72 w-72 animate-float rounded-full bg-[#DC2626]/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute right-1/4 top-40 -z-10 h-40 w-40 animate-pulse-slow rounded-full bg-white/10 blur-2xl"
         />
 
         <div className="mx-auto flex max-w-7xl items-center px-5 pb-36 pt-24 sm:px-8 sm:pb-40 sm:pt-28 lg:min-h-[680px] lg:pb-44">
           <div className="max-w-3xl">
+            <Reveal direction="left">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
               <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
               Shri Balaji Transport
             </p>
+            </Reveal>
+            <Reveal delay={80} direction="left">
             <h1 className="mt-7 text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
               Moving India&apos;s Freight,
               <span className="mt-2 block">
                 <span className="text-[#DC2626]">Reliably</span> &amp; Securely.
               </span>
             </h1>
+            </Reveal>
+            <Reveal delay={160}>
             <p className="mt-6 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">
               Experience seamless pan-India logistics with our modern fleet
               and real-time tracking.
             </p>
+            </Reveal>
+            <Reveal delay={240}>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href="/contact"
@@ -214,6 +226,8 @@ export default function HomePage() {
                 Track Shipment
               </a>
             </div>
+            </Reveal>
+            <Reveal delay={320}>
             <div className="mt-6 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-300">
               {["Safe Handling", "On-Time Delivery", "Pan-India & Northeast", "Dedicated Support"].map(
                 (badge) => (
@@ -227,6 +241,7 @@ export default function HomePage() {
                 ),
               )}
             </div>
+            </Reveal>
           </div>
         </div>
 
@@ -279,14 +294,38 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section aria-label="Trusted logistics highlights" className="overflow-hidden border-y border-slate-200 bg-white py-4">
+        <div className="flex w-max animate-marquee items-center">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex items-center" aria-hidden={copy === 1}>
+              {[
+                "Pan-India transport",
+                "Live LR tracking",
+                "GPS-enabled fleet",
+                "Cargo documentation",
+                "Dedicated support",
+              ].map((item) => (
+                <span
+                  key={`${copy}-${item}`}
+                  className="mx-5 inline-flex items-center gap-3 whitespace-nowrap text-xs font-extrabold uppercase tracking-[0.16em] text-[#0B1F3A] sm:mx-8"
+                >
+                  <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
+                  {item}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section
         aria-label="Company highlights"
         className="bg-gradient-to-b from-slate-100 to-[#F8FAFC] px-5 pb-20 pt-44 sm:px-8 sm:pt-40 lg:pt-36"
       >
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-          {stats.map(({ end, suffix, decimals, label, icon: Icon }) => (
+          {stats.map(({ end, suffix, decimals, label, icon: Icon }, index) => (
+            <Reveal key={label} delay={index * 90}>
             <article
-              key={label}
               className="flex min-h-32 items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#DC2626]">
@@ -301,6 +340,7 @@ export default function HomePage() {
                 </p>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -321,9 +361,9 @@ export default function HomePage() {
             </p>
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map(({ icon: Icon, title, acronym, description, href }) => (
+            {services.map(({ icon: Icon, title, acronym, description, href }, index) => (
+              <Reveal key={title} delay={index * 100} direction={index % 2 ? "right" : "left"}>
               <a
-                key={title}
                 href={href}
                 className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all hover:-translate-y-2 hover:border-[#DC2626]/30 hover:shadow-xl"
               >
@@ -349,6 +389,7 @@ export default function HomePage() {
                   />
                 </span>
               </a>
+              </Reveal>
             ))}
           </div>
         </div>

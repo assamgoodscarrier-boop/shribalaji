@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import PageHero from "@/components/public/PageHero";
 import PublicPageLayout from "@/components/layout/PublicPageLayout";
+import Reveal from "@/components/public/Reveal";
 
 const services = [
   {
@@ -56,10 +57,10 @@ export default function ServicesPage() {
       />
       <section className="px-5 py-12 sm:px-8 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ id, icon: Icon, title, description }) => (
+          {services.map(({ id, icon: Icon, title, description }, index) => (
+            <Reveal key={title} delay={index * 90}>
             <article
               id={id}
-              key={title}
               className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-700">
@@ -68,6 +69,7 @@ export default function ServicesPage() {
               <h2 className="mt-5 text-lg font-extrabold text-[#0B1F3A]">{title}</h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
             </article>
+            </Reveal>
           ))}
         </div>
       </section>

@@ -3,6 +3,7 @@ import { auth } from "@/auth";
 import { dbConnect } from "@/lib/mongodb";
 import Booking from "@/models/Booking";
 import { serializeBooking } from "@/lib/serializeBooking";
+import { isAdmin } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +35,12 @@ export async function PUT(req, { params }) {
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  if (!isAdmin(session)) {
+    return NextResponse.json(
+      { success: false, message: "Forbidden" },
+      { status: 403 },
+    );
+  }
 
   const { lrNumber } = await params;
   const key = decodeLr(lrNumber);
@@ -61,8 +68,6 @@ export async function PUT(req, { params }) {
   return NextResponse.json({ booking: serializeBooking(booking) });
 }
 
-const DELETE_ROLES = new Set(["admin", "manager"]);
-
 // DELETE /api/bookings/:lrNumber
 export async function DELETE(_req, { params }) {
   const session = await auth();
@@ -70,8 +75,11 @@ export async function DELETE(_req, { params }) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  if (!DELETE_ROLES.has(session.user.role)) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!isAdmin(session)) {
+    return NextResponse.json(
+      { success: false, message: "Forbidden" },
+      { status: 403 },
+    );
   }
 
   const { lrNumber } = await params;

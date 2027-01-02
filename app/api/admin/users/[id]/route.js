@@ -30,12 +30,14 @@ function serializeUser(doc) {
 
 async function requireAdmin() {
   const session = await auth();
-  if (!session?.user || session.user.role !== "admin") return null;
-  return session;
+  if (!session?.user) return { session: null, forbidden: false };
+  if (session.user.role !== "admin") return { session: null, forbidden: true };
+  return { session, forbidden: false };
 }
 
 export async function GET(_req, { params }) {
-  const session = await requireAdmin();
+  const { session, forbidden } = await requireAdmin();
+  if (forbidden) return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await params;
   await dbConnect();
@@ -45,7 +47,8 @@ export async function GET(_req, { params }) {
 }
 
 export async function PATCH(_req, { params }) {
-  const session = await requireAdmin();
+  const { session, forbidden } = await requireAdmin();
+  if (forbidden) return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await params;
   let body;
@@ -64,9 +67,24 @@ export async function PATCH(_req, { params }) {
     if (existing) return NextResponse.json({ error: "Email already in use" }, { status: 409 });
     update.email = clean;
   }
-  if (body.role !== undefined) update.role = body.role;
-  if (body.status !== undefined) update.status = body.status;
-  if (body.isActive !== undefined) update.isActive = !!body.isActive;
+  if (body.role !== undefined) {
+    if (!["admin", "customer"].includes(body.role)) {
+      return NextResponse.json({ error: "Invalid role" }, { status: 400 });
+    }
+    update.role = body.role;
+  }
+  if (body.status !== undefined) {
+    if (!["active", "inactive", "suspended", "pending_approval"].includes(body.status)) {
+      return NextResponse.json({ error: "Invalid status" }, { status: 400 });
+    }
+    update.status = body.status;
+  }
+  if (body.isActive !== undefined) {
+    if (typeof body.isActive !== "boolean") {
+      return NextResponse.json({ error: "isActive must be a boolean" }, { status: 400 });
+    }
+    update.isActive = body.isActive;
+  }
   if (body.companyName !== undefined) update.companyName = String(body.companyName).trim();
   if (body.gstNumber !== undefined) update.gstNumber = String(body.gstNumber).trim().toUpperCase();
   if (body.phone !== undefined) update.phone = String(body.phone).trim();
@@ -82,7 +100,8 @@ export async function PATCH(_req, { params }) {
 }
 
 export async function DELETE(_req, { params }) {
-  const session = await requireAdmin();
+  const { session, forbidden } = await requireAdmin();
+  if (forbidden) return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await params;
   if (session.user.id === id) return NextResponse.json({ error: "Cannot delete own account" }, { status: 400 });

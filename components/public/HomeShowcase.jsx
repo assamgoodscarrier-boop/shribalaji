@@ -11,6 +11,7 @@ import {
   Truck,
   Warehouse,
 } from "lucide-react";
+import Reveal from "@/components/public/Reveal";
 
 const steps = [
   {
@@ -83,8 +84,8 @@ export default function HomeShowcase() {
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map(({ icon: Icon, title, text }, index) => (
+              <Reveal key={title} delay={index * 100}>
               <article
-                key={title}
                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
               >
                 <div className="flex items-center justify-between">
@@ -98,6 +99,7 @@ export default function HomeShowcase() {
                 <h3 className="mt-6 text-lg font-extrabold text-[#0B1F3A]">{title}</h3>
                 <p className="mt-3 text-sm leading-6 text-slate-600">{text}</p>
               </article>
+              </Reveal>
             ))}
           </div>
         </div>

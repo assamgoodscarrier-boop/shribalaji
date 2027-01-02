@@ -5,6 +5,7 @@ import Booking from "@/models/Booking";
 import { getNextLrNumber } from "@/lib/lrCounter";
 import { serializeBooking } from "@/lib/serializeBooking";
 import { upsertParty } from "@/lib/partyService";
+import { isAdmin } from "@/lib/apiAuth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -53,6 +54,12 @@ export async function POST(req) {
   const session = await auth();
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!isAdmin(session)) {
+    return NextResponse.json(
+      { success: false, message: "Forbidden" },
+      { status: 403 },
+    );
   }
 
   const body = await req.json();

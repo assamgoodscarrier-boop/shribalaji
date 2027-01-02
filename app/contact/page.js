@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import PublicPageLayout from "@/components/layout/PublicPageLayout";
 import { contactInfo, whatsappLink } from "@/lib/contactInfo";
+import Reveal from "@/components/public/Reveal";
 
 const OFFICE_ADDRESS =
   "Plot No. 89/90, Industrial Area Phase-1, Panchkula, Haryana - 134113";
@@ -53,16 +54,18 @@ export default function ContactPage() {
           className="absolute -right-20 -top-32 h-80 w-80 rounded-full bg-[#DC2626]/20 blur-3xl"
         />
         <div className="relative mx-auto max-w-7xl">
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-red-400">
-            We&apos;re here to help
-          </p>
-          <h1 className="mt-4 max-w-4xl text-3xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            Get in Touch with Shri Balaji Transport
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-            Have a question about a shipment, route, or service? Our team is
-            ready to help you find the right way forward.
-          </p>
+          <Reveal direction="left">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-red-400">
+              We&apos;re here to help
+            </p>
+            <h1 className="mt-4 max-w-4xl text-3xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              Get in Touch with Shri Balaji Transport
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
+              Have a question about a shipment, route, or service? Our team is
+              ready to help you find the right way forward.
+            </p>
+          </Reveal>
         </div>
       </section>
 

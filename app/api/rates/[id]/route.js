@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { dbConnect } from "@/lib/mongodb";
 import Rate from "@/models/Rate";
 import { serializeRate, updateRateById } from "@/lib/rateService";
+import { isAdmin } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,9 @@ export async function PUT(req, { params }) {
   const session = await auth();
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!isAdmin(session)) {
+    return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
   }
 
   const { id } = await params;
@@ -98,6 +102,9 @@ export async function PATCH(req, { params }) {
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  if (!isAdmin(session)) {
+    return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
+  }
 
   const { id } = await params;
   if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -121,6 +128,9 @@ export async function DELETE(_req, { params }) {
   const session = await auth();
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!isAdmin(session)) {
+    return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
   }
 
   const { id } = await params;

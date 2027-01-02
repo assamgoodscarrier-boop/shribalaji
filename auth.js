@@ -21,21 +21,20 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        console.log("[AUTH] authorize() called with email:", credentials?.email);
+        const debug = process.env.NODE_ENV !== "production";
+        if (debug) console.log("[AUTH] authorize() called");
 
         if (!credentials?.email || !credentials?.password) {
-          console.log("[AUTH] Missing email or password");
           return null;
         }
 
         await dbConnect();
-        console.log("[AUTH] DB connected");
 
         const user = await User.findOne({ email: credentials.email.toLowerCase() }).select("+passwordHash");
-        console.log("[AUTH] User found:", user ? user.email : "NONE");
+        if (debug) console.log("[AUTH] User found:", Boolean(user));
 
         if (!user) {
-          console.log("[AUTH] User not found in DB");
+          if (debug) console.log("[AUTH] User not found in DB");
           return null;
         }
 
@@ -44,13 +43,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }
 
         if (!user.passwordHash) {
-          console.log("[AUTH] User has no passwordHash on document");
+          if (debug) console.log("[AUTH] User has no passwordHash on document");
           return null;
         }
 
-        console.log("[AUTH] Comparing password...");
         const ok = await bcrypt.compare(credentials.password, user.passwordHash);
-        console.log("[AUTH] Password match:", ok);
+        if (debug) console.log("[AUTH] Password match:", ok);
 
         if (!ok) {
           user.failedLoginCount = (user.failedLoginCount || 0) + 1;
@@ -58,7 +56,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null;
         }
 
-        console.log("[AUTH] User status:", user.status, "isActive:", user.isActive);
+        if (debug) console.log("[AUTH] User status:", user.status);
 
         // Pending users may have isActive:false — still allow login (middleware restricts them).
         if (user.isActive === false && user.status !== "pending_approval") {
@@ -69,7 +67,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           throw new AccountStatusSignin("suspended");
         }
 
-        console.log("[AUTH] Login SUCCESS for:", user.email);
+        if (debug) console.log("[AUTH] Login successful");
         user.lastLoginAt = new Date();
         user.last_login = user.lastLoginAt;
         user.failedLoginCount = 0;

@@ -6,6 +6,7 @@ import {
   Timer,
 } from "lucide-react";
 import PublicPageLayout from "@/components/layout/PublicPageLayout";
+import Reveal from "@/components/public/Reveal";
 
 const values = [
   {
@@ -38,15 +39,17 @@ export default function AboutPage() {
             className="absolute -right-20 -top-32 h-80 w-80 rounded-full bg-[#DC2626]/20 blur-3xl"
           />
           <div className="relative mx-auto max-w-4xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-red-400">
-              Our story
-            </p>
-            <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
-              About Shri Balaji Transport
-            </h1>
-            <p className="mt-5 text-lg font-medium text-slate-300 sm:text-xl">
-              Driven by trust, powered by technology.
-            </p>
+            <Reveal>
+              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-red-400">
+                Our story
+              </p>
+              <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
+                About Shri Balaji Transport
+              </h1>
+              <p className="mt-5 text-lg font-medium text-slate-300 sm:text-xl">
+                Driven by trust, powered by technology.
+              </p>
+            </Reveal>
           </div>
         </section>
 

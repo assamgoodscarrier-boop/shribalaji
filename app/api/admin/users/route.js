@@ -30,14 +30,16 @@ function serializeUser(doc) {
 
 async function requireAdmin() {
   const session = await auth();
-  if (!session?.user || session.user.role !== "admin") {
-    return null;
-  }
-  return session;
+  if (!session?.user) return { session: null, forbidden: false };
+  if (session.user.role !== "admin") return { session: null, forbidden: true };
+  return { session, forbidden: false };
 }
 
 export async function GET(req) {
-  const session = await requireAdmin();
+  const { session, forbidden } = await requireAdmin();
+  if (forbidden) {
+    return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
+  }
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -55,7 +57,10 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
-  const session = await requireAdmin();
+  const { session, forbidden } = await requireAdmin();
+  if (forbidden) {
+    return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
+  }
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -71,8 +76,11 @@ export async function POST(req) {
   const email = String(body?.email || "").trim().toLowerCase();
   const password = String(body?.password || "");
   const role = ["admin", "customer"].includes(body?.role) ? body.role : "customer";
-  const status = body?.status || "active";
-  const isActive = body?.isActive !== undefined ? !!body.isActive : true;
+  const status = ["active", "inactive", "suspended", "pending_approval"].includes(body?.status)
+    ? body.status
+    : "active";
+  const isActive = typeof body?.isActive === "boolean" ? body.isActive : true;
+  const companyName = String(body?.companyName || "").trim();
   const gstNumber = String(body?.gstNumber || "").trim().toUpperCase();
   const phone = String(body?.phone || "").trim();
   const address = String(body?.address || "").trim();

@@ -5,6 +5,7 @@ import { dbConnect } from "@/lib/mongodb";
 import Invoice from "@/models/Invoice";
 import Booking from "@/models/Booking";
 import { recomputePaymentStatus, serializeInvoice } from "@/lib/invoiceService";
+import { isAdmin } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,9 @@ export async function PUT(req, { params }) {
   const session = await auth();
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!isAdmin(session)) {
+    return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
   }
 
   const { id } = await params;
@@ -82,6 +86,9 @@ export async function DELETE(_req, { params }) {
   const session = await auth();
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!isAdmin(session)) {
+    return NextResponse.json({ success: false, message: "Forbidden" }, { status: 403 });
   }
 
   const { id } = await params;
