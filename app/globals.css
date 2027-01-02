@@ -26,6 +26,65 @@ body {
   overflow-x: hidden;
 }
 
+.whatsapp-float-button {
+  animation: whatsapp-float-pulse 3.2s ease-in-out infinite;
+  box-shadow: 0 8px 24px rgb(37 211 102 / 35%);
+}
+
+.public-social-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.public-social-icon {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(203 213 225 / 35%);
+  border-radius: 999px;
+  color: #cbd5e1;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.public-social-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.public-social-icon:hover {
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.public-social-icon-facebook:hover {
+  border-color: #1877f2;
+  background-color: #1877f2;
+}
+
+.public-social-icon-instagram:hover {
+  border-color: #d62976;
+  background-color: #d62976;
+}
+
+.public-social-icon-x:hover {
+  border-color: #111827;
+  background-color: #111827;
+}
+
+.public-social-icon-youtube:hover {
+  border-color: #ff0033;
+  background-color: #ff0033;
+}
+
+.public-social-icon-linkedin:hover {
+  border-color: #0a66c2;
+  background-color: #0a66c2;
+}
+
 .manifest-summary-highlight {
   display: flex;
   flex-direction: column;
@@ -75,43 +134,6 @@ body {
   margin: 0;
   text-align: right;
   white-space: nowrap;
-}
-
-.tracking-shipment-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.tracking-shipment-fact {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  padding: 10px 12px;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  background-color: #f8fafc;
-  color: #64748b;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.tracking-shipment-fact svg {
-  flex: 0 0 auto;
-  color: #0B1F3A;
-}
-
-.tracking-shipment-fact strong {
-  margin-left: auto;
-  color: #0B1F3A;
-  font-size: 0.8rem;
-  text-align: right;
-}
-
-.tracking-shipment-last-update {
-  grid-column: span 2;
 }
 
 .tracking-timeline-viewport {
@@ -366,15 +388,17 @@ body {
   }
 }
 
+@keyframes whatsapp-float-pulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 24px rgb(37 211 102 / 30%);
+  }
+  50% {
+    box-shadow: 0 8px 29px rgb(37 211 102 / 46%);
+  }
+}
+
 @media (max-width: 767px) {
-  .tracking-shipment-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .tracking-shipment-last-update {
-    grid-column: 1 / -1;
-  }
-
   .tracking-scroll-hint {
     display: block;
     margin: 8px 0 0;
@@ -384,8 +408,20 @@ body {
   }
 }
 
+@media (max-width: 639px) {
+  .whatsapp-float-button {
+    bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    right: calc(1.25rem + env(safe-area-inset-right));
+  }
+
+  .public-footer-bottom-bar {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tracking-result-card .animate-ping,
+  .whatsapp-float-button,
   .tracking-road-progress,
   .tracking-moving-truck,
   .tracking-step,
@@ -1227,7 +1263,8 @@ body {
   .booking-details-screen,
   .screen-only,
   button,
-  .no-print {
+  .no-print,
+  .whatsapp-float-button {
     display: none !important;
   }
 
@@ -1705,6 +1742,53 @@ body {
     font-weight: 700;
     letter-spacing: 0.3px;
     text-transform: uppercase;
+  }
+
+  .lr-route-row .lr-tracking-prompt {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4mm;
+    margin: 0;
+    padding: 0.7mm 1mm;
+    border-top: 1px solid #D9232E;
+    background: #F8FAFC;
+    color: #0B1F3A;
+    font-size: 13.5pt;
+    font-weight: 700;
+    line-height: 1.12;
+    text-align: center;
+    box-sizing: border-box;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .lr-route-row .lr-tracking-prompt p {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: inherit;
+    font-weight: 700;
+    line-height: inherit;
+    text-transform: none;
+  }
+
+  .lr-tracking-url {
+    color: #D9232E;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .lr-tracking-number {
+    color: #0B1F3A;
+    font-weight: 900;
+  }
+
+  .lr-route-row .lr-tracking-prompt p[lang="hi"] {
+    font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", Arial, sans-serif;
   }
 
   .lr-parties {

@@ -22,6 +22,7 @@ import PublicFooter from "@/components/layout/PublicFooter";
 import PublicNavbar from "@/components/layout/PublicNavbar";
 import HomeShowcase from "@/components/public/HomeShowcase";
 import Reveal from "@/components/public/Reveal";
+import WhatsAppFloatButton from "@/components/public/WhatsAppFloatButton";
 
 function CountUp({ end, suffix = "", decimals = 0, duration = 2000 }) {
   const [hasStarted, setHasStarted] = useState(false);
@@ -484,6 +485,7 @@ export default function HomePage() {
       <HomeShowcase />
 
       <PublicFooter />
+      <WhatsAppFloatButton />
     </main>
   );
 }

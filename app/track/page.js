@@ -87,7 +87,6 @@ function TrackPageContent() {
   const currentIndex = timeline.length - 1;
   const progress = currentIndex > 0 ? (currentIndex / (timeline.length - 1)) * 100 : 0;
   const trackInset = timeline.length > 1 ? 50 / timeline.length : 50;
-  const lastUpdate = timeline[currentIndex]?.timestamp;
 
   const statusIcon =
     shipment?.status === "Delivered"
@@ -254,23 +253,6 @@ function TrackPageContent() {
                   </div>
                 </div>
 
-                <div className="tracking-shipment-facts">
-                  <div className="tracking-shipment-fact">
-                    <Package className="h-4 w-4" aria-hidden="true" />
-                    <span>Packages</span>
-                    <strong>{Number(shipment.packages) || 0}</strong>
-                  </div>
-                  <div className="tracking-shipment-fact">
-                    <Truck className="h-4 w-4" aria-hidden="true" />
-                    <span>Weight</span>
-                    <strong>{(Number(shipment.weight) || 0).toFixed(2)} kg</strong>
-                  </div>
-                  <div className="tracking-shipment-fact tracking-shipment-last-update">
-                    <Clock3 className="h-4 w-4" aria-hidden="true" />
-                    <span>Last update</span>
-                    <strong>{lastUpdate ? formatEventDate(lastUpdate) : "—"}</strong>
-                  </div>
-                </div>
               </div>
 
               <div className="px-5 py-6 sm:px-8 sm:py-8">

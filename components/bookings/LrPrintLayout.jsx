@@ -236,6 +236,18 @@ function LRCopy({
         <span><b>Booking Branch</b>{printText(form.bookingBranch)}</span>
         <span><b>Delivery Branch</b>{printText(form.deliveryBranch)}</span>
         <span><b>Delivery At</b>{printText(form.deliveryAt)}</span>
+        <div className="lr-tracking-prompt" aria-label="Shipment tracking instructions">
+          <p>
+            Track your shipment online at{" "}
+            <strong className="lr-tracking-url">www.shribalajitransport.in</strong>
+            {" "}using LR No. <strong className="lr-tracking-number">{lrNumber}</strong>
+          </p>
+          <p lang="hi">
+            अपने LR नंबर से{" "}
+            <strong className="lr-tracking-url">www.shribalajitransport.in</strong>
+            {" "}पर शिपमेंट ट्रैक करें
+          </p>
+        </div>
       </div>
       {form.deliveryType === "godown" && (
         <div className="lr-godown-block-top">

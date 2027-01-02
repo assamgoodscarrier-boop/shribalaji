@@ -25,7 +25,7 @@ export async function GET(_request, { params }) {
 
     await dbConnect();
     const booking = await Booking.findOne({ lrNumber })
-      .select("lrNumber status route goods.packages goods.actualWeight goods.chargedWeight trackingHistory createdAt")
+      .select("lrNumber status route trackingHistory createdAt")
       .lean();
 
     if (!booking) {
@@ -36,7 +36,6 @@ export async function GET(_request, { params }) {
     }
 
     const route = booking.route || {};
-    const goods = booking.goods || {};
     const timeline = (Array.isArray(booking.trackingHistory) ? booking.trackingHistory : [])
       .map((entry) => ({
         event: entry.event || entry.status || "Status Update",
@@ -67,8 +66,6 @@ export async function GET(_request, { params }) {
         status,
         origin: route.fromStation || route.bookingBranch || "",
         destination: route.toStation || route.deliveryBranch || route.deliveryAt || "",
-        packages: Number(goods.packages) || 0,
-        weight: Number(goods.chargedWeight || goods.actualWeight) || 0,
         timeline,
       },
       { headers: { "Cache-Control": "no-store" } },

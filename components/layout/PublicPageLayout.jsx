@@ -1,5 +1,6 @@
 import PublicFooter from "@/components/layout/PublicFooter";
 import PublicNavbar from "@/components/layout/PublicNavbar";
+import WhatsAppFloatButton from "@/components/public/WhatsAppFloatButton";
 
 export default function PublicPageLayout({ children }) {
   return (
@@ -7,6 +8,7 @@ export default function PublicPageLayout({ children }) {
       <PublicNavbar />
       <main className="flex-1">{children}</main>
       <PublicFooter />
+      <WhatsAppFloatButton />
     </div>
   );
 }
