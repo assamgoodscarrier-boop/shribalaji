@@ -1812,6 +1812,343 @@ body {
     text-align: center;
   }
 
+  .lr-print-section .lr-copy-fit {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: visible !important;
+  }
+
+  .lr-print-section .lr-copy-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    height: 200% !important;
+    min-height: 200% !important;
+    max-height: 200% !important;
+    zoom: 0.5 !important;
+  }
+
+  .lr-print-section .lr-copy-inner > .lr-h-company,
+  .lr-print-section .lr-copy-inner > .lr-booking-point,
+  .lr-print-section .lr-copy-inner > .lr-h-title,
+  .lr-print-section .lr-copy-inner > .lr-route-row,
+  .lr-print-section .lr-copy-inner > .lr-godown-block-top,
+  .lr-print-section .lr-copy-inner > .lr-parties {
+    flex-shrink: 0 !important;
+  }
+
+  .lr-print-section .lr-copy-inner > .lr-main-duo {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+  }
+
+  .lr-print-section .lr-h-company {
+    grid-template-columns: 34mm minmax(0, 1fr) 72mm !important;
+    gap: 1mm !important;
+    min-height: 33mm !important;
+    padding: 1mm 1.5mm !important;
+  }
+
+  .lr-print-section .lr-logo-img {
+    width: 30mm !important;
+    height: 30mm !important;
+    border-width: 0.8mm !important;
+    box-shadow: 0 0 0 0.6mm #D9232E !important;
+  }
+
+  .lr-print-section .lr-company-name {
+    font-size: 29pt !important;
+  }
+
+  .lr-print-section .lr-company-transport {
+    font-size: 17pt !important;
+  }
+
+  .lr-print-section .lr-tagline {
+    margin-top: 0.7mm !important;
+    padding: 0.8mm 3mm !important;
+    font-size: 12.5pt !important;
+  }
+
+  .lr-print-section .lr-h-details {
+    gap: 0.6mm !important;
+    padding-left: 1.5mm !important;
+  }
+
+  .lr-print-section .lr-h-details p {
+    gap: 0.8mm !important;
+    font-size: 10.5pt !important;
+    line-height: 1.08 !important;
+  }
+
+  .lr-print-section .lr-h-details svg {
+    flex-basis: 5.5mm !important;
+    width: 5.5mm !important;
+    height: 5.5mm !important;
+    padding: 0.7mm !important;
+  }
+
+  .lr-print-section .lr-booking-point {
+    margin-top: 0.5mm !important;
+  }
+
+  .lr-print-section .lr-booking-point-title {
+    padding: 0.5mm 1.5mm !important;
+    font-size: 7.5pt !important;
+    line-height: 1.05 !important;
+  }
+
+  .lr-print-section .lr-booking-point-cities {
+    column-gap: 1mm !important;
+    row-gap: 0.2mm !important;
+    padding: 0.5mm 1mm !important;
+    font-size: 7pt !important;
+    line-height: 1.05 !important;
+  }
+
+  .lr-print-section .lr-h-title {
+    gap: 2mm !important;
+    margin: 2px 0 !important;
+    padding: 0.5mm 1mm !important;
+  }
+
+  .lr-print-section .lr-h-title-left h1 {
+    margin-top: 2px !important;
+    font-size: 13pt !important;
+  }
+
+  .lr-print-section .lr-copy-badge,
+  .lr-print-section .lr-payment-pill,
+  .lr-print-section .lr-delivery-pill,
+  .lr-print-section .lr-handling-pill {
+    padding: 1px 4px !important;
+    font-size: 8.5pt !important;
+  }
+
+  .lr-print-section .lr-title-pills {
+    gap: 3px !important;
+    margin-top: 2px !important;
+  }
+
+  .lr-print-section .lr-datetime-block {
+    gap: 2px !important;
+    font-size: 8pt !important;
+  }
+
+  .lr-print-section .lr-datetime-block b,
+  .lr-print-section .lr-label {
+    font-size: 7.5pt !important;
+  }
+
+  .lr-print-section .lr-lr-block strong {
+    font-size: 11pt !important;
+  }
+
+  .lr-print-section .lr-barcode-box svg {
+    height: 9mm !important;
+  }
+
+  .lr-print-section .lr-h-title .lr-payment-qr {
+    width: 42mm !important;
+    min-width: 42mm !important;
+    min-height: 42mm !important;
+    padding: 0.7mm !important;
+  }
+
+  .lr-print-section .lr-h-title .lr-payment-qr-label {
+    font-size: 9.5pt !important;
+  }
+
+  .lr-print-section .lr-h-title .lr-payment-qr-amount,
+  .lr-print-section .lr-h-title .lr-payment-qr-upi {
+    font-size: 8.5pt !important;
+  }
+
+  .lr-print-section .lr-route-row {
+    margin: 2px 0 !important;
+  }
+
+  .lr-print-section .lr-route-row span {
+    padding: 2px 4px !important;
+    font-size: 8.5pt !important;
+    line-height: 1.1 !important;
+  }
+
+  .lr-print-section .lr-route-row b {
+    margin-bottom: 1px !important;
+    font-size: 7.5pt !important;
+  }
+
+  .lr-print-section .lr-parties {
+    gap: 1.5mm !important;
+    margin: 2px 0 !important;
+  }
+
+  .lr-print-section .lr-party h2 {
+    padding: 2px 4px !important;
+    font-size: 8.5pt !important;
+  }
+
+  .lr-print-section .lr-party p {
+    gap: 3px !important;
+    padding: 2px 4px !important;
+    font-size: 8pt !important;
+    line-height: 1.1 !important;
+  }
+
+  .lr-print-section .lr-party b {
+    font-size: 7pt !important;
+  }
+
+  .lr-print-section .lr-main-duo {
+    gap: 1.5mm !important;
+    margin: 2px 0 !important;
+  }
+
+  .lr-print-section .lr-main-left .lr-table {
+    margin-bottom: 2px !important;
+  }
+
+  .lr-print-section .lr-table th,
+  .lr-print-section .lr-table td,
+  .lr-print-section .lr-goods-table td,
+  .lr-print-section .lr-goods-table th,
+  .lr-print-section .lr-weight-table td,
+  .lr-print-section .lr-weight-table th {
+    padding: 0.5px 2px !important;
+    font-size: 8.5pt !important;
+    line-height: 1.05 !important;
+  }
+
+  .lr-print-section .lr-table th {
+    font-size: 7.5pt !important;
+  }
+
+  .lr-print-section .lr-tc-fill {
+    justify-content: space-between !important;
+    gap: 0.6mm !important;
+    margin-top: 1px !important;
+    padding: 1px 2px !important;
+  }
+
+  .lr-print-section .lr-tc-fill .lr-tc-title {
+    margin-bottom: 0.2mm !important;
+    font-size: 13pt !important;
+    line-height: 1.1 !important;
+  }
+
+  .lr-print-section .lr-tc-fill .lr-tc-list,
+  .lr-print-section .lr-tc-fill .lr-tc-list li {
+    font-size: 13pt !important;
+    line-height: 1.16 !important;
+  }
+
+  .lr-print-section .lr-tc-fill .lr-tc-list li + li {
+    margin-top: 0 !important;
+  }
+
+  .lr-print-section .lr-builty-type {
+    margin-top: 0.5mm !important;
+    padding: 0.6mm 2mm !important;
+    font-size: 21pt !important;
+    line-height: 1 !important;
+  }
+
+  .lr-print-section .lr-liability-notice {
+    align-self: stretch !important;
+    margin-top: 0.5mm !important;
+    padding: 0.6mm 1mm !important;
+  }
+
+  .lr-print-section .lr-liability-notice-title {
+    margin-bottom: 0.2mm !important;
+    font-size: 13pt !important;
+    line-height: 1.1 !important;
+  }
+
+  .lr-print-section .lr-liability-notice-text {
+    font-size: 13pt !important;
+    line-height: 1.16 !important;
+  }
+
+  .lr-print-section .lr-fare-section .lr-section-title {
+    padding: 2px 4px !important;
+    font-size: 7.5pt !important;
+  }
+
+  .lr-print-section .lr-fare-tbl {
+    font-size: 7.5pt !important;
+  }
+
+  .lr-print-section .lr-fare-tbl th,
+  .lr-print-section .lr-fare-tbl td {
+    padding: 1px 2px !important;
+    line-height: 1.05 !important;
+  }
+
+  .lr-print-section .lr-fare-tbl thead th,
+  .lr-print-section .lr-fare-tbl tr.row-grand td {
+    font-size: 7pt !important;
+  }
+
+  .lr-print-section .lr-grand-banner {
+    margin: 0.7mm 0 !important;
+    padding: 0.8mm 2mm !important;
+  }
+
+  .lr-print-section .lr-grand-banner-head {
+    padding-bottom: 1px !important;
+  }
+
+  .lr-print-section .lr-grand-banner-label {
+    font-size: 8.5pt !important;
+  }
+
+  .lr-print-section .lr-grand-banner-amount {
+    font-size: 14pt !important;
+  }
+
+  .lr-print-section .lr-grand-banner-words {
+    margin-top: 1px !important;
+    font-size: 6.5pt !important;
+  }
+
+  .lr-print-section .lr-stamp-box {
+    height: 15mm !important;
+    margin-top: 0.5mm !important;
+  }
+
+  .lr-print-section .lr-stamp-label {
+    padding: 0.5px 2px 0 !important;
+    font-size: 8.5pt !important;
+  }
+
+  .lr-print-section .lr-copy-inner > .lr-copy-footer {
+    flex: 0 0 15mm !important;
+    margin-top: auto !important;
+    padding-top: 0 !important;
+  }
+
+  .lr-print-section .lr-signatures {
+    height: 15mm !important;
+    margin-top: 0 !important;
+    gap: 4px !important;
+  }
+
+  .lr-print-section .lr-signature-slot {
+    min-height: 14mm !important;
+  }
+
+  .lr-print-section .lr-signature-pad {
+    min-height: 9mm !important;
+  }
+
+  .lr-print-section .lr-signature-label {
+    margin-top: 1px !important;
+    font-size: 8pt !important;
+    line-height: 1.1 !important;
+  }
+
   .lr-sticker-sheet {
     page: sticker-portrait;
     display: grid !important;
