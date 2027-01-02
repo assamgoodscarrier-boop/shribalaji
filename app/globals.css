@@ -551,7 +551,7 @@ body {
     break-after: page !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
-    overflow: hidden !important;
+    overflow: visible !important;
     margin: 0 !important;
     padding: 0 !important;
     box-sizing: border-box !important;
@@ -569,9 +569,9 @@ body {
     max-height: 145mm !important;
     min-height: 145mm !important;
     flex: 0 0 145mm !important;
-    overflow: hidden !important;
+    overflow: visible !important;
     position: relative !important;
-    padding: 3mm 5mm !important;
+    padding: 2mm 5mm !important;
     box-sizing: border-box !important;
     page-break-before: avoid !important;
     break-before: avoid !important;
@@ -588,15 +588,15 @@ body {
 
   .lr-print-section .lr-copy-fit {
     width: 100% !important;
-    height: 139mm !important;
-    max-height: 139mm !important;
-    overflow: hidden !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
     position: relative !important;
     box-sizing: border-box !important;
   }
 
   .lr-print-section .lr-copy-inner {
-    zoom: 0.64 !important;
+    zoom: 0.56 !important;
     transform: none !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -1653,6 +1653,9 @@ body {
   }
 
   .lr-liability-notice {
+    display: block !important;
+    visibility: visible !important;
+    flex: 0 0 auto !important;
     margin-top: 2mm !important;
     padding: 1.5mm 2mm !important;
     border: 1.5px solid #7f1d1d !important;
@@ -1668,7 +1671,7 @@ body {
   .lr-liability-notice-title {
     margin: 0 0 0.8mm !important;
     color: #7f1d1d !important;
-    font-size: 12pt !important;
+    font-size: 14pt !important;
     font-weight: 900 !important;
     line-height: 1.1 !important;
     letter-spacing: 0.04em !important;
@@ -1678,7 +1681,7 @@ body {
     margin: 0 !important;
     color: #000 !important;
     font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", Arial, sans-serif !important;
-    font-size: 16pt !important;
+    font-size: 18pt !important;
     font-weight: 900 !important;
     line-height: 1.2 !important;
   }
