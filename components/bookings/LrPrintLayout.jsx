@@ -3,7 +3,6 @@
 import Code128Barcode from "./LrPrintBarcode";
 import LrUpiQr from "./LrUpiQr";
 import LrTermsHalf from "./LrTermsHalf";
-import { TRANSPORTER_ID } from "@/lib/constants";
 
 const LR_COPIES = [
   { type: "CONSIGNOR", color: "#0B1F3A", label: "CONSIGNOR COPY" },
@@ -127,18 +126,58 @@ function LRCopy({
       <header className="lr-h-company">
         <div className="lr-h-logo">
           <img src="/brand/sbt-logo.png" alt="" className="lr-logo-img" />
-          <div className="lr-h-brand-text">
-            <strong className="lr-company-name">SHRI BALAJI TRANSPORT</strong>
-            <span className="lr-tagline">A UNIT OF SD ENTERPRISES</span>
-          </div>
+        </div>
+        <div className="lr-h-brand-text">
+          <strong className="lr-company-name">
+            <span className="lr-company-name-shri">SHRI</span>
+            <span className="lr-company-name-main">BALAJI</span>
+          </strong>
+          <span className="lr-company-transport">
+            <span className="lr-company-transport-rule" aria-hidden="true" />
+            TRANSPORT
+            <span className="lr-company-transport-rule" aria-hidden="true" />
+          </span>
+          <span className="lr-tagline">A UNIT OF SB ENTERPRISES</span>
         </div>
         <div className="lr-h-details">
-          <p>Head Office: PLOT NO. 5A IND AREA PHASE 2 PANCHKULA, Panchkula, Haryana - 134113</p>
-          <p>Ph: 9876543210</p>
-          <p>Shri Balaji Transport • GSTIN: 06HNAPM3923G1Z3</p>
-          <p>TRANSPORTER ID: {TRANSPORTER_ID}</p>
+          <p>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            <span><b>Head Office:</b> PLOT NO. 89/90, PHASE 1 INDUSTRIAL AREA, PANCHKULA, HARYANA 134113</span>
+          </p>
+          <p>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7.1 10.4a16 16 0 0 0 6 6l1.9-1.9a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 2.2 2.5Z" />
+            </svg>
+            <span><b>Ph.:</b> 6284333671, 9781333671, 9914333671</span>
+          </p>
+          <p>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M7 10h4M7 14h10M15 10h2" />
+            </svg>
+            <span><b>Transporter ID:</b> 06UDEPA4946P1Z0</span>
+          </p>
         </div>
       </header>
+
+      <div className="lr-booking-point">
+        <div className="lr-booking-point-title">BOOKING POINT</div>
+        <div className="lr-booking-point-cities" aria-label="Booking points">
+          <span>Chandigarh</span><span className="lr-booking-point-separator">♦</span>
+          <span>Panchkula</span><span className="lr-booking-point-separator">♦</span>
+          <span>Baddi</span><span className="lr-booking-point-separator">♦</span>
+          <span>Kala Amb</span><span className="lr-booking-point-separator">♦</span>
+          <span>Paonta Sahib</span><span className="lr-booking-point-separator">♦</span>
+          <span>Solan</span><span className="lr-booking-point-separator">♦</span>
+          <span>Barwala</span><span className="lr-booking-point-separator">♦</span>
+          <span>Derabassi</span><span className="lr-booking-point-separator">♦</span>
+          <span>Manimajra</span><span className="lr-booking-point-separator">♦</span>
+          <span>Mohali</span>
+        </div>
+      </div>
 
       <div className="lr-h-title">
         <div className="lr-h-title-left">
