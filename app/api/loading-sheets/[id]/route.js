@@ -40,7 +40,11 @@ export async function GET(_req, { params }) {
     totalLr: sheet.totalBookings ?? orderedBookings.length,
     totalPackages: sheet.totalPackages ?? 0,
     totalWeight: sheet.totalWeight ?? 0,
-    totalFreight: sheet.totalAmount ?? orderedBookings.reduce((s, b) => s + Number(b.grandTotal || 0), 0),
+    totalFreight: sheet.totalFreight ?? orderedBookings.reduce(
+      (total, booking) => total + Number(booking.charges?.freight ?? booking.baseFreight ?? booking.grandTotal ?? 0),
+      0,
+    ),
+    totalAmount: sheet.totalAmount ?? orderedBookings.reduce((total, booking) => total + Number(booking.grandTotal || 0), 0),
   };
 
   return NextResponse.json({

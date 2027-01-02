@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import { auth } from "@/auth";
 import { dbConnect } from "@/lib/mongodb";
 import Manifest from "@/models/Manifest";
+import LoadingSheet from "@/models/LoadingSheet";
 import Booking from "@/models/Booking";
 import { serializeManifest } from "@/lib/manifestService";
 import { serializeBooking } from "@/lib/serializeBooking";
@@ -58,13 +59,25 @@ export async function DELETE(_req, { params }) {
     return NextResponse.json({ error: "Manifest not found" }, { status: 404 });
   }
 
+  const bookingQuery = { manifestId: manifest._id };
+  const bookingUpdate = {
+    $set: { status: "Booked" },
+    $unset: { manifestId: "", manifestNumber: "" },
+  };
+  if (manifest.loadingSheetId) {
+    bookingQuery.loadingSheetId = manifest.loadingSheetId;
+    bookingUpdate.$unset.loadingSheetId = "";
+    bookingUpdate.$unset.loadingSheetNumber = "";
+  }
+
   await Booking.updateMany(
-    { manifestId: manifest._id },
-    {
-      $set: { status: "Booked" },
-      $unset: { manifestId: "", manifestNumber: "" },
-    },
+    bookingQuery,
+    bookingUpdate,
   );
+
+  if (manifest.loadingSheetId) {
+    await LoadingSheet.deleteOne({ _id: manifest.loadingSheetId });
+  }
 
   await manifest.deleteOne();
 

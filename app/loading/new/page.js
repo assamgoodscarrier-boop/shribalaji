@@ -32,12 +32,15 @@ export default function NewLoadingPage() {
 
   const loadBookings = useCallback(async () => {
     setLoadingBookings(true);
+    setError("");
     try {
-      const res = await fetch("/api/bookings?status=Booked&notOnLoadingSheet=1&limit=2000");
+      const res = await fetch("/api/bookings?availableForLoading=1", { cache: "no-store" });
       const data = await res.json();
-      setBookings(res.ok && Array.isArray(data.bookings) ? data.bookings : []);
-    } catch {
+      if (!res.ok) throw new Error(data.error || "Failed to load available bookings.");
+      setBookings(Array.isArray(data.bookings) ? data.bookings : []);
+    } catch (loadError) {
       setBookings([]);
+      setError(loadError.message || "Failed to load available bookings.");
     } finally {
       setLoadingBookings(false);
     }
@@ -49,11 +52,12 @@ export default function NewLoadingPage() {
       try {
         const res = await fetch("/api/loading-sheets/next-number");
         const data = await res.json();
-        if (res.ok && data.manifestNumber) {
-          setForm((prev) => ({ ...prev, manifestNumber: data.manifestNumber }));
+        if (!res.ok || !data.manifestNumber) {
+          throw new Error(data.error || "Could not retrieve the next manifest number.");
         }
-      } catch {
-        /* keep default */
+        setForm((prev) => ({ ...prev, manifestNumber: data.manifestNumber }));
+      } catch (numberError) {
+        setError(numberError.message || "Could not retrieve the next manifest number.");
       }
     })();
 
@@ -72,10 +76,39 @@ export default function NewLoadingPage() {
       : event.target.value,
   }));
 
-  const availableBookings = useMemo(
-    () => bookings.filter((booking) => (!form.toBranch || booking.route?.deliveryBranch === form.toBranch)),
-    [bookings, form.toBranch],
-  );
+  const availableBookings = useMemo(() => {
+    const normalize = (value) => String(value || "").trim().toLowerCase();
+    const matchesBranch = (query, values) => {
+      const normalizedQuery = normalize(query);
+      return !normalizedQuery || values.some((value) => normalize(value).includes(normalizedQuery));
+    };
+
+    return bookings.filter((booking) => {
+      const status = normalize(booking.status);
+      if (
+        booking.manifestId
+        || booking.loadingSheetId
+        || !["booked", "pending"].includes(status)
+      ) {
+        return false;
+      }
+
+      const route = booking.route || {};
+      return matchesBranch(form.fromBranch, [
+        route.fromStation,
+        route.bookingBranch,
+        booking.fromStation,
+        booking.consignor?.city,
+      ]) && matchesBranch(form.toBranch, [
+        route.toStation,
+        route.deliveryBranch,
+        booking.toStation,
+        booking.deliveryBranch,
+        booking.consignee?.city,
+        route.deliveryAt,
+      ]);
+    });
+  }, [bookings, form.fromBranch, form.toBranch]);
 
   const selectedBookings = useMemo(
     () => availableBookings.filter((booking) => selected.includes(booking.lrNumber)),
@@ -87,7 +120,7 @@ export default function NewLoadingPage() {
       totalLr: total.totalLr + 1,
       totalPackages: total.totalPackages + Number(booking.goods?.packages || 0),
       totalWeight: total.totalWeight + Number(booking.goods?.chargedWeight || booking.goods?.actualWeight || 0),
-      totalFreight: total.totalFreight + Number(booking.grandTotal || 0),
+      totalFreight: total.totalFreight + Number(booking.charges?.freight ?? booking.baseFreight ?? booking.grandTotal ?? 0),
     }),
     { totalLr: 0, totalPackages: 0, totalWeight: 0, totalFreight: 0 },
   ), [selectedBookings]);
@@ -95,8 +128,14 @@ export default function NewLoadingPage() {
   const save = async (event) => {
     event.preventDefault();
     setError("");
-    if (!form.toBranch || !selectedBookings.length) {
-      setError("Select a destination branch and at least one booking.");
+    if (
+      !form.fromBranch.trim()
+      || !form.toBranch.trim()
+      || !form.truckNumber.trim()
+      || !form.driverName.trim()
+      || !selectedBookings.length
+    ) {
+      setError("Enter From Branch, To Branch, Truck Number, Driver Name, and select at least one booking.");
       return;
     }
 
@@ -119,8 +158,8 @@ export default function NewLoadingPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to save loading sheet");
-      const key = data.sheet?.manifestNumber || form.manifestNumber;
-      router.push(`/loading/${encodeURIComponent(key)}`);
+      const key = data.manifest?.manifestNumber || data.sheet?.manifestNumber || form.manifestNumber;
+      router.push(`/manifests/${encodeURIComponent(key)}?print=1`);
     } catch (err) {
       setError(err.message || "Failed to save loading sheet");
     } finally {
@@ -149,7 +188,7 @@ export default function NewLoadingPage() {
                     <input
                       type={type}
                       readOnly={field === "manifestNumber"}
-                      required={field === "toBranch"}
+                      required={["fromBranch", "toBranch", "truckNumber", "driverName"].includes(field)}
                       className={`${inputClass} mt-1.5 ${field === "manifestNumber" ? "bg-slate-100" : ""}`}
                       value={form[field]}
                       onChange={update(field)}
@@ -173,7 +212,7 @@ export default function NewLoadingPage() {
               <div className="mb-4 flex items-center justify-between">
                 <div>
                   <h2 className="text-sm font-bold uppercase tracking-[0.12em]" style={{ color: NAVY }}>Available Bookings</h2>
-                  <p className="mt-1 text-xs text-slate-500">Booked LRs from MongoDB; filter by destination branch when set.</p>
+                  <p className="mt-1 text-xs text-slate-500">Unassigned pending/booked LRs; filter by either branch.</p>
                 </div>
                 <div className="text-right text-xs text-slate-500">{selectedBookings.length} selected</div>
               </div>
@@ -207,12 +246,16 @@ export default function NewLoadingPage() {
                           </td>
                           <td className="px-4 py-3 text-sm font-bold" style={{ color: NAVY }}>{booking.lrNumber}</td>
                           <td className="px-4 py-3 text-sm text-slate-700">{booking.consignor?.name || "-"}</td>
-                          <td className="px-4 py-3 text-sm text-slate-600">{booking.route?.deliveryBranch || "-"}</td>
+                          <td className="px-4 py-3 text-sm text-slate-600">
+                            {booking.route?.toStation || booking.route?.deliveryBranch || booking.consignee?.city || booking.route?.deliveryAt || "-"}
+                          </td>
                           <td className="px-4 py-3 text-sm">{booking.goods?.packages || 0}</td>
                           <td className="px-4 py-3 text-sm">
                             {Number(booking.goods?.chargedWeight || booking.goods?.actualWeight || 0).toFixed(2)} KG
                           </td>
-                          <td className="px-4 py-3 text-sm">₹{Number(booking.grandTotal || 0).toFixed(2)}</td>
+                          <td className="px-4 py-3 text-sm">
+                            ₹{Number(booking.charges?.freight ?? booking.baseFreight ?? booking.grandTotal ?? 0).toFixed(2)}
+                          </td>
                         </tr>
                       ))
                     ) : (

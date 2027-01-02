@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 const ManifestSchema = new mongoose.Schema(
   {
     manifestNumber: { type: String, required: true, unique: true, index: true },
+    loadingSheetId: { type: mongoose.Schema.Types.ObjectId, ref: "LoadingSheet", default: null },
     date: { type: Date, default: Date.now },
     fromBranch: { type: String, default: "" },
     toBranch: { type: String, default: "" },
@@ -16,6 +17,7 @@ const ManifestSchema = new mongoose.Schema(
     totalBookings: { type: Number, default: 0 },
     totalPackages: { type: Number, default: 0 },
     totalWeight: { type: Number, default: 0 },
+    totalFreight: { type: Number, default: 0 },
     totalAmount: { type: Number, default: 0 },
     status: {
       type: String,

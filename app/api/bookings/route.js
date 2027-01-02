@@ -26,28 +26,33 @@ export async function GET(req) {
   const { searchParams } = new URL(req.url);
   const branchId = searchParams.get("branchId");
   const status = searchParams.get("status");
+  const availableForLoading = searchParams.get("availableForLoading") === "1";
   const notInManifest = searchParams.get("notInManifest") === "1" || searchParams.get("notInManifest") === "true";
   const notOnLoadingSheet = searchParams.get("notOnLoadingSheet") === "1" || searchParams.get("notOnLoadingSheet") === "true";
   const limit = parseInt(searchParams.get("limit") || "100", 10);
 
   const query = {};
+  const filters = [];
   if (branchId) query.bookingBranchId = branchId;
   if (status) query.status = status;
   if (notInManifest) {
-    query.$or = [{ manifestId: null }, { manifestId: { $exists: false } }];
+    filters.push({ $or: [{ manifestId: null }, { manifestId: { $exists: false } }] });
   }
   if (notOnLoadingSheet) {
-    query.$and = [
-      ...(query.$and || []),
-      { $or: [{ loadingSheetId: null }, { loadingSheetId: { $exists: false } }] },
-    ];
+    filters.push({ $or: [{ loadingSheetId: null }, { loadingSheetId: { $exists: false } }] });
   }
+  if (availableForLoading) {
+    filters.push({ status: { $regex: /^(booked|pending)$/i } });
+    filters.push({ $or: [{ manifestId: null }, { manifestId: { $exists: false } }] });
+    filters.push({ $or: [{ loadingSheetId: null }, { loadingSheetId: { $exists: false } }] });
+  }
+  if (filters.length) query.$and = filters;
 
-  const bookings = await Booking.find(query)
-    .select("lrNumber date time status paymentType deliveryType grandTotal consignor consignee route goods charges createdAt")
-    .sort({ createdAt: -1 })
-    .limit(limit)
-    .lean();
+  let bookingsQuery = Booking.find(query)
+    .select("lrNumber date time status paymentType deliveryType grandTotal consignor consignee route goods charges manifestId loadingSheetId createdAt")
+    .sort({ createdAt: -1 });
+  if (!availableForLoading) bookingsQuery = bookingsQuery.limit(limit);
+  const bookings = await bookingsQuery.lean();
 
   return NextResponse.json({
     bookings: bookings.map(serializeBooking),

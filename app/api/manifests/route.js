@@ -88,13 +88,13 @@ export async function POST(req) {
     );
   }
 
-  const alreadyAssigned = bookings.filter((b) => b.manifestId);
+  const alreadyAssigned = bookings.filter((booking) => booking.manifestId || booking.loadingSheetId);
   if (alreadyAssigned.length) {
     return NextResponse.json(
       {
-        error: `Already in a manifest: ${alreadyAssigned.map((b) => b.lrNumber).join(", ")}`,
+        error: `Already assigned to a manifest or loading sheet: ${alreadyAssigned.map((booking) => booking.lrNumber).join(", ")}`,
       },
-      { status: 400 },
+      { status: 409 },
     );
   }
 
@@ -128,16 +128,47 @@ export async function POST(req) {
     createdBy: session.user.id,
   });
 
-  await Booking.updateMany(
-    { _id: { $in: bookings.map((b) => b._id) } },
-    {
-      $set: {
-        manifestId: manifest._id,
-        manifestNumber: manifest.manifestNumber,
-        status: "Loaded",
+  const rollbackAssignment = async () => Booking.bulkWrite(bookings.map((booking) => ({
+    updateOne: {
+      filter: { _id: booking._id, manifestId: manifest._id },
+      update: {
+        $set: { status: booking.status || "Booked" },
+        $unset: { manifestId: "", manifestNumber: "" },
       },
     },
-  );
+  })));
+
+  let assignment;
+  try {
+    assignment = await Booking.updateMany(
+      {
+        _id: { $in: bookings.map((booking) => booking._id) },
+        manifestId: null,
+        loadingSheetId: null,
+        status: { $regex: /^(booked|pending)$/i },
+      },
+      {
+        $set: {
+          manifestId: manifest._id,
+          manifestNumber: manifest.manifestNumber,
+          status: "Loaded",
+        },
+      },
+    );
+  } catch (error) {
+    await rollbackAssignment();
+    await manifest.deleteOne();
+    throw error;
+  }
+
+  if (assignment.modifiedCount !== bookings.length) {
+    await rollbackAssignment();
+    await manifest.deleteOne();
+    return NextResponse.json(
+      { error: "One or more LRs were assigned elsewhere. Refresh and try again." },
+      { status: 409 },
+    );
+  }
 
   return NextResponse.json({ manifest: serializeManifest(manifest.toObject()) }, { status: 201 });
 }

@@ -86,6 +86,10 @@ export default function ManifestDetailPage() {
   const totals = {
     packages: manifest.totalPackages ?? bookings.reduce((s, b) => s + Number(b.goods?.packages || 0), 0),
     weight: manifest.totalWeight ?? bookings.reduce((s, b) => s + Number(b.goods?.chargedWeight || b.goods?.actualWeight || 0), 0),
+    freight: manifest.totalFreight ?? bookings.reduce(
+      (total, booking) => total + Number(booking.charges?.freight ?? booking.baseFreight ?? booking.grandTotal ?? 0),
+      0,
+    ),
     amount: manifest.totalAmount ?? bookings.reduce((s, b) => s + Number(b.grandTotal || 0), 0),
   };
 
@@ -113,7 +117,7 @@ export default function ManifestDetailPage() {
                 className="rounded-lg px-4 py-2 text-sm font-semibold text-white"
                 style={{ backgroundColor: ORANGE }}
               >
-                Print Manifest
+                Print / Save PDF
               </button>
             </div>
           </div>
@@ -143,7 +147,7 @@ export default function ManifestDetailPage() {
               <table className="min-w-full border-collapse text-sm">
                 <thead>
                   <tr className="bg-slate-50 text-left text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">
-                    {["SR", "LR No", "Consignee", "City", "Pkgs", "Weight", "Amount"].map((heading) => (
+                    {["SR", "LR No", "Consignor", "Destination", "Packages", "Weight", "Freight", "Total"].map((heading) => (
                       <th key={heading} className="border border-slate-200 px-3 py-2">{heading}</th>
                     ))}
                   </tr>
@@ -153,11 +157,14 @@ export default function ManifestDetailPage() {
                     <tr key={booking.lrNumber}>
                       <td className="border border-slate-200 px-3 py-2">{index + 1}</td>
                       <td className="border border-slate-200 px-3 py-2 font-semibold" style={{ color: NAVY }}>{booking.lrNumber}</td>
-                      <td className="border border-slate-200 px-3 py-2">{booking.consignee?.name || "—"}</td>
-                      <td className="border border-slate-200 px-3 py-2">{booking.consignee?.city || booking.route?.deliveryBranch || "—"}</td>
+                      <td className="border border-slate-200 px-3 py-2">{booking.consignor?.name || "—"}</td>
+                      <td className="border border-slate-200 px-3 py-2">{booking.route?.toStation || booking.route?.deliveryBranch || booking.consignee?.city || booking.route?.deliveryAt || "—"}</td>
                       <td className="border border-slate-200 px-3 py-2 text-right">{booking.goods?.packages || 0}</td>
                       <td className="border border-slate-200 px-3 py-2 text-right">
                         {Number(booking.goods?.chargedWeight || booking.goods?.actualWeight || 0).toFixed(2)} kg
+                      </td>
+                      <td className="border border-slate-200 px-3 py-2 text-right">
+                        {money(booking.charges?.freight ?? booking.baseFreight ?? booking.grandTotal)}
                       </td>
                       <td className="border border-slate-200 px-3 py-2 text-right">{money(booking.grandTotal)}</td>
                     </tr>
@@ -166,6 +173,7 @@ export default function ManifestDetailPage() {
                     <td className="border border-slate-200 px-3 py-2" colSpan={4}>Totals</td>
                     <td className="border border-slate-200 px-3 py-2 text-right">{totals.packages}</td>
                     <td className="border border-slate-200 px-3 py-2 text-right">{Number(totals.weight).toFixed(2)} kg</td>
+                    <td className="border border-slate-200 px-3 py-2 text-right">{money(totals.freight)}</td>
                     <td className="border border-slate-200 px-3 py-2 text-right">{money(totals.amount)}</td>
                   </tr>
                 </tbody>
