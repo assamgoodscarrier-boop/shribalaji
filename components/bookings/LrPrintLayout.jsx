@@ -62,7 +62,7 @@ function amt(value) {
 const LR_TERMS_ITEMS = [
   "Goods carried at owner's risk. Carrier not responsible for leakage, breakage, or damage in transit.",
   "Subject to Panchkula (Haryana) jurisdiction only.",
-  "Goods are booked at actual weight or volumetric weight, whichever is higher.",
+  "Freight calculations are based on the chargeable weight shown on this LR.",
   "No claim will be entertained unless made in writing within 15 days from the date of booking.",
   "Booking is subject to the terms printed on this Lorry Receipt. Delivery will be given only against original LR.",
   "Consignee must verify contents and condition of goods at the time of delivery. No claim after delivery.",
@@ -78,10 +78,6 @@ function LRCopy({
   handlingTypeLabel = "FM PICKUP",
   actualWeight,
   chargedWeight,
-  volumetricWeight,
-  cubicFeet,
-  cbm,
-  chargedByVolumetricWeight,
   builtyCharge,
   toPayBuiltyCharge,
   codHandlingFee,
@@ -224,7 +220,6 @@ function LRCopy({
                 <th>Articles</th>
                 <th>Pkg Type</th>
                 <th>Pkgs</th>
-                <th>Pvt Mark</th>
                 <th>Invoice</th>
                 <th>E-Way</th>
                 <th>Risk</th>
@@ -237,7 +232,6 @@ function LRCopy({
                 <td>{printText(form.articles)}</td>
                 <td>{printText(form.packageType)}</td>
                 <td>{printText(form.noOfPackages)}</td>
-                <td>{printText(form.privateMark)}</td>
                 <td>{printText(form.invoiceNumber)}</td>
                 <td>{printText(form.ewayBillNumber)}</td>
                 <td>{printText(form.riskType).replace("_risk", "")}</td>
@@ -252,30 +246,15 @@ function LRCopy({
               <tr>
                 <th>Actual Wt (KG)</th>
                 <th>Charged Wt (KG)</th>
-                <th>Volumetric (KG)</th>
-                <th>L × W × H</th>
-                <th>Unit</th>
-                <th>Pieces</th>
-                <th>Cu.Ft</th>
-                <th>CBM</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>{actualWeight.toFixed(2)}</td>
                 <td>{chargedWeight.toFixed(2)}</td>
-                <td>{volumetricWeight.toFixed(2)}</td>
-                <td>{printText(form.dimensionLength, "0")} × {printText(form.dimensionWidth, "0")} × {printText(form.dimensionHeight, "0")}</td>
-                <td>{String(form.dimensionUnit || "").toUpperCase()}</td>
-                <td>{printText(form.dimensionPieces, "1")}</td>
-                <td>{cubicFeet.toFixed(2)}</td>
-                <td>{cbm.toFixed(4)}</td>
               </tr>
             </tbody>
           </table>
-          <p className="lr-charge-note">
-            Charged by {chargedByVolumetricWeight ? "Volumetric Weight" : "Actual Weight"}
-          </p>
           <div className="lr-tc-fill">
             <div className="lr-tc-title">TERMS & CONDITIONS</div>
             <ol className="lr-tc-list">

@@ -3,7 +3,10 @@ import { auth } from "@/auth";
 import { dbConnect } from "@/lib/mongodb";
 import Booking from "@/models/Booking";
 import { getNextLrNumber } from "@/lib/lrCounter";
-import { serializeBooking } from "@/lib/serializeBooking";
+import {
+  serializeBooking,
+  stripLegacyBookingFields,
+} from "@/lib/serializeBooking";
 import { upsertParty } from "@/lib/partyService";
 import { isAdmin } from "@/lib/apiAuth";
 
@@ -101,7 +104,7 @@ export async function POST(req) {
   let booking;
   try {
     booking = await Booking.create({
-      ...rest,
+      ...stripLegacyBookingFields(rest),
       lrNumber,
       createdBy: session.user.id,
       status: body.status || "Booked",

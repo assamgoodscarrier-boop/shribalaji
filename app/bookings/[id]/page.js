@@ -42,7 +42,6 @@ function bookingToPrintForm(booking, rateMaster = []) {
   const consignor = booking.consignor || {};
   const consignee = booking.consignee || {};
   const goods = booking.goods || {};
-  const dimensions = booking.dimensions || {};
   const { godownAddress, godownMobile } = godownFieldsFromRateMaster(booking, rateMaster);
   const deliveryAt = route.deliveryAt || (booking.deliveryType === "godown" ? godownAddress : "") || "";
   return {
@@ -72,18 +71,12 @@ function bookingToPrintForm(booking, rateMaster = []) {
     articles: goods.articles || "",
     packageType: goods.packageType || "",
     noOfPackages: goods.packages ?? "",
-    privateMark: goods.privateMark || "",
     goodsDescription: goods.description || "",
     invoiceNumber: goods.invoiceNumber || "",
     ewayBillNumber: goods.ewayBillNumber || "",
     riskType: goods.riskType || "",
     declaredValue: goods.declaredValue ?? "",
     codAmount: goods.codAmount ?? "",
-    dimensionLength: dimensions.length ?? "",
-    dimensionWidth: dimensions.width ?? "",
-    dimensionHeight: dimensions.height ?? "",
-    dimensionUnit: dimensions.unit || "",
-    dimensionPieces: dimensions.pieces ?? "",
     deliveryType: booking.deliveryType || "door",
     handlingType: booking.handlingType || (Number(booking.charges?.fmChargeAmount) > 0 ? "fm" : "selfdrop"),
   };
@@ -229,7 +222,6 @@ export default function BookingDetailsPage() {
   }
 
   const charges = booking.charges || {};
-  const dimensions = booking.dimensions || {};
   const goods = booking.goods || {};
   const consignor = booking.consignor || {};
   const consignee = booking.consignee || {};
@@ -237,10 +229,6 @@ export default function BookingDetailsPage() {
   const orderedTracking = [...trackingHistory].sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
   const actualWeight = Number(goods.actualWeight) || 0;
   const chargedWeight = Number(goods.chargedWeight) || 0;
-  const volumetricWeight = Number(dimensions.volumetricWeight) || 0;
-  const cubicFeet = Number(dimensions.cubicFeet) || 0;
-  const cbm = Number(dimensions.cbm) || 0;
-  const chargedByVolumetricWeight = volumetricWeight > actualWeight;
   const builtyCharge = Number(charges.builtyCharge) || 150;
   const toPayBuiltyCharge = Number(charges.toPayBuiltyCharge) || (booking.paymentType === "to_pay" ? 100 : 0);
   const codHandlingFee = Number(charges.codHandlingFee) || 0;
@@ -509,11 +497,8 @@ export default function BookingDetailsPage() {
 
         <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
           <DetailCard title="Goods">
-            <DetailGrid items={[["Articles", goods.articles], ["Package Type", goods.packageType], ["Pieces", goods.packages], ["Private Mark", goods.privateMark], ["Invoice No", goods.invoiceNumber], ["E-Way Bill", goods.ewayBillNumber], ["Risk", goods.riskType], ["Declared Value", money(goods.declaredValue)], ["Actual Weight", `${Number(goods.actualWeight || 0).toFixed(2)} KG`], ["Charged Weight", `${Number(goods.chargedWeight || 0).toFixed(2)} KG`]]} />
+            <DetailGrid items={[["Articles", goods.articles], ["Package Type", goods.packageType], ["Pieces", goods.packages], ["Invoice No", goods.invoiceNumber], ["E-Way Bill", goods.ewayBillNumber], ["Risk", goods.riskType], ["Declared Value", money(goods.declaredValue)], ["COD Amount", money(goods.codAmount)], ["Actual Weight", `${Number(goods.actualWeight || 0).toFixed(2)} KG`], ["Charged Weight", `${Number(goods.chargedWeight || 0).toFixed(2)} KG`]]} />
             {goods.description && <p className="mt-4 border-t border-slate-100 pt-4 text-sm text-slate-600"><b>Description:</b> {goods.description}</p>}
-          </DetailCard>
-          <DetailCard title="Dimensions">
-            <DetailGrid items={[["Length", dimensions.length], ["Width", dimensions.width], ["Height", dimensions.height], ["Unit", String(dimensions.unit || "").toUpperCase()], ["Pieces", dimensions.pieces], ["Cubic Feet", Number(dimensions.cubicFeet || 0).toFixed(2)], ["CBM", Number(dimensions.cbm || 0).toFixed(4)], ["Volumetric Weight", `${Number(dimensions.volumetricWeight || 0).toFixed(2)} KG`]]} />
           </DetailCard>
         </div>
 
@@ -538,10 +523,6 @@ export default function BookingDetailsPage() {
         handlingTypeLabel={handlingTypePrintLabel(booking)}
         actualWeight={actualWeight}
         chargedWeight={chargedWeight}
-        volumetricWeight={volumetricWeight}
-        cubicFeet={cubicFeet}
-        cbm={cbm}
-        chargedByVolumetricWeight={chargedByVolumetricWeight}
         builtyCharge={builtyCharge}
         toPayBuiltyCharge={toPayBuiltyCharge}
         codHandlingFee={codHandlingFee}

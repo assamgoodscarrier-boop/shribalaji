@@ -142,11 +142,6 @@ const RATE_TRIGGER_FIELDS = [
   "deliveryBranch",
   "actualWeight",
   "noOfPackages",
-  "dimensionLength",
-  "dimensionWidth",
-  "dimensionHeight",
-  "dimensionUnit",
-  "dimensionPieces",
 ];
 
 const roundMoney = (value) => Math.round((Number(value) || 0) * 100) / 100;
@@ -304,10 +299,8 @@ export default function NewBookingPage() {
     consigneeCity: "", consigneeState: "", consigneeAddress: "",
     deliveryBranch: "", toStation: "", deliveryAt: "", godownAddress: "", godownMobile: "",
     rate: "", rateSource: "manual", rateType: "Per Kg",
-    articles: "", packageType: "", noOfPackages: "", privateMark: "", goodsDescription: "",
+    articles: "", packageType: "", noOfPackages: "", goodsDescription: "",
     invoiceNumber: "", ewayBillNumber: "", actualWeight: "", chargedWeight: "",
-    dimensionLength: "", dimensionWidth: "", dimensionHeight: "",
-    dimensionUnit: "cm", dimensionPieces: "1",
     riskType: "", declaredValue: "", codAmount: 0,
     freight: "", freightManuallyEdited: false, fmChargeRate: 1.50, fmChargeAmount: "", hamali: "", doorDelivery: "", localCartageCharges: "", selfBuiltyCharge: "", otherCharges: "",
     builtyCharge: "150",
@@ -465,7 +458,6 @@ export default function NewBookingPage() {
         const consignee = record.consignee || {};
         const route = record.route || {};
         const goods = record.goods || {};
-        const dimensions = record.dimensions || {};
         const charges = record.charges || {};
         setIsEditMode(true);
         setTimeIsManual(true);
@@ -511,17 +503,11 @@ export default function NewBookingPage() {
           articles: goods.articles || "",
           packageType: goods.packageType || "",
           noOfPackages: goods.packages ?? "",
-          privateMark: goods.privateMark || "",
           goodsDescription: goods.description || "",
           invoiceNumber: goods.invoiceNumber || "",
           ewayBillNumber: goods.ewayBillNumber || "",
           actualWeight: goods.actualWeight ?? "",
           chargedWeight: goods.chargedWeight ?? "",
-          dimensionLength: dimensions.length || "",
-          dimensionWidth: dimensions.width || "",
-          dimensionHeight: dimensions.height || "",
-          dimensionUnit: dimensions.unit || "cm",
-          dimensionPieces: dimensions.pieces ?? "1",
           riskType: goods.riskType || "",
           declaredValue: goods.declaredValue ?? "",
           codAmount: goods.codAmount ?? 0,
@@ -947,10 +933,8 @@ export default function NewBookingPage() {
       consigneeCity: "", consigneeState: "", consigneeAddress: "",
       deliveryBranch: "", toStation: "", deliveryAt: "", godownAddress: "", godownMobile: "",
       rate: "", rateSource: "manual", rateType: "Per Kg",
-      articles: "", packageType: "", noOfPackages: "", privateMark: "", goodsDescription: "",
+      articles: "", packageType: "", noOfPackages: "", goodsDescription: "",
       invoiceNumber: "", ewayBillNumber: "", actualWeight: "", chargedWeight: "",
-      dimensionLength: "", dimensionWidth: "", dimensionHeight: "",
-      dimensionUnit: "cm", dimensionPieces: "1",
       riskType: "", declaredValue: "", codAmount: 0,
       freight: "", freightManuallyEdited: false, fmChargeRate: 1.50, fmChargeAmount: "", hamali: "", doorDelivery: "", localCartageCharges: "", selfBuiltyCharge: "", otherCharges: "",
       builtyCharge: "150",
@@ -962,28 +946,15 @@ export default function NewBookingPage() {
 
   // Visual UI-only auto total with fixed builty charge and to-pay surcharge
   const compute = (k) => parseFloat(form[k]) || 0;
-  const dimensionLength = parseFloat(form.dimensionLength) || 0;
-  const dimensionWidth = parseFloat(form.dimensionWidth) || 0;
-  const dimensionHeight = parseFloat(form.dimensionHeight) || 0;
-  const dimensionPieces = parseFloat(form.dimensionPieces) || 0;
-  const dimensionVolume = dimensionLength * dimensionWidth * dimensionHeight * dimensionPieces;
-  const cbm = form.dimensionUnit === "cm"
-    ? dimensionVolume / 1000000
-    : dimensionVolume / 35.3147;
-  const cubicFeet = form.dimensionUnit === "cm"
-    ? cbm * 35.3147
-    : dimensionVolume;
-  const volumetricWeight = cbm * 167;
   const actualWeight = compute("actualWeight");
   const packagesCount = compute("noOfPackages");
   const MIN_BILLABLE_WEIGHT = 50; // overall minimum
   const MIN_WEIGHT_PER_BOX = 15; // per-package minimum
   const minByPackages = packagesCount * MIN_WEIGHT_PER_BOX;
-  const rawChargedWeight = Math.max(actualWeight, volumetricWeight, minByPackages);
+  const rawChargedWeight = Math.max(actualWeight, minByPackages);
   const chargedWeight = rawChargedWeight > 0 ? Math.max(rawChargedWeight, MIN_BILLABLE_WEIGHT) : 0;
-  const chargedByVolumetricWeight = volumetricWeight > actualWeight;
   const chargedWeightHint = (() => {
-    if (actualWeight === 0 && volumetricWeight === 0 && packagesCount === 0) return "";
+    if (actualWeight === 0 && packagesCount === 0) return "";
     if (
       chargedWeight === MIN_BILLABLE_WEIGHT
       && actualWeight < MIN_BILLABLE_WEIGHT
@@ -991,10 +962,9 @@ export default function NewBookingPage() {
     ) {
       return "Minimum 50 kg applied";
     }
-    if (minByPackages > Math.max(actualWeight, volumetricWeight)) {
+    if (minByPackages > actualWeight) {
       return "Charged by packages (₹15/kg per box)";
     }
-    if (volumetricWeight > actualWeight) return "Charged by Volumetric Weight";
     return "Charged by Actual Weight";
   })();
 
@@ -1207,7 +1177,6 @@ export default function NewBookingPage() {
       articles: form.articles,
       packageType: form.packageType,
       packages: form.noOfPackages,
-      privateMark: form.privateMark,
       description: form.goodsDescription,
       invoiceNumber: form.invoiceNumber,
       ewayBillNumber: form.ewayBillNumber,
@@ -1216,16 +1185,6 @@ export default function NewBookingPage() {
       chargedWeight,
       declaredValue: form.declaredValue,
       codAmount: Number(form.codAmount) || 0,
-    },
-    dimensions: {
-      length: form.dimensionLength,
-      width: form.dimensionWidth,
-      height: form.dimensionHeight,
-      unit: form.dimensionUnit,
-      pieces: form.dimensionPieces,
-      cubicFeet,
-      cbm,
-      volumetricWeight,
     },
     charges: {
       freight: compute("freight"),
@@ -1925,7 +1884,6 @@ export default function NewBookingPage() {
                     </p>
                   </Field>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6 xl:col-span-6">
-                  <Field label="Private Mark"><input type="text" placeholder="Marking" value={form.privateMark} onChange={handleChange("privateMark")} className={inp} /></Field>
                   <Field label="Invoice"><input type="text" placeholder="Invoice no." value={form.invoiceNumber} onChange={handleChange("invoiceNumber")} className={inp} /></Field>
                   <Field label="E-Way Bill"><input type="text" placeholder="Optional" value={form.ewayBillNumber} onChange={handleChange("ewayBillNumber")} className={inp} /></Field>
                   <Field label="Risk Type">
@@ -1967,28 +1925,6 @@ export default function NewBookingPage() {
                     </div>
                   </Field>
                   </div>
-                  <div className="xl:col-span-6 rounded-xl border border-slate-200 bg-slate-50 p-3">
-                    <div className="mb-3 border-b border-slate-200 pb-2">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Dimensions</p>
-                      <h4 className="text-sm font-semibold text-slate-900">Volumetric weight</h4>
-                      <p className="mt-1 text-[11px] text-slate-500">Enter dimensions of one package. Total volume is calculated using the number of pieces.</p>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                      <Field label="Length"><input type="number" min="0" step="0.01" placeholder="0.00" value={form.dimensionLength} onChange={handleChange("dimensionLength")} className={inp} /></Field>
-                      <Field label="Width"><input type="number" min="0" step="0.01" placeholder="0.00" value={form.dimensionWidth} onChange={handleChange("dimensionWidth")} className={inp} /></Field>
-                      <Field label="Height"><input type="number" min="0" step="0.01" placeholder="0.00" value={form.dimensionHeight} onChange={handleChange("dimensionHeight")} className={inp} /></Field>
-                      <Field label="Unit"><select value={form.dimensionUnit} onChange={handleChange("dimensionUnit")} className={sel}><option value="cm">CM</option><option value="ft">FT</option></select></Field>
-                      <Field label="Number of Pieces"><input type="number" min="0" step="1" placeholder="1" value={form.dimensionPieces} onChange={handleChange("dimensionPieces")} className={inp} /></Field>
-                    </div>
-
-                    <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                      <Field label="Cubic Feet (Auto)"><input type="text" readOnly value={cubicFeet > 0 ? cubicFeet.toFixed(2) : "0.00"} className={inpRo} /></Field>
-                      <Field label="Volumetric Weight (Auto)"><input type="text" readOnly value={volumetricWeight > 0 ? volumetricWeight.toFixed(2) : "0.00"} className={inpRo} /></Field>
-                      <Field label="CBM (Auto)"><input type="text" readOnly value={cbm > 0 ? cbm.toFixed(4) : "0.0000"} className={inpRo} /></Field>
-                    </div>
-                  </div>
-
                   <div className="xl:col-span-6"><Field label="Description of Goods"><textarea rows="3" placeholder="Detailed goods description" value={form.goodsDescription} onChange={handleChange("goodsDescription")} className={`${ta} min-h-[90px]`} /></Field></div>
                 </div>
               </div>
@@ -2276,10 +2212,6 @@ export default function NewBookingPage() {
           handlingTypeLabel={handlingTypeLabel}
           actualWeight={actualWeight}
           chargedWeight={chargedWeight}
-          volumetricWeight={volumetricWeight}
-          cubicFeet={cubicFeet}
-          cbm={cbm}
-          chargedByVolumetricWeight={chargedByVolumetricWeight}
           builtyCharge={builtyCharge}
           toPayBuiltyCharge={toPayBuiltyCharge}
           codHandlingFee={codHandlingFee}

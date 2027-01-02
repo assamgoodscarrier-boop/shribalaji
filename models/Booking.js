@@ -58,7 +58,6 @@ const BookingSchema = new mongoose.Schema(
     rateSource: String,
     rateType: String,
     goods: mongoose.Schema.Types.Mixed,
-    dimensions: mongoose.Schema.Types.Mixed,
     charges: mongoose.Schema.Types.Mixed,
     bookingBranchId: {
       type: mongoose.Schema.Types.ObjectId,

@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { dbConnect } from "@/lib/mongodb";
 import Booking from "@/models/Booking";
-import { serializeBooking } from "@/lib/serializeBooking";
+import {
+  serializeBooking,
+  stripLegacyBookingFields,
+} from "@/lib/serializeBooking";
 import { isAdmin } from "@/lib/apiAuth";
 
 export const dynamic = "force-dynamic";
@@ -57,7 +60,7 @@ export async function PUT(req, { params }) {
 
   const booking = await Booking.findOneAndUpdate(
     { lrNumber: key },
-    { $set: updates },
+    { $set: stripLegacyBookingFields(updates) },
     { new: true, runValidators: true },
   ).lean();
 
