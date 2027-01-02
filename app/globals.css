@@ -804,6 +804,8 @@ body {
   }
 
   .lr-tc-fill {
+    display: flex;
+    flex-direction: column;
     flex: 1;
     margin-top: 4px;
     padding: 4px 6px;
@@ -813,22 +815,25 @@ body {
 
   .lr-tc-line,
   .lr-tc-fill .lr-tc-list li {
-    font-size: 7pt !important;
-    line-height: 1.25 !important;
+    font-size: 18.3pt !important;
+    line-height: 1.08 !important;
     margin-bottom: 0.3mm !important;
+    font-weight: 600 !important;
   }
 
   .lr-tc-fill .lr-tc-title,
   .lr-tc-title {
-    font-size: 7.5pt !important;
-    margin-bottom: 0.5mm !important;
+    font-size: 20pt !important;
+    line-height: 1.1 !important;
+    margin-bottom: 1mm !important;
+    font-weight: 900 !important;
   }
 
   .lr-tc-fill .lr-tc-title {
-    margin-bottom: 0.5mm !important;
+    margin-bottom: 1mm !important;
     color: #0B1F3A;
-    font-size: 7.5pt !important;
-    font-weight: 700;
+    font-size: 20pt !important;
+    font-weight: 900;
     letter-spacing: 0.3px;
     text-transform: uppercase;
   }
@@ -837,9 +842,9 @@ body {
     margin: 0;
     padding-left: 1.1em;
     color: #000;
-    font-size: 8pt;
+    font-size: 18.3pt !important;
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.08 !important;
   }
 
   .lr-tc-fill .lr-tc-list li {
@@ -848,7 +853,47 @@ body {
   }
 
   .lr-tc-fill .lr-tc-list li + li {
-    margin-top: 2px;
+    margin-top: 0.8mm;
+  }
+
+  .lr-builty-type {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: auto;
+    padding: 1.5mm 1mm;
+    border: 1.5px solid #0B1F3A;
+    background: #fff;
+    color: #0B1F3A;
+    font-family: "Arial Black", Arial, Helvetica, sans-serif;
+    font-size: 36pt;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .lr-builty-type--paid {
+    border-color: #0B1F3A;
+    background: #0B1F3A;
+    color: #fff;
+  }
+
+  .lr-builty-type--self {
+    border-color: #D9232E;
+    background: #D9232E;
+    color: #fff;
+  }
+
+  .lr-builty-type--to-pay {
+    border-color: #0B1F3A;
+    background: #fff;
+    color: #0B1F3A;
   }
 
   .lr-footer-duo {

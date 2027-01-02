@@ -58,6 +58,13 @@ function amt(value) {
   return Number(value || 0).toFixed(2);
 }
 
+function getBuiltyType(paymentType) {
+  const value = String(paymentType || "").trim().toLowerCase().replace(/[\s-]+/g, "_");
+  if (value === "paid") return "PAID BUILTY";
+  if (["cod", "self", "cod_delivery"].includes(value)) return "SELF BUILTY";
+  return "TO PAY BUILTY";
+}
+
 const LR_TERMS_ITEMS = [
   "Goods carried at owner's risk. Carrier not responsible for leakage, breakage, or damage in transit.",
   "Subject to Panchkula (Haryana) jurisdiction only.",
@@ -96,6 +103,12 @@ function LRCopy({
     otherCharges: compute("otherCharges"),
     fmChargeAmount: Number(compute("fmChargeAmount")) || 0,
   };
+  const builtyType = getBuiltyType(form?.paymentType || paymentLabel);
+  const builtyTypeClass = builtyType === "PAID BUILTY"
+    ? "lr-builty-type--paid"
+    : builtyType === "SELF BUILTY"
+      ? "lr-builty-type--self"
+      : "lr-builty-type--to-pay";
 
   const fareLineSubtotal = (
     Number(charges.freight)
@@ -306,6 +319,9 @@ function LRCopy({
                 <li key={line}>{line}</li>
               ))}
             </ol>
+            <div className={`lr-builty-type ${builtyTypeClass}`}>
+              {builtyType}
+            </div>
           </div>
         </div>
 

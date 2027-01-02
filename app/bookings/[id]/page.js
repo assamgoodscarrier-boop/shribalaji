@@ -47,6 +47,7 @@ function bookingToPrintForm(booking, rateMaster = []) {
   return {
     bookingDate: booking.date || "",
     bookingTime: booking.time || "",
+    paymentType: booking.paymentType || "",
     bookingBranch: route.bookingBranch || "",
     deliveryBranch: route.deliveryBranch || "",
     deliveryAt,
