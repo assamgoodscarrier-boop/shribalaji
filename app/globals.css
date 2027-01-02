@@ -527,7 +527,7 @@ body {
     padding: 0 !important;
   }
 
-  /* LR bilty: 2 portrait pages (1 front + 1 T&C back) for duplex long-edge + horizontal cut */
+  /* Two stacked LR copies per A4 page, with a 7mm blank gap. */
   .lr-print-section .lr-sticker-sheet {
     display: none !important;
     visibility: hidden !important;
@@ -539,11 +539,12 @@ body {
     font-size: 10pt;
   }
 
-  /* Portrait A4: 2 bilty copies per printed page (145mm + 7mm cut + 145mm = 297mm) */
+  /* Portrait A4: 2 copies per page (145mm + 7mm gap + 145mm = 297mm) */
   .lr-print-section .lr-print-page {
     page: lr-sheet;
     display: flex !important;
     flex-direction: column !important;
+    gap: 7mm !important;
     width: 210mm !important;
     height: 297mm !important;
     max-height: 297mm !important;
@@ -609,147 +610,6 @@ body {
     font-size: 10pt;
     line-height: 1.2;
     z-index: 1;
-  }
-
-  .lr-print-section .lr-cut-line {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex: 0 0 7mm !important;
-    height: 7mm !important;
-    min-height: 7mm !important;
-    max-height: 7mm !important;
-    border-top: 1.5px dashed #333 !important;
-    border-bottom: 1.5px dashed #333 !important;
-    font-size: 8pt !important;
-    color: #333 !important;
-    background: #fff !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-    flex-shrink: 0 !important;
-    gap: 2mm;
-  }
-
-  .lr-print-section .lr-cut-line-icon {
-    flex-shrink: 0;
-    line-height: 1;
-  }
-
-  .lr-print-section .lr-cut-line-dash {
-    display: none !important;
-  }
-
-  /* T&C back pages: 138mm + cut + 138mm per A4 sheet */
-  .lr-print-section .lr-print-page--terms .lr-terms-half {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 210mm !important;
-    height: 138mm !important;
-    max-height: 138mm !important;
-    min-height: 138mm !important;
-    flex: 0 0 138mm !important;
-    overflow: hidden !important;
-    box-sizing: border-box !important;
-    padding: 4mm 6mm !important;
-    margin: 0 !important;
-    background: #fff !important;
-    border: 1.5px solid #000 !important;
-    color: #000 !important;
-  }
-
-  .lr-print-section .lr-print-page--terms .lr-cut-line {
-    flex: 0 0 21mm !important;
-    height: 21mm !important;
-    min-height: 21mm !important;
-    max-height: 21mm !important;
-  }
-
-  .lr-print-section .lr-terms-half-header {
-    display: flex !important;
-    align-items: flex-start !important;
-    gap: 3mm !important;
-    padding-bottom: 2mm !important;
-    margin-bottom: 2mm !important;
-    flex-shrink: 0 !important;
-  }
-
-  .lr-print-section .lr-terms-half-logo {
-    height: 12mm !important;
-    width: auto !important;
-    object-fit: contain !important;
-    flex-shrink: 0 !important;
-  }
-
-  .lr-print-section .lr-terms-half-company {
-    font-size: 14pt !important;
-    line-height: 1.1 !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.02em !important;
-  }
-
-  .lr-print-section .lr-terms-half-tagline {
-    font-size: 8pt !important;
-    margin-bottom: 0.5mm !important;
-    font-weight: 600 !important;
-    color: #374151 !important;
-  }
-
-  .lr-print-section .lr-terms-half-addr {
-    font-size: 7pt !important;
-    line-height: 1.3 !important;
-    color: #1f2937 !important;
-  }
-
-  .lr-print-section .lr-terms-half-title {
-    text-align: center !important;
-    font-size: 13pt !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.12em !important;
-    margin: 2mm 0 !important;
-    padding: 1mm 0 !important;
-    flex-shrink: 0 !important;
-    border-bottom: 1px solid #000 !important;
-  }
-
-  .lr-print-section .lr-terms-half-list {
-    flex: 1 !important;
-    margin: 0 !important;
-    padding: 0 0 0 5mm !important;
-    list-style: decimal !important;
-    overflow: hidden !important;
-    font-size: 8pt !important;
-    line-height: 1.5 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-  }
-
-  .lr-print-section .lr-terms-half-list li {
-    margin-bottom: 1.5mm !important;
-    padding-left: 0.5mm !important;
-    text-align: justify !important;
-  }
-
-  .lr-print-section .lr-terms-half-footer {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: flex-end !important;
-    margin-top: 2mm !important;
-    padding-top: 2mm !important;
-    border-top: 1px solid #ccc !important;
-    font-size: 8.5pt !important;
-    flex-shrink: 0 !important;
-  }
-
-  .lr-print-section .lr-terms-half-sign-line {
-    min-width: 50mm !important;
-    font-size: 7.5pt !important;
-    text-align: center !important;
-    border-top: 1px solid #000 !important;
-    padding-top: 0.5mm !important;
-    padding-bottom: 6mm !important;
   }
 
   .lr-watermark {

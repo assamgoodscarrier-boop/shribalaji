@@ -2,11 +2,12 @@
 
 import Code128Barcode from "./LrPrintBarcode";
 import LrUpiQr from "./LrUpiQr";
-import LrTermsHalf from "./LrTermsHalf";
 
 const LR_COPIES = [
-  { type: "CONSIGNOR", color: "#0B1F3A", label: "CONSIGNOR COPY" },
   { type: "CONSIGNEE", color: "#DC2626", label: "CONSIGNEE COPY" },
+  { type: "CONSIGNOR", color: "#0B1F3A", label: "CONSIGNOR COPY" },
+  { type: "DRIVER", color: "#0B1F3A", label: "DRIVER COPY" },
+  { type: "ACCOUNTS", color: "#DC2626", label: "ACCOUNTS COPY" },
 ];
 
 const money = (value) => `₹${Number(value || 0).toFixed(2)}`;
@@ -167,7 +168,7 @@ function LRCopy({
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7.1 10.4a16 16 0 0 0 6 6l1.9-1.9a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 2.2 2.5Z" />
             </svg>
-            <span><b>Ph.:</b> 6284333671, 9781333671, 9914333671</span>
+            <span><b>Ph.:</b> 9056762686</span>
           </p>
           <p>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -450,23 +451,17 @@ export default function LrPrintLayout(props) {
   return (
     <section className="lr-print-sheet" aria-label="Shri Balaji Transport LR print view">
       <div className="lr-print-container lr-print-container--portrait-dual">
-        <div className="lr-print-page lr-print-page--bilty">
-          <LRCopy copy={LR_COPIES[0]} {...copyProps} />
-          <div className="lr-cut-line" aria-hidden="true">
-            <span className="lr-cut-line-icon">✂</span>
-            <span>Cut along dashed line</span>
+        {[LR_COPIES.slice(0, 2), LR_COPIES.slice(2)].map((copies, pageIndex) => (
+          <div
+            key={`lr-copy-page-${pageIndex + 1}`}
+            className="lr-print-page"
+            aria-label={`LR copies page ${pageIndex + 1}`}
+          >
+            {copies.map((copy) => (
+              <LRCopy key={copy.type} copy={copy} {...copyProps} />
+            ))}
           </div>
-          <LRCopy copy={LR_COPIES[1]} {...copyProps} />
-        </div>
-
-        <div className="lr-print-page lr-print-page--terms" aria-label="Terms and conditions (duplex back)">
-          <LrTermsHalf />
-          <div className="lr-cut-line" aria-hidden="true">
-            <span className="lr-cut-line-icon">✂</span>
-            <span>Cut along dashed line</span>
-          </div>
-          <LrTermsHalf />
-        </div>
+        ))}
       </div>
 
       {packageCount > 0 && (
@@ -489,7 +484,7 @@ export default function LrPrintLayout(props) {
               </div>
 
               <div className="lr-sticker-footer">
-                <span>Ph: 9876543210</span>
+                <span>Ph: 9056762686</span>
                 <span>Shri Balaji Transport</span>
                 <span>GSTIN: 06HNAPM3923G1Z3</span>
               </div>
