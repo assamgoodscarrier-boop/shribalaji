@@ -226,7 +226,7 @@ function LRCopy({
         <LrUpiQr
           lrNumber={lrNumber}
           amount={grandTotalNum}
-          size={120}
+          size={256}
           compact
           hideAmount={hideFreightOnPrint}
         />

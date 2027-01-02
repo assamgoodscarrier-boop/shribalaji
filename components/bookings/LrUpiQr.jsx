@@ -17,7 +17,8 @@ export default function LrUpiQr({
 
   useEffect(() => {
     const total = Number(amount) || 0;
-    if (!lrNumber || (!hideAmount && total <= 0)) {
+    const hasAmount = Number.isFinite(total) && total > 0;
+    if (!lrNumber) {
       setDataUrl("");
       return;
     }
@@ -26,8 +27,8 @@ export default function LrUpiQr({
       upiId: AGC_UPI_ID,
       payeeName: AGC_PAYEE_NAME,
       amount: total,
-      includeAmount: !hideAmount,
-      note: `LR ${lrNumber}`,
+      includeAmount: hasAmount,
+      note: hasAmount ? `LR-${lrNumber}` : "",
     });
 
     const qrSize = Math.max(48, Number(size) || 128);
@@ -40,18 +41,20 @@ export default function LrUpiQr({
     })
       .then(setDataUrl)
       .catch(() => setDataUrl(""));
-  }, [lrNumber, amount, size, hideAmount]);
+  }, [lrNumber, amount, size]);
 
   if (!dataUrl) return null;
 
+  const total = Number(amount) || 0;
+  const hasAmount = Number.isFinite(total) && total > 0;
   const compact = compactLayout ?? (Number(size) > 0 && Number(size) <= 80);
 
   if (compact) {
     return (
       <div className="lr-payment-qr" aria-label="UPI payment QR code">
-        <div className="lr-payment-qr-label">Pay via UPI</div>
+        <div className="lr-payment-qr-label">UPI / Scan to Pay</div>
         <img src={dataUrl} alt="" className="lr-payment-qr-canvas" />
-        {!hideAmount && <div className="lr-payment-qr-amount">{money(amount)}</div>}
+        {hasAmount && !hideAmount && <div className="lr-payment-qr-amount">{money(amount)}</div>}
         <div className="lr-payment-qr-upi">{AGC_UPI_ID}</div>
       </div>
     );
@@ -59,7 +62,7 @@ export default function LrUpiQr({
 
   return (
     <div className="lr-upi-qr" aria-label="UPI payment QR code">
-      <div className="lr-upi-qr-title">Pay via UPI</div>
+      <div className="lr-upi-qr-title">UPI / Scan to Pay</div>
       <img src={dataUrl} alt="" className="lr-upi-qr-img" />
       <div className="lr-upi-qr-meta">
         <span className="lr-upi-qr-apps">PhonePe · GPay · Paytm</span>
