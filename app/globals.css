@@ -1652,14 +1652,17 @@ body {
     margin-top: 2px;
   }
 
+  /* The copy is zoomed to 56%, so these source sizes print at about 8pt. */
   .lr-liability-notice {
     display: block !important;
     visibility: visible !important;
     flex: 0 0 auto !important;
-    margin-top: 2mm !important;
-    padding: 1.5mm 2mm !important;
-    border: 1.5px solid #7f1d1d !important;
-    background: #fff1f2 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-top: 1mm !important;
+    padding: 1mm 2mm !important;
+    border: 1px solid #0B1F3A !important;
+    background: #fff !important;
     color: #000 !important;
     text-align: center !important;
     page-break-inside: avoid !important;
@@ -1669,21 +1672,21 @@ body {
   }
 
   .lr-liability-notice-title {
-    margin: 0 0 0.8mm !important;
-    color: #7f1d1d !important;
-    font-size: 14pt !important;
+    margin: 0 0 0.5mm !important;
+    color: #0B1F3A !important;
+    font-size: 15.2pt !important;
     font-weight: 900 !important;
-    line-height: 1.1 !important;
-    letter-spacing: 0.04em !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.02em !important;
   }
 
   .lr-liability-notice-text {
     margin: 0 !important;
     color: #000 !important;
     font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", Arial, sans-serif !important;
-    font-size: 18pt !important;
+    font-size: 14.3pt !important;
     font-weight: 900 !important;
-    line-height: 1.2 !important;
+    line-height: 1.25 !important;
   }
 
   .lr-godown-block-top {

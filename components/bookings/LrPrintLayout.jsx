@@ -354,6 +354,14 @@ function LRCopy({
         </div>
       </div>
 
+      <section className="lr-liability-notice" aria-label="Liability notice">
+        <h2 className="lr-liability-notice-title">NOTICE / नोटिस</h2>
+        <p className="lr-liability-notice-text">
+          नोटिस: माल की जिम्मेदारी 5 से 10 दिन तक ही कंपनी की होगी। इस अवधि के बाद कंपनी किसी भी प्रकार की हानि, शिकायत या दावे के लिए जिम्मेदार नहीं होगी।
+        </p>
+      </section>
+      </div>
+
       <footer className="lr-copy-footer">
         <div className="lr-signatures">
           <div className="lr-signature-slot">
@@ -369,14 +377,7 @@ function LRCopy({
             <span className="lr-signature-label">Customer Signature</span>
           </div>
         </div>
-        <section className="lr-liability-notice" aria-label="Liability notice">
-          <h2 className="lr-liability-notice-title">NOTICE / नोटिस</h2>
-          <p className="lr-liability-notice-text">
-            नोटिस: माल की जिम्मेदारी 5 से 10 दिन तक ही कंपनी की होगी। इस अवधि के बाद कंपनी किसी भी प्रकार की हानि, शिकायत या दावे के लिए जिम्मेदार नहीं होगी।
-          </p>
-        </section>
       </footer>
-      </div>
       </div>
     </article>
   );
