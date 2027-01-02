@@ -2129,4 +2129,96 @@ body {
   .monthly-report-root td {
     padding: 4px 6px !important;
   }
+
+  @page manifest-print {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  html.printing-manifest,
+  html.printing-manifest body {
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  html.printing-manifest body .min-h-screen,
+  html.printing-manifest body [class*="h-screen"],
+  html.printing-manifest body [class*="overflow-hidden"],
+  html.printing-manifest body main {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+  }
+
+  html.printing-manifest aside.sidebar,
+  html.printing-manifest .sidebar,
+  html.printing-manifest header.agc-navbar,
+  html.printing-manifest nav,
+  html.printing-manifest footer,
+  html.printing-manifest button,
+  html.printing-manifest .no-print {
+    display: none !important;
+  }
+
+  html.printing-manifest .manifest-screen {
+    page: manifest-print;
+    width: 100% !important;
+    padding: 0 !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+
+  html.printing-manifest #manifest-print-root,
+  html.printing-manifest #manifest-print-root * {
+    visibility: visible !important;
+  }
+
+  html.printing-manifest #manifest-print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    max-width: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    color: #000 !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html.printing-manifest .manifest-print-root article {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    color: #000 !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html.printing-manifest .manifest-print-root .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  html.printing-manifest .manifest-print-root table {
+    width: 100% !important;
+    table-layout: fixed;
+    border-collapse: collapse !important;
+  }
 }

@@ -53,6 +53,11 @@ export default function ManifestDetailPage() {
   }, [load]);
 
   useEffect(() => {
+    document.documentElement.classList.add("printing-manifest");
+    return () => document.documentElement.classList.remove("printing-manifest");
+  }, []);
+
+  useEffect(() => {
     if (searchParams.get("print") === "1" && manifest && !loading) {
       const timer = window.setTimeout(() => window.print(), 400);
       return () => window.clearTimeout(timer);
@@ -96,7 +101,7 @@ export default function ManifestDetailPage() {
   return (
     <AppLayout>
       <main className="manifest-screen min-h-screen bg-slate-50 px-4 py-6 sm:px-6 lg:px-8">
-        <div className="manifest-print-root mx-auto max-w-6xl">
+        <div id="manifest-print-root" className="manifest-print-root mx-auto max-w-6xl">
           <div className="no-print mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <Link href="/manifests" className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
